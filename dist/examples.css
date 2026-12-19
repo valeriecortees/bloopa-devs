@@ -1,0 +1,396 @@
+@font-face {
+  font-family: Condensed;
+  src: url(assets/condensed.ttf);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Serif;
+  src: url(assets/serif.ttf);
+  font-display: swap;
+}
+.example {
+  container-type: inline-size;
+}
+.barber {
+  --bg: #12100f;
+  --inkD: #f9f4eb;
+  --soft: #211f1d;
+  --accent: #dfbc87;
+  --buttonText: #151310;
+  --radius: 3px;
+  --headline: Condensed, sans-serif;
+}
+.nails {
+  --bg: #fff6ee;
+  --inkD: #412626;
+  --soft: #f6e2d7;
+  --accent: #532c28;
+  --buttonText: white;
+  --radius: 36px;
+  --headline: Serif, Georgia, serif;
+}
+.dog {
+  --bg: #fcfdf9;
+  --inkD: #21352d;
+  --accent: #395844;
+  --soft: #e6ede2;
+  --buttonText: white;
+  --radius: 99px;
+  --headline: DM, Arial, sans-serif;
+}
+.clinic {
+  --bg: #f7ffff;
+  --inkD: #163b47;
+  --accent: #006d6b;
+  --soft: #dcf5f1;
+  --buttonText: white;
+  --radius: 10px;
+  --headline: DM, Arial, sans-serif;
+}
+.restaurant {
+  --bg: #19160e;
+  --inkD: #fdf5e5;
+  --soft: #29231c;
+  --accent: #e3c283;
+  --buttonText: #221807;
+  --radius: 3px;
+  --headline: Serif, Georgia, serif;
+}
+.homecare {
+  --bg: #f1f8ff;
+  --inkD: #123454;
+  --accent: #095ebb;
+  --soft: #ddebfc;
+  --buttonText: white;
+  --radius: 30px;
+  --headline: DM, Arial, sans-serif;
+}
+.d-hero {
+  color: var(--inkD);
+  background: var(--bg);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 64cqw;
+  font:
+    400 1.35cqw/1.5 DM,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.d-head {
+  width: 89%;
+  margin: 0 auto;
+  min-height: 9cqw;
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  z-index: 1;
+}
+.d-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58cqw;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font: 600 2.25cqw/1 var(--headline);
+  margin-right: auto;
+  white-space: nowrap;
+}
+.d-logo svg {
+  width: 2.8cqw;
+  color: var(--accent);
+}
+.d-links,
+.d-buttons,
+.d-mobile {
+  display: flex;
+  gap: 2.6cqw;
+  align-items: center;
+}
+.d-links {
+  font-size: 1.36cqw;
+  font-weight: 490;
+}
+.d-mobile {
+  display: none;
+}
+.d-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  width: 89%;
+  margin: 0 auto;
+  padding: 4cqw 0 6cqw;
+}
+.d-copy {
+  width: 50%;
+  padding-left: 1.4cqw;
+}
+.d-eyebrow {
+  font-size: 1.14cqw;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 610;
+  margin-bottom: 2cqw;
+}
+.d-title {
+  font: 500 5.8cqw/1.02 var(--headline);
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+.d-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.d-blurb {
+  font-size: 1.65cqw;
+  margin: 2cqw 0 2.8cqw;
+  max-width: 35cqw;
+  opacity: 0.87;
+}
+.d-btn,
+.d-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.45cqw;
+  background: var(--accent);
+  color: var(--buttonText);
+  padding: 0 2.1cqw;
+  font-size: 1.4cqw;
+  font-weight: 570;
+  line-height: 1.15;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.d-head .d-btn {
+  min-height: 3.8cqw;
+  font-size: 1.27cqw;
+  padding: 0 1.8cqw;
+}
+.d-buttons {
+  gap: 1.1cqw;
+}
+.d-outline {
+  background: none;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  color: inherit;
+}
+.d-proof {
+  margin-top: 2.9cqw;
+  font-size: 1.2cqw;
+}
+.stars {
+  color: var(--accent);
+  margin-right: 0.6cqw;
+  letter-spacing: 0.12em;
+}
+.d-image {
+  width: 47%;
+  height: 44cqw;
+  overflow: hidden;
+  position: relative;
+}
+.d-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+:is(.barber, .restaurant) .d-image {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 77%;
+  z-index: -2;
+}
+:is(.barber, .restaurant) .d-image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--bg) 0%, #120e09ae 27%, transparent 78%),
+    linear-gradient(#090707b0, transparent 25%, transparent 78%, #09070677);
+}
+:is(.barber, .restaurant) .d-links {
+  color: white;
+}
+.barber .d-logo {
+  letter-spacing: 0.065em;
+  font-weight: 600;
+}
+.barber .d-title {
+  text-transform: uppercase;
+  font-size: 7.65cqw;
+  line-height: 0.92;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.barber .d-title em {
+  color: transparent;
+  -webkit-text-stroke: 0.105cqw #faeacb;
+}
+.barber .d-btn,
+.restaurant .d-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 1.12cqw;
+}
+.barber .d-blurb {
+  font-size: 1.52cqw;
+}
+.nails .d-hero {
+  background: linear-gradient(120deg, #fffaf5 10%, #f7e3d5);
+}
+.nails .d-image {
+  height: 100%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 51%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 24%);
+}
+.nails .d-image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fff6ed 0%, #fff6ed80 18%, transparent 35%);
+}
+.nails .d-image img {
+  object-position: 55% center;
+}
+.nails .d-title {
+  font-size: 5.1cqw;
+  letter-spacing: -0.04em;
+}
+.nails .d-logo {
+  font-size: 3cqw;
+  font-weight: 400;
+}
+.nails .d-logo i {
+  font:
+    500 0.9cqw/1 DM,
+    sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.nails .d-title em,
+.restaurant .d-title em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.048em;
+}
+.dog .d-title {
+  font-size: 6.15cqw;
+  font-weight: 490;
+}
+.dog .d-image {
+  border-radius: 4cqw 4cqw 16cqw 4cqw;
+  box-shadow: 1.5cqw 1.6cqw 0 #deeadf;
+}
+.dog .d-image img {
+  object-position: center 38%;
+}
+.dog .d-eyebrow {
+  letter-spacing: 0.065em;
+}
+.dog .d-title em {
+  font-weight: 700;
+  color: #496e52;
+}
+.clinic .d-hero {
+  background: radial-gradient(ellipse at 82% 63%, #acf1df, transparent 59%), linear-gradient(#fff, #f1fcfb);
+}
+.clinic .d-image {
+  height: 36cqw;
+  border: 0.75cqw solid white;
+  box-shadow: 1.8cqw 1.8cqw 0 #81dcc9;
+  border-radius: 18cqw 18cqw 2cqw 2cqw;
+}
+.clinic .d-image img {
+  object-position: center;
+}
+.clinic .d-title,
+.homecare .d-title {
+  font-weight: 630;
+  font-size: 5.22cqw;
+  line-height: 1.06;
+}
+.clinic .d-logo i {
+  font: 480 1.35cqw/1 DM;
+  letter-spacing: -0.02em;
+}
+.restaurant .d-logo {
+  font-weight: 400;
+  font-size: 2.6cqw;
+  color: #efd8b5;
+}
+.restaurant .d-title {
+  font-size: 5.75cqw;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+.restaurant .d-image img {
+  object-position: 64% 58%;
+}
+.homecare .d-image {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.1cqw;
+  height: 41cqw;
+}
+.homecare .d-image img {
+  border-radius: 2.1cqw;
+  min-height: 0;
+}
+.homecare .d-image img:first-child {
+  grid-row: 1/3;
+  height: 83%;
+  align-self: center;
+  object-position: 47% center;
+}
+.homecare .d-logo {
+  color: var(--accent);
+}
+.homecare .d-title {
+  font-size: 5.06cqw;
+}
+.mini .d-hero {
+  min-height: 67cqw;
+}
+.mini .d-head {
+  min-height: 10.5cqw;
+}
+.mini .d-links,
+.mini .d-head .d-btn {
+  font-size: 1.57cqw;
+}
+.mini .d-logo {
+  font-size: 2.8cqw;
+}
+.mini .d-eyebrow {
+  font-size: 1.39cqw;
+}
+.mini .d-blurb {
+  font-size: 1.76cqw;
+}
+.mini .d-buttons > * {
+  font-size: 1.52cqw;
+  min-height: 5.05cqw;
+}
+.mini .d-proof {
+  font-size: 1.38cqw;
+}
+.mini .d-copy {
+  padding: 0;
+}

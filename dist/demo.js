@@ -1,21 +1,200 @@
-const modal = document.querySelector("dialog");
-const booking = document.querySelector("form");
-const sample = document.querySelector("#sample");
-const service = booking.elements.service;
-document.querySelectorAll("[data-choice]").forEach((button) => {
-  button.onclick = () => {
-    service.selectedIndex = Number(button.dataset.choice);
-    booking.hidden = false;
-    sample.hidden = true;
-    modal.showModal();
+const $ = (query) => document.querySelector(query);
+const all = (query) => Array.from(document.querySelectorAll(query));
+const site = document.body.dataset.site;
+const restaurant = site === "restaurant";
+const barber = site === "barber";
+const clinic = site === "clinic";
+const home = site === "homecare";
+const dog = site === "dog";
+const hours = JSON.parse($("#hours").textContent);
+$("#switcher").onchange = (e) => location.assign(e.target.value);
+window.addEventListener("pageshow", () => ($("#switcher").value = site + ".html"));
+for (const button of all("[data-close]")) button.onclick = () => button.closest("dialog").close();
+for (const modal of all("dialog"))
+  modal.onclick = (e) => {
+    const { left, right, top, bottom } = modal.getBoundingClientRect();
+    if (
+      e.target === modal &&
+      (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom)
+    )
+      modal.close();
   };
-});
-booking.onsubmit = (e) => {
-  e.preventDefault();
-  sample.querySelector("p").textContent =
-    service.value + " · " + booking.elements.slot.value + ". This is a concept. No appointment was made.";
-  booking.hidden = true;
-  sample.hidden = false;
-  sample.querySelector("button").focus();
+for (const filter of all("[data-course]"))
+  filter.onclick = () => {
+    const selection = filter.dataset.course;
+    for (const button of all("[data-course]")) button.setAttribute("aria-pressed", String(filter === button));
+    for (const item of all("[data-type]"))
+      item.hidden = selection !== "All" && item.dataset.type !== selection;
+  };
+const photos = all("[data-pic]");
+let index = 0;
+function showPhoto(at) {
+  index = (at + photos.length) % photos.length;
+  const picture = photos[index].querySelector("img");
+  $("#photo img").src = picture.src;
+  $("#photo img").alt = picture.alt;
+  $("#photo span").textContent = index + 1 + " / " + photos.length;
+}
+photos.forEach(
+  (button, i) =>
+    (button.onclick = () => {
+      showPhoto(i);
+      $("#photo").showModal();
+    }),
+);
+$("#next").onclick = () => showPhoto(index + 1);
+$("#prev").onclick = () => showPhoto(index - 1);
+$("#photo").onkeydown = (e) => {
+  if (e.key === "ArrowLeft") showPhoto(index - 1);
+  if (e.key === "ArrowRight") showPhoto(index + 1);
 };
-document.querySelectorAll("[data-close]").forEach((button) => (button.onclick = () => modal.close()));
+$("#ask").onclick = () => {
+  $("#sent").hidden = true;
+  $("#message").hidden = false;
+  $("#inquire").showModal();
+};
+$("#message").onsubmit = (e) => {
+  e.preventDefault();
+  $("#message").hidden = true;
+  $("#sent").hidden = false;
+};
+const booking = $("#booking");
+const plan = $("#plan");
+const fields = plan.elements;
+const { service, variant, addon, repeat } = fields;
+const day = fields.namedItem("date");
+const time = fields.namedItem("time");
+const title = $("#book-title");
+const initialTitle = title.textContent;
+const pacific = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Los_Angeles",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+});
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const dollars = (value) =>
+  value.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+// Build the next 14 open dates using the business's calendar, independent of visitor time zone.
+function setDates() {
+  const parts = Object.fromEntries(pacific.formatToParts(new Date()).map((item) => [item.type, item.value]));
+  const start = Date.UTC(+parts.year, parts.month - 1, +parts.day);
+  day.replaceChildren();
+  for (let i = 1; day.options.length < 14 && i < 40; i++) {
+    const date = new Date(start + i * 86400000);
+    if (!hours[date.getUTCDay()]) continue;
+    day.add(new Option(dateFormat.format(date), date.toISOString().slice(0, 10)));
+  }
+}
+function setTimes(duration) {
+  const prior = time.value;
+  const date = new Date(day.value + "T00:00:00Z");
+  const [open, close] = hours[date.getUTCDay()];
+  time.replaceChildren();
+  const interval = restaurant || clinic ? 30 : 60;
+  for (let minute = open * 60; minute + duration <= close * 60; minute += interval) {
+    if (minute > open * 60 && (minute / interval + date.getUTCDate() + variant.selectedIndex) % 5 === 0)
+      continue;
+    const label =
+      (Math.floor(minute / 60) % 12 || 12) +
+      ":" +
+      String(minute % 60).padStart(2, "0") +
+      (minute < 720 ? " am" : " pm");
+    time.add(new Option(label, label));
+  }
+  if ([...time.options].some((item) => item.value === prior)) time.value = prior;
+  plan.querySelector("button").disabled = !time.options.length;
+}
+function setVisible(control, container, visible) {
+  if (!control) return;
+  control.disabled = !visible;
+  $(container).hidden = !visible;
+}
+function update() {
+  const choice = service.selectedIndex;
+  setVisible(
+    addon,
+    "#extra",
+    barber
+      ? choice < 3 || choice === 5
+      : dog
+        ? choice < 4
+        : home
+          ? [0, 1, 3, 5].includes(choice)
+          : choice !== 5,
+  );
+  setVisible(variant, "#variation", dog ? choice < 4 : home ? [0, 1, 2, 5].includes(choice) : true);
+  setVisible(repeat, "#frequency", choice === 0);
+  if (restaurant) {
+    $("#estimate").textContent = variant.value + " · " + service.value + " · 90 minutes";
+    setTimes(90);
+    return;
+  }
+  let { cost, duration } = service.selectedOptions[0].dataset;
+  cost = Number(cost);
+  duration = Number(duration);
+  if ((dog || home) && !variant.disabled) {
+    const size = variant.selectedIndex;
+    cost += (dog ? [0, 12, 24, 40] : [0, 25, 60, 100])[size];
+    duration += size * (dog ? 15 : 30);
+  }
+  if (repeat && !repeat.disabled) cost *= [1, 0.85, 0.9, 0.95][repeat.selectedIndex];
+  if (addon?.checked && !addon.disabled) {
+    cost += Number(addon.dataset.cost);
+    duration += Number(addon.dataset.duration);
+  }
+  const estimate =
+    clinic && variant.selectedIndex === 1
+      ? "Coverage check needed"
+      : dollars(cost) + (clinic ? " self-pay" : home ? " per visit" : " estimated");
+  $("#estimate").textContent = estimate + " · " + duration + " minutes";
+  setTimes(duration);
+}
+function stage(id, label) {
+  for (const screen of [plan, $("#recap"), $("#result")]) screen.hidden = screen.id !== id;
+  title.textContent = label;
+  booking.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+for (const button of all("[data-book]"))
+  button.onclick = () => {
+    plan.reset();
+    service.selectedIndex = Number(button.dataset.book || 0);
+    setDates();
+    update();
+    booking.showModal();
+    stage("plan", initialTitle);
+  };
+plan.onchange = (event) => {
+  if (event.target !== time) update();
+};
+plan.onsubmit = (e) => {
+  e.preventDefault();
+  const extras = [];
+  if (!variant.disabled) extras.push(variant.value);
+  if (addon?.checked && !addon.disabled) extras.push($("#extra").textContent.split("·")[0].trim());
+  if (repeat && !repeat.disabled) extras.push(repeat.value);
+  const details = [
+    service.selectedOptions[0].textContent.split(" · ")[0],
+    ...extras,
+    day.selectedOptions[0].textContent + " at " + time.value + " PT",
+    restaurant ? "90 minutes" : $("#estimate").textContent,
+  ];
+  $("#summary").textContent = details.join("\n");
+  stage("recap", "Review your " + (restaurant ? "table" : home ? "estimate" : "visit"));
+};
+$("#revise").onclick = () => stage("plan", initialTitle);
+$("#complete").onclick = () => {
+  $("#receipt").textContent = $("#summary").textContent;
+  stage("result", "Demo complete");
+};

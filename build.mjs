@@ -1,0 +1,78 @@
+// Build the static agency and demo pages from their shared parts.
+import fs from "node:fs";
+import { sites } from "./src/businesses.mjs";
+import { hero, sitePage } from "./src/template.mjs";
+const part = (name) => fs.readFileSync(new URL("./src/" + name + ".html", import.meta.url), "utf8");
+const save = (name, data) => fs.writeFileSync(new URL("./dist/" + name + ".html", import.meta.url), data.replace(/[ \t]+$/gm,"").trim()+"\n");
+const nav = {
+  demos: "Demos",
+  services: "Services",
+  process: "How it works",
+  pricing: "Pricing",
+  about: "About",
+  faq: "FAQ",
+};
+const header = (page) => `<header><div class="wrap bar">
+<a class="brand" href="./"><img width="39" height="29" src="assets/cloud.svg" alt="">Clute Devs</a>
+<nav id="navigation" aria-label="Main">${Object.entries(nav)
+  .map(([id, title]) => `<a href="${id}.html" ${page === id ? 'aria-current="page"' : ""}>${title}</a>`)
+  .join("")}</nav>
+<button class="btn book" data-intent="Call"><svg aria-hidden="true" class="icon"><use href="#cal"/></svg>Book a call</button>
+<button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span></span><span></span></button>
+</div></header>`;
+const library = (full = false) => `<section class="wrap block work" id="work">
+<div class="kicker">Interactive demos</div>
+<${full ? "h1" : "h2"}>${full ? "Explore the demos." : "See what fits your business."}</${full ? "h1" : "h2"}>
+<p class="lead">Pick a business and try booking, browsing a menu, or getting a quote. All six sites are fictional.</p>
+${full ? `<div class="filters" aria-label="Show demos by category">${["All", "Beauty & grooming", "Health", "Dining", "Home"].map((title, i) => `<button aria-pressed="${i === 0}" data-filter="${i}">${title}</button>`).join("")}</div>` : ""}
+<div class="grid">${sites.map((s, i) => `<a href="${s.id}.html" class="tile" data-category="${[1, 1, 1, 2, 3, 4][i]}"><div class="mini ${s.id} example" aria-hidden="true" inert>${hero(s, true)}</div><div class="caption"><h3>${s.category}</h3><span>View demo</span></div>${full ? `<p>${s.feature}</p>` : ""}</a>`).join("")}</div>
+</section>`;
+const explain = `<section class="wrap block divide why"><div><div class="kicker">Our approach</div><h2>Custom where it counts.</h2></div>
+<div><p>Our developers reuse the parts that work across businesses, like booking forms and menus. That keeps costs down and leaves us more time for your photos, your voice, and the details that help a visitor choose you.</p><a class="btn outline" href="pricing.html">Compare prices</a></div></section>`;
+const callout = `<section class="wrap final-call"><div><h2>See your site before you commit.</h2>
+<p>Tell us a little about your business. We’ll make a free homepage preview.</p></div>
+<button class="btn" data-intent="Preview">Get a free preview</button></section>`;
+const beta = `<section class="wrap beta"><img loading="lazy" src="assets/clute.webp" alt="" width="128" height="128"><div><h2>Meet Clute, your future site assistant.</h2>
+<p>We’re building a chat assistant to take your update requests and prepare changes for our team to approve. Start a project now for free early access when the beta opens.</p>
+<a href="faq.html#beta">Read about the beta</a></div></section>`;
+const pages = {
+  index:
+    part("hero") +
+    part("marks") +
+    library() +
+    part("process") +
+    explain +
+    part("pricing") +
+    part("about") +
+    beta +
+    part("faq"),
+  demos: library(true),
+  services: part("services") + explain + library(),
+  process: part("process") + explain + part("faq"),
+  pricing: part("pricing") + part("faq"),
+  about: part("about") + beta + part("marks"),
+  faq: part("faq") + beta,
+  policies: '<div class="wrap legal">' + part("policies") + "</div>",
+};
+for (const [id, content] of Object.entries(pages)) {
+  const home = id === "index";
+  const title = home
+    ? "Clute Devs — Web design for small businesses in Southern California"
+    : (nav[id] || "Privacy and terms") + " · Clute Devs";
+  save(
+    id,
+    `<!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>${title}</title>
+ <meta name="description" content="${title}. Work directly with Val and Roice on an affordable website for your business. Try interactive demos, compare estimates, and request a free preview.">
+ <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/cloud.svg">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('id="work"') ? '<link rel="stylesheet" href="examples.css">' : ""}
+ <script defer src="assets/lenis.min.js"></script><script defer src="app.js"></script>
+ </head><body class="${home ? "home" : "inside"}" id="top">
+ <a href="#main" class="skip">Skip to content</a>${part("symbols")}${header(id)}
+ <main id="main">${home || id === "demos" || id === "policies" ? content : content.replace("<h2>", "<h1>").replace("</h2>", "</h1>")}${id === "policies" ? "" : callout}</main>
+ ${part("footer")}${part("contact")}</body></html>`,
+  );
+}
+for (const s of sites) save(s.id, sitePage(s, sites));

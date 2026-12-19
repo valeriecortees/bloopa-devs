@@ -20,20 +20,23 @@ function setMenu(open) {
 menu.onclick = () => setMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) setMenu(false);
-  if (event.target.closest('a[href="#beta"]')) beta.open = true;
+  if (event.target.closest('a[href="faq.html#beta"]') && beta && location.pathname.endsWith("/faq.html"))
+    beta.open = true;
   if (!event.target.closest(".mascot,.bubble,#guide") || event.target.closest("#guide a")) setGuide(false);
 });
-if (location.hash === "#beta") beta.open = true;
-const sections = Array.from(nav.children, (link) => [link, $(link.hash)]);
+function revealBeta() {
+  if (location.hash === "#beta" && beta) beta.open = true;
+}
+revealBeta();
+addEventListener("hashchange", revealBeta);
+const header = $("header");
+const hero = $(".hero");
 let last = 0;
 let settle;
 function onScroll() {
-  bubble.hidden = window.scrollY < $(".hero").offsetHeight * 0.72 && guide.hidden;
-  for (const [link, section] of sections) {
-    const rect = section.getBoundingClientRect();
-    link.classList.toggle("active", rect.top <= 154 && rect.bottom > 154);
-  }
-  if (!reduced.matches && window.scrollY < innerHeight) {
+  header.classList.toggle("past", scrollY > 12);
+  bubble.hidden = !!hero && scrollY < hero.offsetHeight * 0.72 && guide.hidden;
+  if (mascot && !reduced.matches && scrollY < innerHeight) {
     const tilt = Math.max(-6, Math.min(6, (scrollY - last) * 0.22));
     mascot.style.setProperty("--tilt", tilt + "deg");
     clearTimeout(settle);
@@ -47,13 +50,13 @@ onScroll();
 let guideTrigger;
 function setGuide(open) {
   guide.hidden = !open;
-  for (const btn of [bubble, mascot]) btn.setAttribute("aria-expanded", String(open));
+  for (const btn of [bubble, mascot].filter(Boolean)) btn.setAttribute("aria-expanded", String(open));
   if (open) {
     setMenu(false);
     guide.querySelector("button").focus({ preventScroll: true });
   }
 }
-for (const btn of [mascot, bubble])
+for (const btn of [mascot, bubble].filter(Boolean))
   btn.onclick = () => {
     guideTrigger = btn;
     setGuide(guide.hidden);
@@ -72,34 +75,15 @@ addEventListener("keydown", (event) => {
     }
   }
 });
-const carousel = $(".showcase");
-const progress = $(".track div");
-function updateTrack() {
-  const pct = (carousel.clientWidth / carousel.scrollWidth) * 100;
-  progress.style.width = pct + "%";
-  progress.style.transform = "translateX(" + (100 * carousel.scrollLeft) / carousel.clientWidth + "%)";
+const filters = document.querySelectorAll("[data-filter]");
+for (const button of filters) {
+  button.addEventListener("click", () => {
+    for (const tab of filters) tab.setAttribute("aria-pressed", String(tab === button));
+    for (const tile of document.querySelectorAll(".tile")) {
+      tile.hidden = button.dataset.filter !== "0" && tile.dataset.category !== button.dataset.filter;
+    }
+  });
 }
-new ResizeObserver(updateTrack).observe(carousel);
-carousel.onscroll = updateTrack;
-document.querySelectorAll("[data-shift]").forEach(
-  (btn) =>
-    (btn.onclick = () => {
-      const step = carousel.children[1].offsetLeft - carousel.children[0].offsetLeft;
-      const max = carousel.scrollWidth - carousel.clientWidth;
-      const next = carousel.scrollLeft + step * Number(btn.dataset.shift);
-      const wrap = (carousel.scrollLeft >= max - 1 && next > max) || (carousel.scrollLeft < 1 && next < 0);
-      carousel.scrollTo({
-        left: wrap ? (next < 0 ? max : 0) : Math.max(0, Math.min(next, max)),
-        behavior: reduced.matches ? "instant" : "smooth",
-      });
-    }),
-);
-carousel.onkeydown = (e) => {
-  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-    e.preventDefault();
-    $(e.key === "ArrowLeft" ? '[data-shift="-1"]' : '[data-shift="1"]').click();
-  }
-};
 const fields = form.elements;
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "local time";
 const recipients = "valcortes@berkeley.edu,qdecast1@jh.edu";
@@ -144,8 +128,8 @@ document.querySelectorAll("[data-intent]").forEach(
           ? "Anything we should know? (optional)"
           : "What should customers be able to do on your site? (optional)";
       fields.notes.required = question;
-      edit();
       dialog.showModal();
+      edit();
       lenis?.stop();
     }),
 );
@@ -219,3 +203,14 @@ $("#copy").onclick = async () => {
     $("#review [role=status]").textContent = "Select Copy to copy the highlighted request.";
   }
 };
+
+if (location.hash === "#preview") {
+  const example = new URLSearchParams(location.search).get("example");
+  const project = Array.from(document.querySelectorAll(".tile")).find(
+    (tile) => tile.getAttribute("href") === example + ".html",
+  );
+  $("[data-intent=Preview]").click();
+  if (project)
+    fields.notes.value = "I liked your " + project.querySelector("h3").textContent.toLowerCase() + " demo. ";
+  history.replaceState(null, "", location.pathname);
+}

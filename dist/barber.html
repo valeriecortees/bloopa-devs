@@ -1,78 +1,78 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>The Modern Barber · Clute Devs concept</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="demo.css" />
-    <script src="demo.js" defer></script>
-  </head>
-  <body class="barber">
-    <div class="notice">
-      <a href="index.html#work">Back to Clute Devs</a><span>Fictional business · Demo only</span>
-    </div>
-    <main class="wrap">
-      <div class="row">
-        <span class="logo">The Modern Barber</span><button data-choice="0" class="btn">Book now</button>
-      </div>
-      <section class="stage">
-        <div>
-          <h1>A cut that fits.</h1>
-          <p>Classic cuts, skin fades, and straight razor shaves in the heart of Temecula.</p>
-          <a class="btn" href="#menu">Explore services</a>
-        </div>
-        <img src="assets/barber2.webp" alt="Barber trimming a beard with scissors" />
-      </section>
-      <section id="menu" class="selection">
-        <img src="assets/barber.webp" alt="Chairs and mirrors inside a barbershop" />
-        <div>
-          <h2>Our services</h2>
-          <p>Choose a service to try a sample booking.</p>
-          <button class="choice" data-choice="0">
-            <span>Classic cut<small>Consultation, cut, and style</small></span
-            ><span>$38</span>
-          </button>
-          <button class="choice" data-choice="1">
-            <span>Skin fade<small>Tapered sides with a smooth blend</small></span
-            ><span>$45</span>
-          </button>
-          <button class="choice" data-choice="2">
-            <span>Cut &amp; beard<small>A fresh cut with beard shaping</small></span
-            ><span>$60</span>
-          </button>
-        </div>
-      </section>
-      <div class="row">
-        <div>Temecula, CA<br />Tuesday–Saturday · 9 am–6 pm</div>
-        <a class="btn" href="index.html#contact">Get a site like this</a>
-      </div>
-    </main>
-    <dialog aria-labelledby="title">
-      <button class="close" aria-label="Close" data-close>×</button>
-      <h2 id="title">Sample booking</h2>
-      <form method="dialog">
-        <label
-          >Service<select name="service">
-            <option>Classic cut · $38</option>
-            <option>Skin fade · $45</option>
-            <option>Cut &amp; beard · $60</option>
-          </select></label
-        ><label
-          >Example time<select name="slot">
-            <option>Wednesday at 10 am</option>
-            <option>Thursday at 1 pm</option>
-            <option>Friday at 3 pm</option>
-          </select></label
-        >
-        <p>Try this flow without entering personal information. Times are illustrative.</p>
-        <button class="btn" type="submit">Preview appointment</button>
-      </form>
-      <div id="sample" hidden>
-        <p></p>
-        <button class="btn" data-close>Done</button>
-      </div>
-    </dialog>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>The Modern Barber · Barbershops demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore The Modern Barber, a fictional barbershops demo by Clute Devs.">
+ <link rel="icon" href="assets/cloud.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo barber" data-site="barber">
+ <header class="demoTop"><a href="demos.html"><img src="assets/cloud.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="barber.html" selected>Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=barber#preview">Free preview</a></header>
+ <main>
+ <div class="example" id="start"><div class="d-hero">
+ <div class="d-head">
+ <a class="d-logo" href="#start">THE MODERN BARBER</a>
+ <div class="d-links"><a class="" href="#menu">Services</a><a class="" href="#gallery">Gallery</a><a class="" href="#reviews">Reviews</a><a class="" href="#visit">Visit</a></div><button data-book class="d-btn">Book a cut</button></div>
+ <nav aria-label="The Modern Barber" class="d-mobile"><a class="" href="#menu">Services</a><a class="" href="#gallery">Gallery</a><a class="" href="#reviews">Reviews</a><a class="" href="#visit">Visit</a></nav>
+ <div class="d-stage">
+ <div class="d-copy">
+ <div class="d-eyebrow">Independent barbershop</div>
+ <h1 class="d-title">Sharp cuts.<br>Old school<br><em>craft.</em></h1>
+ <div class="d-blurb">Classic cuts, clean fades and hot towel shaves in the heart of Old Town Temecula.</div>
+ <div class="d-buttons"><button data-book class="d-btn">Book a cut</button><a class="d-outline" href="#menu">Our services</a></div>
+ <div class="d-proof"><a class="" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> Sample reviews</a></div>
+ </div>
+ <div class="d-image"><img src="assets/barber3.webp" alt="Scissors, clippers and combs laid out on the counter" ></div>
+ </div></div></div>
+ <section id="menu" class="section in">
+ <div class="eyeline">The Modern Barber</div>
+ <h2>Cuts & shaves</h2><p class="subtext">Every cut includes a consultation, a neckline cleanup, and a quick lesson on styling it at home.</p>
+
+ <div class="options"><article data-type="35"><div><h3>Classic cut</h3><strong>$38</strong></div><p>Scissors or clippers, a tidy taper, and a matte or polished finish.</p>
+ <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="0" aria-label="Choose Classic cut">Choose</button></div></article><article data-type="50"><div><h3>Skin fade</h3><strong>$46</strong></div><p>A close foil finish blended into length on top. Choose a low, mid, or high fade.</p>
+ <div class="option-bottom"><small>50 minutes</small><button class="under" data-book="1" aria-label="Choose Skin fade">Choose</button></div></article><article data-type="20"><div><h3>Buzz cut</h3><strong>$25</strong></div><p>One guard all over with a crisp edge around the ears and neck.</p>
+ <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="2" aria-label="Choose Buzz cut">Choose</button></div></article><article data-type="35"><div><h3>Hot towel shave</h3><strong>$34</strong></div><p>Warm lather, a straight razor shave, and a cool towel to finish.</p>
+ <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="3" aria-label="Choose Hot towel shave">Choose</button></div></article><article data-type="20"><div><h3>Beard sculpt</h3><strong>$24</strong></div><p>Shape the length, sharpen the cheek line, and finish with beard oil.</p>
+ <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="4" aria-label="Choose Beard sculpt">Choose</button></div></article><article data-type="55"><div><h3>Long scissor cut</h3><strong>$54</strong></div><p>Keep the length with a shape tailored to your texture and natural part.</p>
+ <div class="option-bottom"><small>55 minutes</small><button class="under" data-book="5" aria-label="Choose Long scissor cut">Choose</button></div></article></div>
+ <button class="d-btn" data-book>Book a cut</button></section>
+ <section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>Inside the shop</h2>
+ <div class="photos"><button data-pic="0" aria-label="Enlarge photo of a barber shaping a client’s hair"><img src="assets/barber4.webp" alt="A barber shaping a client’s hair" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of a straight razor beard trim"><img src="assets/barber2.webp" alt="A straight razor beard trim" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of leather chairs and mirrors inside the shop"><img src="assets/barber.webp" alt="Leather chairs and mirrors inside the shop" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of scissors, clippers and combs laid out on the counter"><img src="assets/barber3.webp" alt="Scissors, clippers and combs laid out on the counter" loading="lazy"></button></div></div></section>
+ <section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
+ <div class="quotes"><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I brought in a photo and Alex showed me how the cut would grow out. The taper still looked clean three weeks later.”</blockquote><figcaption>Miles R.<small>Classic cut</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“Sam took time to get the blend right around my cowlick. It’s the first time I’ve left a shop knowing what to do with it.”</blockquote><figcaption>Chris M.<small>Skin fade</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I booked a shave the morning of my wedding. The towels, the music, the pace of it all put me at ease.”</blockquote><figcaption>Theo L.<small>Hot towel shave</small></figcaption></figure></div></section>
+ <section class="in section questions"><h2>Good to know</h2><div><details><summary>Can I walk in?</summary><p>We keep a few openings for walk-ins. Reserve ahead for a specific barber or a Saturday appointment.</p></details><details><summary>What should I bring?</summary><p>A photo helps. Come with your hair dry and styled the way you normally wear it.</p></details><details><summary>What if I’m running late?</summary><p>Please let the shop know. After ten minutes we may need to shorten the service or move it to another time.</p></details></div></section>
+ <section class="section visit" id="visit"><div class="in location"><div>
+ <div class="eyeline">Visit us</div><h2>Old Town Temecula</h2>
+ <p>A block from the Old Town shops. Allow a few extra minutes for parking on Saturdays.</p>
+ <a href="https://www.google.com/maps/search/?api=1&query=Old%20Town%20Temecula%2C%20Temecula%2C%20CA" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
+ <div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Wednesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Thursday</dt><dd>9 am – 7 pm</dd></div><div><dt>Friday</dt><dd>9 am – 7 pm</dd></div><div><dt>Saturday</dt><dd>8 am – 5 pm</dd></div></dl></div>
+ <div><h3>Contact</h3><p>Have a question before you book?</p>
+ <button class="d-btn" data-book>Book a cut</button><button class="under" id="ask">Try an inquiry</button></div>
+ </div></section>
+ </main>
+ <footer><div class="in"><div><strong>The Modern Barber</strong><p>A fictional website by Clute Devs. All reviews and bookings are examples.</p></div><a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Modern Barber</div>
+ <h2 id="book-title" tabindex="-1">Book a cut</h2>
+ <form id="plan" method="dialog">
+ <label>Service<select name="service"><option value="0" data-cost="38" data-duration="35">Classic cut · $38</option><option value="1" data-cost="46" data-duration="50">Skin fade · $46</option><option value="2" data-cost="25" data-duration="20">Buzz cut · $25</option><option value="3" data-cost="34" data-duration="35">Hot towel shave · $34</option><option value="4" data-cost="24" data-duration="20">Beard sculpt · $24</option><option value="5" data-cost="54" data-duration="55">Long scissor cut · $54</option></select></label>
+ <label id="variation">Choose a barber<select name="variant"><option >First available</option><option >Alex</option><option >Jordan</option><option >Sam</option></select></label>
+ <label id="extra"><input type="checkbox" name="addon" data-cost="18" data-duration="15"> Add a beard trim · +$18</label>
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=barber#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>What should I bring?</option><option>What if I’m running late?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[null,null,[9,18],[9,18],[9,19],[9,19],[8,17]]</script>
+ </body></html>

@@ -1,19 +1,59 @@
 # Clute Devs
 
-Static, responsive site with local fonts, image assets and JavaScript. Serve the contents of `dist/` as the site root. No build or external app account is required. For local development, run `python3 -m http.server 3000 --directory dist` and open http://localhost:3000.
+An independent design studio website with a six-industry demo library. The public site is at [clute-devs.valcortees.chatgpt.site](https://clute-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
 
-- The homepage and estimates are in `dist/index.html`. Edit the three package prices and optional care estimate there. The policy page also describes the beta offer.
-- Booking and preview requests use a client-side review screen. The visitor sends the completed email from their mail app or Gmail. No database, email backend or live calendar is connected. A requested call time needs manual confirmation. Keep recipient addresses in sync in index.html, policies.html and app.js.
-- The mascot opens a menu of common requests. The client assistant is described as in development. It has no access to client sites or inboxes.
-- The three demo pages are examples for fictional businesses. Their appointment flows never transmit data.
-- The site does not include analytics or tracking scripts. Review the hosting provider’s privacy settings and confirm prices, policies and contact details before a public launch.
+## Updating the website
+
+1. Edit the shared content in `src/*.html`, especially `src/pricing.html` for the three estimates and care plan. Agency navigation, section ordering, and titles are in `build.mjs`.
+2. Edit demo data in `src/businesses.mjs`. Change shared demo markup in `src/template.mjs`. The thumbnail and the large hero use the same template.
+3. Run `node build.mjs` with Node 20 or newer. This updates the generated pages in `dist/`. CSS, JavaScript, and local assets are maintained directly in `dist/`. The shared demo hero styles are in `dist/examples.css`. Scheduling and pricing rules are in `dist/demo.js`.
+4. Preview locally with `python3 -m http.server 3000 --directory dist` at http://localhost:3000. Check the mobile menu and request flow after updates. Publish the entire `dist/` directory including its generated HTML.
+
+## Operations
+
+- Visitors review their inquiry and choose to send it via their email app or Gmail. Val and Roice confirm calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
+- The mascot opens a quick guide. The client assistant described in the beta FAQ is in development. It has no access to inboxes or client sites.
+- Demo businesses, review quotes, availability, locations, estimates, and sample guest details are illustrative. No real reservations, payments, contacts, or medical information are collected by the demos. Links to Google Maps show neighborhoods or service areas. Demo schedules use Pacific time and the next 14 open dates. Replace sample material with approved business content and connect a live scheduler before using a demo for a client.
+- Prices are estimates. Keep the beta terms and policies up to date as operations change.
+
+## Design research
+
+These public pages informed interaction patterns. Demo content and implementation are original.
+
+- [Floyd’s Barbershop](https://www.floydsbarbershop.com/services/) and [Square Appointments](https://squareup.com/us/en/appointments) for service selection, descriptions and booking.
+- [Paintbox](https://www.paint-box.com/pages/services) for offering removal separately from a manicure.
+- [Barkbus](https://www.barkbus.com/) for pet size, coat and service considerations.
+- [Carbon Health](https://www.carbonhealth.com/) and [One Medical](https://www.onemedical.com/services/) for visit categories, self-pay and coverage information.
+- [Gramercy Tavern](https://www.gramercytavern.com/) for dining area, menu and party size selection.
+- [Molly Maid](https://www.mollymaid.com/) for home service types and recurring estimates.
 
 ## Assets
 
-DM Sans and Caveat are distributed under the SIL Open Font License. Lenis 1.3.17 uses the MIT license. License files are in `dist/assets/`. The gold plush mascot and sunrise background were generated for Clute Devs. The cloud logo is an original SVG.
+The cloud logo, gradients and vector landscape are original. The off-white plush mascot was generated for Clute Devs. DM Sans, DM Serif Display, Barlow Condensed and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
 
-Demo photos from Unsplash under the [Unsplash License](https://unsplash.com/license):
+Demo photos from Unsplash under the [Unsplash License](https://unsplash.com/license).
 
-- [Barbershop](https://images.unsplash.com/photo-1585747860715-2ba37e788b70) and [barber](https://images.unsplash.com/photo-1503951914875-452162b0f3f1)
-- [Nail art](https://images.unsplash.com/photo-1604654894610-df63bc536371) and [manicure](https://images.unsplash.com/photo-1607779097040-26e80aa78e66)
-- [Dog outdoors](https://images.unsplash.com/photo-1587300003388-59208cc962cb) and [bulldog](https://images.unsplash.com/photo-1583337130417-3346a1be7dee)
+- [barber.webp](https://images.unsplash.com/photo-1585747860715-2ba37e788b70)
+- [barber2.webp](https://images.unsplash.com/photo-1503951914875-452162b0f3f1)
+- [barber3.webp](https://images.unsplash.com/photo-1621605815971-fbc98d665033)
+- [barber4.webp](https://images.unsplash.com/photo-1567894340315-735d7c361db0)
+- [clean.webp](https://images.unsplash.com/photo-1581578731548-c64695cc6952)
+- [clinic.webp](https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d)
+- [dog.webp](https://images.unsplash.com/photo-1587300003388-59208cc962cb)
+- [dog2.webp](https://images.unsplash.com/photo-1583337130417-3346a1be7dee)
+- [drink.webp](https://images.unsplash.com/photo-1551024709-8f23befc6f87)
+- [groom.webp](https://images.unsplash.com/photo-1516734212186-a967f81ad0d7)
+- [health.webp](https://images.unsplash.com/photo-1666214280557-f1b5022eb634)
+- [kitchen.webp](https://images.unsplash.com/photo-1556912172-45b7abe8b7e1)
+- [maid.webp](https://images.unsplash.com/photo-1585421514284-efb74c2b69ba)
+- [nails.webp](https://images.unsplash.com/photo-1604654894610-df63bc536371)
+- [nails2.webp](https://images.unsplash.com/photo-1607779097040-26e80aa78e66)
+- [nails3.webp](https://images.unsplash.com/photo-1604902396830-aca29e19b067)
+- [nails4.webp](https://images.unsplash.com/photo-1610992015732-2449b76344bc)
+- [pasta.webp](https://images.unsplash.com/photo-1473093295043-cdd812d0e601)
+- [plate.webp](https://images.unsplash.com/photo-1544025162-d76694265947)
+- [poodle.webp](https://images.unsplash.com/photo-1591160690555-5debfba289f0)
+- [restaurant.webp](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4)
+- [room.webp](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0)
+- [staff.webp](https://images.unsplash.com/photo-1559839734-2b71ea197ec2)
+- [team.webp](https://images.unsplash.com/photo-1622253692010-333f2da6031d)

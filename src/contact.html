@@ -1,0 +1,69 @@
+<button class="bubble" aria-label="Open Clute’s guide" aria-controls="guide" aria-expanded="false" hidden>
+  <img src="assets/clute.webp" alt="" />
+</button>
+<aside data-lenis-prevent id="guide" hidden aria-label="Clute’s site guide">
+  <button class="close" aria-label="Close guide">×</button>
+  <h3>Hi, I’m Clute!</h3>
+  <p>I’m your site guide. What can I help you find?</p>
+  <button data-intent="Preview">Get a free preview</button><a href="pricing.html">Compare prices</a
+  ><a href="demos.html">Try the demos</a><button data-intent="Call">Book a call</button
+  ><a href="faq.html#beta">What’s coming in the beta?</a>
+</aside>
+<dialog aria-labelledby="dialog-title" data-lenis-prevent>
+  <button class="close" aria-label="Close dialog">×</button>
+  <form id="inquiry" method="dialog">
+    <h2 id="dialog-title">Get a free preview</h2>
+    <p id="explain"></p>
+    <label
+      >Your name<input name="person" autocomplete="name" maxlength="60" required pattern=".*\S.*"
+    /></label>
+    <label
+      >Business name<input
+        name="company"
+        autocomplete="organization"
+        maxlength="85"
+        required
+        pattern=".*\S.*"
+    /></label>
+    <label
+      >Email<input
+        type="email"
+        required
+        name="email"
+        autocomplete="email"
+        maxlength="120"
+        pattern=".+@.+\..+"
+    /></label>
+    <fieldset id="time" disabled hidden>
+      <legend>Preferred start time</legend>
+      <div>
+        <label>Date<input type="date" name="day" required /></label
+        ><label>Time<input type="time" name="hour" required /></label>
+      </div>
+      <small id="zone"></small>
+    </fieldset>
+    <label
+      ><span id="prompt">What would you like customers to do?</span
+      ><textarea name="notes" rows="2" maxlength="400"></textarea>
+    </label>
+    <label class="consent"
+      ><input type="checkbox" required /><span
+        >Val and Roice can contact me about this request.
+        <a href="policies.html" target="_blank" rel="noopener">Privacy</a></span
+      ></label
+    >
+    <button class="btn" type="submit">Review email request</button>
+  </form>
+  <div id="review" hidden>
+    <h2 id="review-title">Ready to send?</h2>
+    <p>Send your request from your email account to reach both founders. Nothing has been sent yet.</p>
+    <pre></pre>
+    <div class="actions">
+      <a class="btn" id="mail">Open email app</a
+      ><a class="btn outline" id="gmail" target="_blank" rel="noopener">Use Gmail</a>
+    </div>
+    <p>Or email valcortes@berkeley.edu and qdecast1@jh.edu directly.</p>
+    <button id="copy">Copy request</button><button id="edit">Edit details</button>
+    <p role="status"></p>
+  </div>
+</dialog>

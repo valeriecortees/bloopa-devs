@@ -1,78 +1,78 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>The Good Pup · Clute Devs concept</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="demo.css" />
-    <script src="demo.js" defer></script>
-  </head>
-  <body class="dog">
-    <div class="notice">
-      <a href="index.html#work">Back to Clute Devs</a><span>Fictional business · Demo only</span>
-    </div>
-    <main class="wrap">
-      <div class="row">
-        <span class="logo">The Good Pup</span><button data-choice="0" class="btn">Book now</button>
-      </div>
-      <section class="stage">
-        <div>
-          <h1>Fresh fur. Happy pup.</h1>
-          <p>Gentle one-on-one grooming in Wildomar, from a quick tidy to a full new look.</p>
-          <a class="btn" href="#menu">Explore services</a>
-        </div>
-        <img src="assets/dog2.webp" alt="French bulldog wearing a yellow sweater" />
-      </section>
-      <section id="menu" class="selection">
-        <img src="assets/dog.webp" alt="Freshly brushed dog outdoors" />
-        <div>
-          <h2>Pick a groom</h2>
-          <p>Choose a service to try a sample booking.</p>
-          <button class="choice" data-choice="0">
-            <span>Bath &amp; brush<small>Shampoo, blow dry, and brush</small></span
-            ><span>$40</span>
-          </button>
-          <button class="choice" data-choice="1">
-            <span>The tidy<small>Bath plus a face and paw trim</small></span
-            ><span>$55</span>
-          </button>
-          <button class="choice" data-choice="2">
-            <span>Full groom<small>Head-to-tail trim and nail care</small></span
-            ><span>$80</span>
-          </button>
-        </div>
-      </section>
-      <div class="row">
-        <div>Wildomar, CA<br />Monday–Friday · 8 am–5 pm</div>
-        <a class="btn" href="index.html#contact">Get a site like this</a>
-      </div>
-    </main>
-    <dialog aria-labelledby="title">
-      <button class="close" aria-label="Close" data-close>×</button>
-      <h2 id="title">Sample booking</h2>
-      <form method="dialog">
-        <label
-          >Service<select name="service">
-            <option>Bath &amp; brush · $40</option>
-            <option>The tidy · $55</option>
-            <option>Full groom · $80</option>
-          </select></label
-        ><label
-          >Example time<select name="slot">
-            <option>Wednesday at 10 am</option>
-            <option>Thursday at 1 pm</option>
-            <option>Friday at 3 pm</option>
-          </select></label
-        >
-        <p>Try this flow without entering personal information. Times are illustrative.</p>
-        <button class="btn" type="submit">Preview appointment</button>
-      </form>
-      <div id="sample" hidden>
-        <p></p>
-        <button class="btn" data-close>Done</button>
-      </div>
-    </dialog>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>The Good Pup · Pet groomers demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore The Good Pup, a fictional pet groomers demo by Clute Devs.">
+ <link rel="icon" href="assets/cloud.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo dog" data-site="dog">
+ <header class="demoTop"><a href="demos.html"><img src="assets/cloud.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" selected>Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=dog#preview">Free preview</a></header>
+ <main>
+ <div class="example" id="start"><div class="d-hero">
+ <div class="d-head">
+ <a class="d-logo" href="#start"><svg viewBox="0 0 36 32" fill="currentColor"><ellipse cx="5" cy="13" rx="4" ry="5"/><ellipse cx="13" cy="6" rx="4" ry="5"/><ellipse cx="23" cy="6" rx="4" ry="5"/><ellipse cx="31" cy="13" rx="4" ry="5"/><path d="M6 25Q6 20 14 14Q18 11 22 14Q30 20 30 25Q30 33 18 29Q6 33 6 25"/></svg>The Good Pup</a>
+ <div class="d-links"><a class="" href="#menu">Services</a><a class="" href="#gallery">Gallery</a><a class="" href="#reviews">Reviews</a><a class="" href="#visit">Visit</a></div><button data-book class="d-btn">Book a groom</button></div>
+ <nav aria-label="The Good Pup" class="d-mobile"><a class="" href="#menu">Services</a><a class="" href="#gallery">Gallery</a><a class="" href="#reviews">Reviews</a><a class="" href="#visit">Visit</a></nav>
+ <div class="d-stage">
+ <div class="d-copy">
+ <div class="d-eyebrow">One-on-one dog grooming</div>
+ <h1 class="d-title">A good day<br>to be a <em>dog.</em></h1>
+ <div class="d-blurb">Gentle baths, thoughtful trims, and a little extra time for nervous pups.</div>
+ <div class="d-buttons"><button data-book class="d-btn">Book a groom</button><a class="d-outline" href="#menu">See packages</a></div>
+ <div class="d-proof"><a class="" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> Sample reviews</a></div>
+ </div>
+ <div class="d-image"><img src="assets/poodle.webp" alt="A fluffy cream puppy with a freshly brushed coat" ></div>
+ </div></div></div>
+ <section id="menu" class="section in">
+ <div class="eyeline">The Good Pup</div>
+ <h2>Grooming packages</h2><p class="subtext">Starting prices are for small, short-coated dogs. Choose weight and coat at booking to see the estimated time and cost.</p>
+
+ <div class="options"><article data-type="45"><div><h3>Bath & brush</h3><strong>$42</strong></div><p>A warm bath with coat-specific shampoo, blow dry, brush out, and nail trim.</p>
+ <div class="option-bottom"><small>45 minutes</small><button class="under" data-book="0" aria-label="Choose Bath & brush">Choose</button></div></article><article data-type="60"><div><h3>Bath & tidy</h3><strong>$58</strong></div><p>Everything in the bath, plus a trim around the face, paws, and sanitary areas.</p>
+ <div class="option-bottom"><small>60 minutes</small><button class="under" data-book="1" aria-label="Choose Bath & tidy">Choose</button></div></article><article data-type="90"><div><h3>Full groom</h3><strong>$76</strong></div><p>A bath, nail trim, and full-body haircut to your preferred length.</p>
+ <div class="option-bottom"><small>90 minutes</small><button class="under" data-book="2" aria-label="Choose Full groom">Choose</button></div></article><article data-type="75"><div><h3>De-shedding bath</h3><strong>$64</strong></div><p>A conditioning soak, gentle blowout, and extra undercoat brushing.</p>
+ <div class="option-bottom"><small>75 minutes</small><button class="under" data-book="3" aria-label="Choose De-shedding bath">Choose</button></div></article><article data-type="30"><div><h3>First puppy visit</h3><strong>$35</strong></div><p>A short introduction to handling, brushing, bath sounds, and paw care.</p>
+ <div class="option-bottom"><small>30 minutes</small><button class="under" data-book="4" aria-label="Choose First puppy visit">Choose</button></div></article><article data-type="15"><div><h3>Nail trim</h3><strong>$18</strong></div><p>A quick clip and file, with breaks whenever your pup needs them.</p>
+ <div class="option-bottom"><small>15 minutes</small><button class="under" data-book="5" aria-label="Choose Nail trim">Choose</button></div></article></div>
+ <button class="d-btn" data-book>Book a groom</button></section>
+ <section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>Fresh from the groomer</h2>
+ <div class="photos"><button data-pic="0" aria-label="Enlarge photo of a dog enjoying a gentle shampoo at bath time"><img src="assets/groom.webp" alt="A dog enjoying a gentle shampoo at bath time" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of a smiling collie outdoors"><img src="assets/dog.webp" alt="A smiling collie outdoors" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of a french bulldog in a yellow hoodie"><img src="assets/dog2.webp" alt="A French bulldog in a yellow hoodie" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of a fluffy cream puppy with a freshly brushed coat"><img src="assets/poodle.webp" alt="A fluffy cream puppy with a freshly brushed coat" loading="lazy"></button></div></div></section>
+ <section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
+ <div class="quotes"><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“Our rescue needs a little time to say hello. They let her sniff around, then started with a brush on the floor.”</blockquote><figcaption>Pip’s family<small>First visit</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“They listened when we asked for a round face and a short body. Even his little feet came back perfectly tidy.”</blockquote><figcaption>Mochi’s family<small>Full groom</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I could see the larger dog estimate before I picked a time. There was much less fur on the couch that week.”</blockquote><figcaption>Scout’s family<small>De-shedding bath</small></figcaption></figure></div></section>
+ <section class="in section questions"><h2>Good to know</h2><div><details><summary>How do you handle anxious dogs?</summary><p>We work with one dog at a time, use breaks, and stop the groom if a dog becomes distressed.</p></details><details><summary>Do you groom matted coats?</summary><p>We assess the coat together at drop-off. We’ll discuss a shorter clip or a referral before proceeding with any extra work.</p></details><details><summary>What do I need for the first visit?</summary><p>Bring your dog on a leash and have current rabies vaccination documentation available for check-in.</p></details></div></section>
+ <section class="section visit" id="visit"><div class="in location"><div>
+ <div class="eyeline">Visit us</div><h2>Redhawk</h2>
+ <p>Near Redhawk Community Park, with a shaded drop-off area. Please bring your pup on a leash.</p>
+ <a href="https://www.google.com/maps/search/?api=1&query=Redhawk%2C%20Temecula%2C%20CA" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
+ <div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>9 am – 5 pm</dd></div><div><dt>Tuesday</dt><dd>9 am – 5 pm</dd></div><div><dt>Wednesday</dt><dd>9 am – 5 pm</dd></div><div><dt>Thursday</dt><dd>9 am – 5 pm</dd></div><div><dt>Friday</dt><dd>9 am – 5 pm</dd></div><div><dt>Saturday</dt><dd>9 am – 4 pm</dd></div></dl></div>
+ <div><h3>Contact</h3><p>Have a question before you book?</p>
+ <button class="d-btn" data-book>Book a groom</button><button class="under" id="ask">Try an inquiry</button></div>
+ </div></section>
+ </main>
+ <footer><div class="in"><div><strong>The Good Pup</strong><p>A fictional website by Clute Devs. All reviews and bookings are examples.</p></div><a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Good Pup</div>
+ <h2 id="book-title" tabindex="-1">Book a groom</h2>
+ <form id="plan" method="dialog">
+ <label>Service<select name="service"><option value="0" data-cost="42" data-duration="45">Bath & brush · $42</option><option value="1" data-cost="58" data-duration="60">Bath & tidy · $58</option><option value="2" data-cost="76" data-duration="90">Full groom · $76</option><option value="3" data-cost="64" data-duration="75">De-shedding bath · $64</option><option value="4" data-cost="35" data-duration="30">First puppy visit · $35</option><option value="5" data-cost="18" data-duration="15">Nail trim · $18</option></select></label>
+ <label id="variation">Dog size<select name="variant"><option >Up to 20 lb</option><option >21–40 lb</option><option >41–65 lb</option><option >Over 65 lb</option></select></label>
+ <label id="extra"><input type="checkbox" name="addon" data-cost="15" data-duration="15"> Long or double coat · +$15</label>
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=dog#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>Do you groom matted coats?</option><option>What do I need for the first visit?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[null,[9,17],[9,17],[9,17],[9,17],[9,17],[9,16]]</script>
+ </body></html>
