@@ -7,6 +7,23 @@
 @view-transition {
   navigation: auto;
 }
+/* The new page must accept taps even during its entrance. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(root) {
+  animation: arrive 0.22s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.68;
+    transform: translateY(5px);
+  }
+}
 * {
   box-sizing: border-box;
 }

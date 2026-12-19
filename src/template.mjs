@@ -65,6 +65,8 @@ export function sitePage(s, sites) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${s.name} · ${s.category} demo by Clute Devs</title>
  <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional ${s.category.toLowerCase()} demo by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ ${s.id === "barber" || s.id === "nails" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
  <link rel="icon" href="assets/cloud.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
  <body class="demo ${s.id}" data-site="${s.id}">
  <header class="demoTop"><a href="demos.html"><img src="assets/cloud.svg" width="27" height="21" alt="">All demos</a>

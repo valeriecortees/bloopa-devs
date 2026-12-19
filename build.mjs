@@ -3,7 +3,11 @@ import fs from "node:fs";
 import { sites } from "./src/businesses.mjs";
 import { hero, sitePage } from "./src/template.mjs";
 const part = (name) => fs.readFileSync(new URL("./src/" + name + ".html", import.meta.url), "utf8");
-const save = (name, data) => fs.writeFileSync(new URL("./dist/" + name + ".html", import.meta.url), data.replace(/[ \t]+$/gm,"").trim()+"\n");
+const save = (name, data) =>
+  fs.writeFileSync(
+    new URL("./dist/" + name + ".html", import.meta.url),
+    data.replace(/[ \t]+$/gm, "").trim() + "\n",
+  );
 const nav = {
   demos: "Demos",
   services: "Services",
@@ -67,7 +71,7 @@ for (const [id, content] of Object.entries(pages)) {
  <meta name="description" content="${title}. Work directly with Val and Roice on an affordable website for your business. Try interactive demos, compare estimates, and request a free preview.">
  <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/cloud.svg">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('id="work"') ? '<link rel="stylesheet" href="examples.css">' : ""}
+ <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('id="work"') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css">' : ""}
  <script defer src="assets/lenis.min.js"></script><script defer src="app.js"></script>
  </head><body class="${home ? "home" : "inside"}" id="top">
  <a href="#main" class="skip">Skip to content</a>${part("symbols")}${header(id)}
