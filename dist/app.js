@@ -44,7 +44,7 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
-let opener;
+let guideTrigger;
 function setGuide(open) {
   guide.hidden = !open;
   for (const btn of [bubble, mascot]) btn.setAttribute("aria-expanded", String(open));
@@ -55,12 +55,12 @@ function setGuide(open) {
 }
 for (const btn of [mascot, bubble])
   btn.onclick = () => {
-    opener = btn;
+    guideTrigger = btn;
     setGuide(guide.hidden);
   };
 function closeGuide() {
   setGuide(false);
-  opener?.focus({ preventScroll: true });
+  guideTrigger?.focus({ preventScroll: true });
 }
 $("#guide .close").onclick = closeGuide;
 addEventListener("keydown", (event) => {
