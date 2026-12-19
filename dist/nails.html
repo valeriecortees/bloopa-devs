@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Blush Nail Studio · Clute Devs concept</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body class="nails">
+    <div class="notice">
+      <a href="index.html#work">Back to Clute Devs</a><span>Fictional business · Demo only</span>
+    </div>
+    <main class="wrap">
+      <div class="row">
+        <span class="logo">Blush Nail Studio</span><button data-choice="0" class="btn">Book now</button>
+      </div>
+      <section class="stage">
+        <div>
+          <h1>A little time for you.</h1>
+          <p>Sheer color, hand-painted details, and gel manicures at our Murrieta studio.</p>
+          <a class="btn" href="#menu">Explore services</a>
+        </div>
+        <img src="assets/nails2.webp" alt="Soft neutral and pink manicure" />
+      </section>
+      <section id="menu" class="selection">
+        <img src="assets/nails.webp" alt="Dark glossy and patterned nails" />
+        <div>
+          <h2>The nail menu</h2>
+          <p>Choose a service to try a sample booking.</p>
+          <button class="choice" data-choice="0">
+            <span>Bare manicure<small>Shape, buff, and classic polish</small></span
+            ><span>$30</span>
+          </button>
+          <button class="choice" data-choice="1">
+            <span>Signature gel<small>Cuticle care and gel color</small></span
+            ><span>$48</span>
+          </button>
+          <button class="choice" data-choice="2">
+            <span>Art set<small>Gel base with fine line details</small></span
+            ><span>$68</span>
+          </button>
+        </div>
+      </section>
+      <div class="row">
+        <div>Murrieta, CA<br />Wednesday–Sunday · 10 am–6 pm</div>
+        <a class="btn" href="index.html#contact">Get a site like this</a>
+      </div>
+    </main>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close" data-close>×</button>
+      <h2 id="title">Sample booking</h2>
+      <form method="dialog">
+        <label
+          >Service<select name="service">
+            <option>Bare manicure · $30</option>
+            <option>Signature gel · $48</option>
+            <option>Art set · $68</option>
+          </select></label
+        ><label
+          >Example time<select name="slot">
+            <option>Wednesday at 10 am</option>
+            <option>Thursday at 1 pm</option>
+            <option>Friday at 3 pm</option>
+          </select></label
+        >
+        <p>Try this flow without entering personal information. Times are illustrative.</p>
+        <button class="btn" type="submit">Preview appointment</button>
+      </form>
+      <div id="sample" hidden>
+        <p></p>
+        <button class="btn" data-close>Done</button>
+      </div>
+    </dialog>
+  </body>
+</html>

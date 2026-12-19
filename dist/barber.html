@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>The Modern Barber · Clute Devs concept</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body class="barber">
+    <div class="notice">
+      <a href="index.html#work">Back to Clute Devs</a><span>Fictional business · Demo only</span>
+    </div>
+    <main class="wrap">
+      <div class="row">
+        <span class="logo">The Modern Barber</span><button data-choice="0" class="btn">Book now</button>
+      </div>
+      <section class="stage">
+        <div>
+          <h1>A cut that fits.</h1>
+          <p>Classic cuts, skin fades, and straight razor shaves in the heart of Temecula.</p>
+          <a class="btn" href="#menu">Explore services</a>
+        </div>
+        <img src="assets/barber2.webp" alt="Barber applying a razor to a beard" />
+      </section>
+      <section id="menu" class="selection">
+        <img src="assets/barber.webp" alt="Chairs and mirrors inside a barbershop" />
+        <div>
+          <h2>Our services</h2>
+          <p>Choose a service to try a sample booking.</p>
+          <button class="choice" data-choice="0">
+            <span>Classic cut<small>Consultation, cut, and style</small></span
+            ><span>$38</span>
+          </button>
+          <button class="choice" data-choice="1">
+            <span>Skin fade<small>Tapered sides with a smooth blend</small></span
+            ><span>$45</span>
+          </button>
+          <button class="choice" data-choice="2">
+            <span>Cut &amp; beard<small>A fresh cut with beard shaping</small></span
+            ><span>$60</span>
+          </button>
+        </div>
+      </section>
+      <div class="row">
+        <div>Temecula, CA<br />Tuesday–Saturday · 9 am–6 pm</div>
+        <a class="btn" href="index.html#contact">Get a site like this</a>
+      </div>
+    </main>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close" data-close>×</button>
+      <h2 id="title">Sample booking</h2>
+      <form method="dialog">
+        <label
+          >Service<select name="service">
+            <option>Classic cut · $38</option>
+            <option>Skin fade · $45</option>
+            <option>Cut &amp; beard · $60</option>
+          </select></label
+        ><label
+          >Example time<select name="slot">
+            <option>Wednesday at 10 am</option>
+            <option>Thursday at 1 pm</option>
+            <option>Friday at 3 pm</option>
+          </select></label
+        >
+        <p>Try this flow without entering personal information. Times are illustrative.</p>
+        <button class="btn" type="submit">Preview appointment</button>
+      </form>
+      <div id="sample" hidden>
+        <p></p>
+        <button class="btn" data-close>Done</button>
+      </div>
+    </dialog>
+  </body>
+</html>

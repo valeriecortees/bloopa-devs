@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>The Good Pup · Clute Devs concept</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body class="dog">
+    <div class="notice">
+      <a href="index.html#work">Back to Clute Devs</a><span>Fictional business · Demo only</span>
+    </div>
+    <main class="wrap">
+      <div class="row">
+        <span class="logo">The Good Pup</span><button data-choice="0" class="btn">Book now</button>
+      </div>
+      <section class="stage">
+        <div>
+          <h1>Fresh fur. Happy pup.</h1>
+          <p>Gentle one-on-one grooming in Wildomar, from a quick tidy to a full new look.</p>
+          <a class="btn" href="#menu">Explore services</a>
+        </div>
+        <img src="assets/dog2.webp" alt="French bulldog wearing a yellow sweater" />
+      </section>
+      <section id="menu" class="selection">
+        <img src="assets/dog.webp" alt="Freshly brushed dog outdoors" />
+        <div>
+          <h2>Pick a groom</h2>
+          <p>Choose a service to try a sample booking.</p>
+          <button class="choice" data-choice="0">
+            <span>Bath &amp; brush<small>Shampoo, blow dry, and brush</small></span
+            ><span>$40</span>
+          </button>
+          <button class="choice" data-choice="1">
+            <span>The tidy<small>Bath plus a face and paw trim</small></span
+            ><span>$55</span>
+          </button>
+          <button class="choice" data-choice="2">
+            <span>Full groom<small>Head-to-tail trim and nail care</small></span
+            ><span>$80</span>
+          </button>
+        </div>
+      </section>
+      <div class="row">
+        <div>Wildomar, CA<br />Monday–Friday · 8 am–5 pm</div>
+        <a class="btn" href="index.html#contact">Get a site like this</a>
+      </div>
+    </main>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close" data-close>×</button>
+      <h2 id="title">Sample booking</h2>
+      <form method="dialog">
+        <label
+          >Service<select name="service">
+            <option>Bath &amp; brush · $40</option>
+            <option>The tidy · $55</option>
+            <option>Full groom · $80</option>
+          </select></label
+        ><label
+          >Example time<select name="slot">
+            <option>Wednesday at 10 am</option>
+            <option>Thursday at 1 pm</option>
+            <option>Friday at 3 pm</option>
+          </select></label
+        >
+        <p>Try this flow without entering personal information. Times are illustrative.</p>
+        <button class="btn" type="submit">Preview appointment</button>
+      </form>
+      <div id="sample" hidden>
+        <p></p>
+        <button class="btn" data-close>Done</button>
+      </div>
+    </dialog>
+  </body>
+</html>

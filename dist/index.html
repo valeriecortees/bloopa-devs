@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clute Devs — Web design for small businesses in Southern California</title>
+    <meta
+      name="description"
+      content="Work directly with Val and Roice on an affordable website for your small or midsize business. Explore design concepts, compare estimates, and request a free preview."
+    />
+    <meta name="theme-color" content="#fffaf1" />
+    <link rel="icon" href="assets/cloud.svg" />
+    <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/lenis.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="cal" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5L16 13" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 40 48">
+        <path
+          fill="currentColor"
+          d="M20 0C23 16 24 19 40 24 24 28 23 31 20 48 17 32 16 28 0 24 16 20 17 16 20 0Z"
+        />
+      </symbol>
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path
+          d="M21 11.5c0 5-4 8.5-9.2 8.5a12 12 0 0 1-4-.7l-5 1.5 1.5-4.9A8 8 0 0 1 3 11.5C3 7 7 3 12 3s9 4 9 8.5Z"
+        />
+        <path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.5" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><img width="49" height="37" src="assets/cloud.svg" alt="" />Clute Devs</a
+        >
+        <nav id="navigation" aria-label="Main">
+          <a href="#work">Our work</a><a href="#services">Services</a><a href="#process">Process</a
+          ><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a>
+        </nav>
+        <button class="btn book" data-intent="Call">
+          <svg class="icon"><use href="#cal" /></svg>Book a call
+        </button>
+        <button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="pitch">
+            <div class="kicker">
+              <svg class="sun" viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2m0-21.2L5.4 26.6M10.3 2.2l11.4 27.6m8.1-19.5L2.2 21.7m0-11.4 27.6 11.4M21.7 2.2 10.3 29.8"
+                />
+              </svg>
+              Web design &amp; development
+            </div>
+            <h1>
+              Websites that<br />turn clicks into<br /><span
+                >customers<svg viewBox="0 0 420 25" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M3 19Q119 -6 298 6Q390 11 417 16C424 20 402 19 396 19Q210 4 8 25Q-1 26 3 19"
+                    fill="#efb83e"
+                  /></svg></span
+              >.
+            </h1>
+            <p>We build affordable websites that help small and midsize businesses get found and booked.</p>
+            <div class="actions">
+              <button class="btn" data-intent="Preview">Get a free preview</button
+              ><a class="btn outline" href="#work">See our work</a>
+            </div>
+          </div>
+          <div class="scene">
+            <div class="hello" aria-hidden="true">
+              Hi, I’m Clute!<svg viewBox="0 0 100 72">
+                <path d="M80 2C85 40 57 51 12 48m21-15Q22 44 9 48q14 7 20 18" />
+              </svg>
+            </div>
+            <svg class="twinkle first"><use href="#star" /></svg
+            ><svg class="twinkle second"><use href="#star" /></svg
+            ><svg class="twinkle third"><use href="#star" /></svg
+            ><svg class="twinkle fourth"><use href="#star" /></svg>
+            <button
+              class="mascot"
+              aria-label="Meet Clute, our gold cloud assistant"
+              aria-controls="guide"
+              aria-expanded="false"
+            >
+              <img
+                src="assets/clute.webp"
+                alt="Clute, a fuzzy golden cloud waving hello"
+                width="1280"
+                height="1280"
+                fetchpriority="high"
+              />
+            </button>
+            <div class="shadow"></div>
+          </div>
+        </div>
+      </section>
+      <section class="schools wrap" aria-label="Our team's educational backgrounds">
+        <p>Our team comes from</p>
+        <div class="marks">
+          <span class="berkeley">Berkeley<small>UNIVERSITY OF CALIFORNIA</small></span>
+          <span class="stanford">Stanford<small>University</small></span>
+          <span class="princeton"
+            ><svg viewBox="0 0 46 52" aria-hidden="true">
+              <path fill="currentColor" d="M2 2h42v22Q43 39 23 51 3 40 2 24Z" />
+              <path fill="#fcfaf5" d="M5 14v10q1 12 18 24 16-11 18-24V14L23 31Z" />
+              <path fill="currentColor" d="m5 22 18 17 18-17v-5L23 34 5 17Z" />
+              <path fill="#fcfaf5" d="m10 7 10-1 3 2 3-2 10 1v9l-9-1-4 2-4-2-9 1Z" />
+              <path stroke="currentColor" d="M23 8v8" /></svg
+            >Princeton</span
+          >
+          <span class="hopkins"
+            ><svg viewBox="0 0 43 52" aria-hidden="true">
+              <path fill="currentColor" d="M1 1h41v23Q42 38 21.5 51 1 39 1 24Z" />
+              <path fill="#fcfaf5" d="M3 3h37v20L22 11 3 23ZM5 24l15-9v31Q6 37 5 24" />
+              <path
+                stroke="#fcfaf5"
+                fill="none"
+                stroke-width="1.5"
+                d="M29 33v-8h5l-1 3 2 2-4 6-4-6 2-2M31 21v4"
+              />
+              <path
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.4"
+                d="M8 26q3-2 5 0 2-2 5 0v7q-3-2-5 0-2-2-5 0ZM13 26v7M8 7l3 4 3-4m15 0 3 4 3-4M19 5l3 4 3-4"
+              /></svg
+            ><span>Johns Hopkins<small>UNIVERSITY</small></span></span
+          >
+        </div>
+      </section>
+      <section class="block work" id="work">
+        <div class="wrap">
+          <div class="heading">
+            <div>
+              <div class="kicker">Our work</div>
+              <h2>Picture your business here.</h2>
+            </div>
+            <div class="controls" role="group" aria-label="Showcase controls">
+              <button aria-label="Previous concept" data-shift="-1">‹</button
+              ><button aria-label="Next concept" data-shift="1">›</button>
+            </div>
+          </div>
+          <p>
+            Try a menu or walk through a booking. These are interactive concepts for fictional businesses.
+          </p>
+          <div
+            class="showcase"
+            tabindex="0"
+            role="region"
+            aria-label="Website concepts"
+            data-lenis-prevent-horizontal
+          >
+            <a href="barber.html" class="project barber"
+              ><div class="cover">
+                <img loading="lazy" alt="Barber giving a hot towel shave" src="assets/barber2.webp" /><span
+                  >The Modern<br />Barber</span
+                >
+              </div>
+              <div class="caption">
+                <div>
+                  <h3>The Modern Barber</h3>
+                  Barbershop · Concept
+                </div>
+                <b>View demo</b>
+              </div></a
+            >
+            <a href="nails.html" class="project nails"
+              ><div class="cover">
+                <img loading="lazy" alt="Neutral and rose nail art" src="assets/nails2.webp" /><span
+                  >Blush<small>NAIL STUDIO</small></span
+                >
+              </div>
+              <div class="caption">
+                <div>
+                  <h3>Blush Nail Studio</h3>
+                  Nail salon · Concept
+                </div>
+                <b>View demo</b>
+              </div></a
+            >
+            <a href="dog.html" class="project dog"
+              ><div class="cover">
+                <img loading="lazy" alt="French bulldog in a yellow sweatshirt" src="assets/dog2.webp" /><span
+                  >The<br />Good Pup</span
+                >
+              </div>
+              <div class="caption">
+                <div>
+                  <h3>The Good Pup</h3>
+                  Pet grooming · Concept
+                </div>
+                <b>View demo</b>
+              </div></a
+            >
+          </div>
+          <div class="track"><div></div></div>
+        </div>
+      </section>
+      <section class="block wrap" id="services">
+        <div class="kicker">Services</div>
+        <h2>From local search to a full calendar.</h2>
+        <div class="columns">
+          <article>
+            <svg viewBox="0 0 64 64">
+              <circle cx="26" cy="26" r="20" />
+              <path d="m41 40 17 17" />
+              <path class="accent" d="M36 23q0 7-10 16-10-9-10-16a10 10 0 1 1 20 0Z" />
+              <circle cx="26" cy="23" r="3" />
+            </svg>
+            <h3>Help people find you</h3>
+            <p>
+              We write clear page titles and service descriptions, add your hours, and link to directions so
+              local customers know where to go.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 64 64">
+              <rect x="3" y="9" width="52" height="40" rx="5" />
+              <path d="M3 20h52M10 15h1m5 0h1m5 0h1" />
+              <rect class="accent" x="35" y="26" width="24" height="32" rx="4" />
+              <path d="M45 52h4" />
+            </svg>
+            <h3>Show what you do</h3>
+            <p>
+              We design or refresh your site around your photos, pricing, and services. Customers can compare
+              options on a phone as easily as on a laptop.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 64 64">
+              <rect x="6" y="10" width="50" height="46" rx="6" />
+              <path d="M18 4v13M44 4v13M6 25h50" />
+              <path class="accent" d="m20 39 8 8 14-15" />
+            </svg>
+            <h3>Make booking easy</h3>
+            <p>
+              Give visitors a short path to your existing scheduler, a call, or a quote request. We test each
+              step with you before launch.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="block process" id="process">
+        <div class="wrap divide">
+          <div>
+            <div class="kicker">Our process</div>
+            <h2>Small team.<br />Smaller overhead.</h2>
+            <p>
+              Talk directly to Val and Roice. Our three developers reuse the parts customers already know,
+              like menus and booking forms. That leaves more of your budget for design, copy, and photography
+              that feel like you.
+            </p>
+            <button class="btn light" data-intent="Preview">Get a free preview</button>
+          </div>
+          <div class="steps">
+            <article>
+              <h3>Tell us how you work</h3>
+              <p>
+                Send your business name and what you want customers to do. We’ll put together a free homepage
+                preview before you commit.
+              </p>
+            </article>
+            <article>
+              <h3>Pick the scope together</h3>
+              <p>
+                Review the preview with a founder. We agree on pages, price, revisions, and a timeline in
+                writing before the build begins.
+              </p>
+            </article>
+            <article>
+              <h3>Approve your site and go live</h3>
+              <p>
+                We check links, layouts, and forms with you, then connect your domain. Choose ongoing care or
+                manage your own updates.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="block wrap" id="pricing">
+        <div class="kicker">Pricing</div>
+        <h2>How much website do you need?</h2>
+        <p>
+          These are one-time estimates in USD. We’ll confirm your quote and any third-party costs before you
+          decide.
+        </p>
+        <div class="columns plans">
+          <article>
+            <h3>Starter</h3>
+            <strong>$750</strong>
+            <p>One page for the essentials.</p>
+            <ul>
+              <li>Mobile-friendly layout</li>
+              <li>Services, hours, and directions</li>
+              <li>Tap-to-call and email links</li>
+            </ul>
+            <button class="btn outline" data-intent="Starter">Ask about Starter</button>
+          </article>
+          <article>
+            <h3>Professional</h3>
+            <strong>$1,000</strong>
+            <p>3–5 pages for a growing business.</p>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Branded service pages</li>
+              <li>Booking links and on-page SEO</li>
+            </ul>
+            <button class="btn" data-intent="Professional">Ask about Professional</button>
+          </article>
+          <article>
+            <h3>Premium</h3>
+            <strong>$1,500</strong>
+            <p>5–6 pages with custom features.</p>
+            <ul>
+              <li>Everything in Professional</li>
+              <li>Custom layouts and galleries</li>
+              <li>Forms or booking integrations</li>
+            </ul>
+            <button class="btn outline" data-intent="Premium">Ask about Premium</button>
+          </article>
+        </div>
+        <p class="care">
+          <b>Optional site care · Estimated $99/month</b> &nbsp; Ask about hosting, backups, technical
+          support, and minor edits.
+        </p>
+      </section>
+      <section class="about block" id="about">
+        <div class="wrap">
+          <div class="divide">
+            <div>
+              <div class="kicker">About Clute Devs</div>
+              <h2>You’ll know who’s building your site.</h2>
+              <p>
+                We’re a five-person, independent studio in Southern California. Our co-founders lead marketing
+                and work with you directly, from your first call to launch.
+              </p>
+            </div>
+            <div class="founders">
+              <div>
+                <h3>Valerie Cortes</h3>
+                <p>Co-founder · UC Berkeley</p>
+                <a href="mailto:valcortes@berkeley.edu">valcortes@berkeley.edu</a>
+              </div>
+              <div>
+                <h3>Roice De Castro</h3>
+                <p>Co-founder · Johns Hopkins</p>
+                <a href="mailto:qdecast1@jh.edu">qdecast1@jh.edu</a>
+              </div>
+            </div>
+          </div>
+          <div class="experience">
+            <h3>What we bring to the table</h3>
+            <p>
+              Our developers come from Princeton, UC Berkeley, and Stanford. Our team has worked with Meta
+              ads, dropshipping, and interface design, and participated in Cal Neurotech, HackPrinceton, and
+              NASA Space Apps events.
+            </p>
+            <p>
+              Before Clute, one teammate ran an independent eBay store with over $65,000 in gross sales across
+              325+ fulfilled orders and built two games that each averaged over 2,000 active players.
+            </p>
+            <small
+              >Schools are listed for individual backgrounds. Clute Devs is independent and has no university
+              sponsorship.</small
+            >
+          </div>
+        </div>
+      </section>
+      <section class="block wrap divide faq" id="faq">
+        <div>
+          <div class="kicker">FAQ</div>
+          <h2>Good questions.</h2>
+          <button class="btn outline" data-intent="Question">Ask us anything</button>
+        </div>
+        <div>
+          <details open>
+            <summary>What’s in the free preview?</summary>
+            <p>
+              We’ll show you a private homepage concept using your business name, services, and style. There’s
+              no payment or commitment to see it.
+            </p>
+          </details>
+          <details>
+            <summary>How long will my website take?</summary>
+            <p>
+              Page count, content, and integrations affect timing. On our call we’ll check what you already
+              have, then include a proposed launch date and review milestones in your quote.
+            </p>
+          </details>
+          <details>
+            <summary>Can I keep my current booking system?</summary>
+            <p>
+              Yes, if it supports a public booking link. We can also check whether your provider offers an
+              embedded calendar and whether it costs extra.
+            </p>
+          </details>
+          <details>
+            <summary>Can you redesign an existing site?</summary>
+            <p>
+              Yes. Send us the link and tell us where customers get stuck. We’ll review what to keep, what to
+              change, and how to handle your existing domain.
+            </p>
+          </details>
+          <details>
+            <summary>Who owns the site? Is monthly care required?</summary>
+            <p>
+              Care is optional. Before work begins, we’ll agree in writing on ownership, hosting access,
+              third-party licenses, handoff, and how you can make changes after launch.
+            </p>
+          </details>
+          <details id="beta">
+            <summary>What does Clute’s free beta include?</summary>
+            <p>
+              We’re building a chat assistant for clients. The plan is for Clute to collect update requests
+              and prepare routine changes for our team to approve before anything goes live. Sign a website
+              project with us now and you’ll get free first access when the beta opens. We’re aiming for the
+              next few months. Today, Clute can guide you around this site.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="contact block" id="contact">
+        <div class="wrap divide">
+          <div>
+            <div class="kicker">Let’s talk</div>
+            <h2>See your site before you commit.</h2>
+            <p>Request a free preview or suggest a time to talk with Val and Roice.</p>
+            <div class="actions">
+              <button class="btn" data-intent="Preview">Get a free preview</button
+              ><button class="btn outline" data-intent="Call">Book a call</button>
+            </div>
+          </div>
+          <div class="invitation">
+            <img src="assets/clute.webp" loading="lazy" alt="" />
+            <div>
+              <h3>Clute is learning the ropes.</h3>
+              <p>Start a project now for free early access to our upcoming client assistant.</p>
+              <a href="#beta">About the beta</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footrow">
+          <div>
+            <a class="brand" href="#top"
+              ><img width="49" height="37" src="assets/cloud.svg" alt="" />Clute Devs</a
+            >
+            <p>Serving Temecula, Murrieta, and nearby Southern California communities.</p>
+          </div>
+          <div>
+            <a href="#work">Our work</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
+          </div>
+          <div>
+            <a href="mailto:valcortes@berkeley.edu">valcortes@berkeley.edu</a
+            ><a href="mailto:qdecast1@jh.edu">qdecast1@jh.edu</a>
+          </div>
+        </div>
+        <div class="fine">
+          <span>© 2026 Clute Devs</span><a href="policies.html">Privacy &amp; cookies</a
+          ><a href="policies.html#terms">Terms &amp; refunds</a>
+        </div>
+      </div>
+    </footer>
+    <button class="bubble" aria-label="Open Clute’s guide" aria-controls="guide" aria-expanded="false" hidden>
+      <img src="assets/clute.webp" alt="" />
+    </button>
+    <aside data-lenis-prevent id="guide" hidden aria-label="Clute’s site guide">
+      <button class="close" aria-label="Close guide">×</button>
+      <h3>Hi, I’m Clute!</h3>
+      <p>I’m your site guide. What can I help you find?</p>
+      <button data-intent="Preview">Get a free preview</button><a href="#pricing">Compare prices</a
+      ><button data-intent="Call">Book a call</button><a href="#beta">What’s coming in the beta?</a>
+    </aside>
+    <dialog aria-labelledby="dialog-title" data-lenis-prevent>
+      <button class="close" aria-label="Close dialog">×</button>
+      <form id="inquiry" method="dialog">
+        <h2 id="dialog-title">Get a free preview</h2>
+        <p id="explain"></p>
+        <label
+          >Your name<input name="person" autocomplete="name" maxlength="60" required pattern=".*\S.*"
+        /></label>
+        <label
+          >Business name<input
+            name="company"
+            autocomplete="organization"
+            maxlength="85"
+            required
+            pattern=".*\S.*"
+        /></label>
+        <label
+          >Email<input
+            type="email"
+            required
+            name="email"
+            autocomplete="email"
+            maxlength="120"
+            pattern=".+@.+\..+"
+        /></label>
+        <fieldset id="time" disabled hidden>
+          <legend>Preferred start time</legend>
+          <div>
+            <label>Date<input type="date" name="day" required /></label
+            ><label>Time<input type="time" name="hour" required /></label>
+          </div>
+          <small id="zone"></small>
+        </fieldset>
+        <label
+          ><span id="prompt">What would you like customers to do?</span
+          ><textarea name="notes" rows="2" maxlength="400"></textarea>
+        </label>
+        <label class="consent"
+          ><input type="checkbox" required /><span
+            >Val and Roice can contact me about this request.
+            <a href="policies.html" target="_blank" rel="noopener">Privacy</a></span
+          ></label
+        >
+        <button class="btn" type="submit">Review email request</button>
+      </form>
+      <div id="review" hidden>
+        <h2 id="review-title">Ready to send?</h2>
+        <p>Send your request from your email account to reach both founders. Nothing has been sent yet.</p>
+        <pre></pre>
+        <div class="actions">
+          <a class="btn" id="mail">Open email app</a
+          ><a class="btn outline" id="gmail" target="_blank" rel="noopener">Use Gmail</a>
+        </div>
+        <p>Or email valcortes@berkeley.edu and qdecast1@jh.edu directly.</p>
+        <button id="copy">Copy request</button><button id="edit">Edit details</button>
+        <p role="status"></p>
+      </div>
+    </dialog>
+  </body>
+</html>
