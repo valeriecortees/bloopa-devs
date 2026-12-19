@@ -900,11 +900,11 @@ dialog {
   z-index: 11;
 }
 .bubble {
-  right: 24px;
+  right: clamp(8px, 6.25vw - 62px, 24px);
   bottom: 22px;
   border-radius: 50%;
-  height: 70px;
-  width: 70px;
+  height: clamp(44px, 5vw, 60px);
+  width: clamp(44px, 5vw, 60px);
 }
 .bubble img {
   width: 88%;
@@ -1051,6 +1051,7 @@ form > .btn {
   margin-bottom: 22px;
 }
 @media (max-width: 1060px) {
+  .caption { padding-right: 20px; }
   .wrap {
     width: 90%;
   }
@@ -1306,6 +1307,7 @@ form > .btn {
     aspect-ratio: 1.3;
   }
   .caption {
+    padding-right: 38px;
     font-size: 0.89rem;
   }
   .caption h3 {
@@ -1370,10 +1372,10 @@ form > .btn {
     width: 100%;
   }
   .bubble {
-    right: 12px;
+    right: 8px;
     bottom: 12px;
-    height: 55px;
-    width: 55px;
+    height: 48px;
+    width: 48px;
   }
   #guide {
     right: 4%;
