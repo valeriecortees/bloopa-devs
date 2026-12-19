@@ -6,7 +6,7 @@ An independent design studio website with a six-industry demo library. The publi
 
 1. Edit the shared content in `src/*.html`, especially `src/pricing.html` for the three estimates and care plan. Agency navigation, section ordering, and titles are in `build.mjs`.
 2. Edit demo data in `src/businesses.mjs`. Change shared demo markup in `src/template.mjs`. The thumbnail and the large hero use the same template.
-3. Run `node build.mjs` with Node 20 or newer. This updates the generated pages in `dist/`. CSS, JavaScript, and local assets are maintained directly in `dist/`. The shared demo hero styles are in `dist/examples.css`. Scheduling and pricing rules are in `dist/demo.js`.
+3. Run `node build.mjs` with Node 20 or newer. This updates the generated pages in `dist/`. CSS, JavaScript, and local assets are maintained directly in `dist/`. The generator embeds `dist/app.js` in agency pages so the navigation and forms work before smooth scrolling loads. Run the build after changing this script. The shared demo hero styles are in `dist/examples.css`. Scheduling and pricing rules are in `dist/demo.js`.
 4. Preview locally with `python3 -m http.server 3000 --directory dist` at http://localhost:3000. Check the mobile menu and request flow after updates. Publish the entire `dist/` directory including its generated HTML.
 
 ## Operations

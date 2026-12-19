@@ -9,10 +9,15 @@ const dialog = $("dialog");
 const form = $("#inquiry");
 const review = $("#review");
 const beta = $("#beta");
-const lenis =
-  !reduced.matches && window.Lenis
-    ? new Lenis({ autoRaf: true, lerp: 0.115, anchors: { offset: -8 }, allowNestedScroll: true })
-    : null;
+let lenis = null;
+// The form and navigation work immediately, before optional smooth scrolling is ready.
+function enableMotion() {
+  if (reduced.matches || !window.Lenis || lenis) return;
+  lenis = new Lenis({ autoRaf: true, lerp: 0.115, anchors: { offset: -8 }, allowNestedScroll: true });
+  if (dialog.open) lenis.stop();
+}
+enableMotion();
+document.addEventListener("DOMContentLoaded", enableMotion, { once: true });
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   nav.classList.toggle("open", open);

@@ -11,19 +11,9 @@
   font-display: swap;
 }
 
-@view-transition {
-  navigation: auto;
-}
-/* The new page must accept taps even during its entrance. */
-::view-transition {
-  pointer-events: none;
-}
-::view-transition-old(root) {
-  animation: none;
-  opacity: 0;
-}
-::view-transition-new(root) {
-  animation: arrive 0.22s ease-out;
+/* Animate only page content. Keep navigation live throughout the change. */
+main {
+  animation: arrive 0.28s ease-out;
 }
 @keyframes arrive {
   from {
@@ -1383,9 +1373,7 @@ footer:after {
   }
   *,
   *::before,
-  *::after,
-  ::view-transition-new(root),
-  ::view-transition-old(root) {
+  *::after {
     animation: none !important;
     transition: none !important;
   }

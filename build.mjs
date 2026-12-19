@@ -72,11 +72,12 @@ for (const [id, content] of Object.entries(pages)) {
  <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/cloud.svg">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('id="work"') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css">' : ""}
- <script defer src="assets/lenis.min.js"></script><script defer src="app.js"></script>
+ <script defer src="assets/lenis.min.js"></script>
  </head><body class="${home ? "home" : "inside"}" id="top">
  <a href="#main" class="skip">Skip to content</a>${part("symbols")}${header(id)}
  <main id="main">${home || id === "demos" || id === "policies" ? content : content.replace("<h2>", "<h1>").replace("</h2>", "</h1>")}${id === "policies" ? "" : callout}</main>
- ${part("footer")}${part("contact")}</body></html>`,
+ ${part("footer")}${part("contact")}
+ <script>${fs.readFileSync(new URL("./dist/app.js", import.meta.url), "utf8")}</script></body></html>`,
   );
 }
 for (const s of sites) save(s.id, sitePage(s, sites));
