@@ -297,7 +297,7 @@ if (motion) {
   function animate(enabled) {
     running = enabled;
     track.setAttribute("aria-live", running ? "off" : "polite");
-    control.textContent = running ? "Ⅱ" : "▶";
+    control.classList.toggle("paused", !running);
     control.setAttribute("aria-label", running ? "Pause slides" : "Play slides");
     schedule();
   }

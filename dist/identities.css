@@ -409,6 +409,20 @@ html:has(.dog.demo) {
   font-weight: 700;
   min-width: 1.8em;
 }
+.spa-play:before {
+  content: "";
+  width: 9px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+  box-sizing: border-box;
+}
+.spa-play.paused:before {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 10px solid currentColor;
+  border-right: 0;
+}
 .spa-controls button:hover {
   background: #ffffff56;
 }
@@ -512,7 +526,9 @@ html:has(.dog.demo) {
   border: 1px solid #6a858d;
   background: #fff;
   color: #244254;
-  transition: background 0.3s;
+  transition:
+    background 0.18s,
+    color 0.18s;
 }
 .concern-options button:hover,
 .concern-options [aria-pressed="true"] {
@@ -795,8 +811,8 @@ html:has(.dog.demo) {
   font-size: 1em;
   letter-spacing: -0.105em;
 }
-.nails .brandtype:first-letter {
-  font-style: italic;
+.nails .brandtype {
+  word-spacing: 0.13em;
 }
 .nails .brand-book {
   color: #292013;
@@ -1116,6 +1132,9 @@ html:has(.dog.demo) {
 }
 .clinic .cover .cover-facts {
   max-width: 42cqw;
+}
+.clinic.front .continue {
+  display: none;
 }
 .clinic .cover-core {
   margin-block: auto;
@@ -1514,5 +1533,59 @@ html:has(.dog.demo) {
 @media (prefers-reduced-motion: reduce) {
   .spa-slides {
     transition: none;
+  }
+}
+/* Keep the demo switcher in the margin, away from offers and booking controls. */
+@media (min-width: 820px) {
+  .demo:is(.spa, .barber, .nails, .dog) .demo-tools {
+    left: 0;
+    bottom: 11vh;
+  }
+  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle {
+    writing-mode: vertical-rl;
+    width: 29px;
+    padding: 13px 0;
+    border-radius: 0 10px 10px 0;
+    border-left: 0;
+  }
+  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle svg {
+    transform: rotate(90deg);
+    width: 11px;
+  }
+  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle[aria-expanded="true"] svg {
+    transform: rotate(-90deg);
+  }
+  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle:hover {
+    transform: none;
+  }
+  .demo:is(.spa, .barber, .nails, .dog) #demo-choices {
+    left: 38px;
+    bottom: 0;
+  }
+}
+@media (max-width: 819px) {
+  .demo.spa .updates {
+    padding-bottom: 58px;
+    padding-top: 22px;
+  }
+  .demo.spa .updates > div:first-child > * {
+    margin-top: 0.4em;
+  }
+  .demo .pup-strip > div:nth-child(3) {
+    min-width: 0;
+  }
+}
+@media (min-width: 701px) and (max-width: 940px) {
+  .demo.barber .sign-wall {
+    height: 65vw;
+  }
+  .demo.barber.front .site-nav:not(.scrolled) {
+    background: linear-gradient(#efe8ddb8, transparent);
+  }
+  .demo.clinic .cover-actions {
+    gap: 6px;
+  }
+  .demo.clinic .cover .cover-actions > * {
+    padding-inline: 12px;
   }
 }

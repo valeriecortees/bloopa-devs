@@ -171,7 +171,7 @@ const slides = [
 function spaCover(mini) {
   const controls = mini ? "span" : "button";
   const row = (label, action, contents = "") =>
-    `<${controls} aria-label="${label}" data-spa-slide="${action}">${contents}</${controls}>`;
+    `<${controls} ${mini ? "" : `aria-label="${label}"`} data-spa-slide="${action}">${contents}</${controls}>`;
   return `<div class="spa-motion" ${mini ? "" : 'role="region" aria-label="Facial highlights" aria-roledescription="carousel"'}>
  <div class="spa-slides">${(mini ? slides.slice(0, 1) : slides)
    .map(
@@ -182,7 +182,7 @@ function spaCover(mini) {
  <div class="spa-copy"><div class="spa-headline">${title}</div><div>${description}</div>${link(mini, cta, url, "brand-book")}</div></div>`,
    )
    .join("")}</div>
- <div class="spa-controls">${mini ? "" : '<button class="spa-play" aria-label="Pause slides">Ⅱ</button>'}${row("Previous slide", "prev", "‹")}${slides.map(([, , name], i) => row(name, i)).join("")}${row("Next slide", "next", "›")}</div></div>`;
+ <div class="spa-controls">${mini ? "" : '<button class="spa-play" aria-label="Pause slides"></button>'}${row("Previous slide", "prev", "‹")}${slides.map(([, , name], i) => row(name, i)).join("")}${row("Next slide", "next", "›")}</div></div>`;
 }
 function subscribe(mini) {
   return `<div class="updates"${mini ? "" : ' id="updates"'}><div>Join the Solenne mailing list for last-minute openings and seasonal offers.${link(mini, "See this month’s offer", "spa.html#offers")}</div>
