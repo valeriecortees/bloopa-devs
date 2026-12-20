@@ -39,20 +39,24 @@
       ><svg aria-hidden="true" class="twinkle second"><use href="#star" /></svg
       ><svg aria-hidden="true" class="twinkle third"><use href="#star" /></svg
       ><svg aria-hidden="true" class="twinkle fourth"><use href="#star" /></svg>
-      <button
-        class="mascot"
-        aria-label="Meet Clute, our cloud guide"
-        aria-controls="guide"
-        aria-expanded="false"
-      >
+      <div class="mascot">
         <img
-          src="assets/clute.webp"
-          alt="Clute, a smiling off-white plush cloud waving hello"
-          width="1254"
-          height="1254"
-          fetchpriority="high"
+          src="assets/clute.svg"
+          width="540"
+          height="430"
+          alt="Clute, a little oat-colored jelly wave with two curious eyes"
         />
-      </button>
+        <canvas width="540" height="430" aria-hidden="true" hidden></canvas>
+        <svg viewBox="0 0 540 430" class="surface">
+          <path
+            role="button"
+            tabindex="0"
+            aria-label="Squish Clute"
+            aria-description="Press Enter or Space to bounce Clute. You can also press and drag."
+            fill="transparent"
+          />
+        </svg>
+      </div>
       <div class="shadow"></div>
     </div>
   </div>

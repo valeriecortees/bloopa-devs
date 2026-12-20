@@ -3,7 +3,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const nav = $("nav");
 const menu = $(".hamburger");
 const bubble = $(".bubble");
-const mascot = $(".mascot");
+
 const guide = $("#guide");
 const dialog = $("dialog");
 const form = $("#inquiry");
@@ -25,9 +25,9 @@ function setMenu(open) {
 menu.onclick = () => setMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) setMenu(false);
-  if (event.target.closest('a[href="faq.html#beta"]') && beta && location.pathname.endsWith("/faq.html"))
+  if (event.target.closest('a[href="faq.html#beta"]') && beta && /\/faq(?:\.html)?$/.test(location.pathname))
     beta.open = true;
-  if (!event.target.closest(".mascot,.bubble,#guide") || event.target.closest("#guide a")) setGuide(false);
+  if (!event.target.closest(".bubble,#guide") || event.target.closest("#guide a")) setGuide(false);
 });
 function revealBeta() {
   if (location.hash === "#beta" && beta) beta.open = true;
@@ -36,39 +36,26 @@ revealBeta();
 addEventListener("hashchange", revealBeta);
 const header = $("header");
 const hero = $(".hero");
-let last = 0;
-let settle;
 function onScroll() {
   header.classList.toggle("past", scrollY > 12);
   bubble.hidden = !!hero && scrollY < hero.offsetHeight * 0.72 && guide.hidden;
-  if (mascot && !reduced.matches && scrollY < innerHeight) {
-    const tilt = Math.max(-6, Math.min(6, (scrollY - last) * 0.22));
-    mascot.style.setProperty("--tilt", tilt + "deg");
-    clearTimeout(settle);
-    settle = setTimeout(() => mascot.style.removeProperty("--tilt"), 140);
-  }
-  last = scrollY;
 }
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
-let guideTrigger;
+
 function setGuide(open) {
   guide.hidden = !open;
-  for (const btn of [bubble, mascot].filter(Boolean)) btn.setAttribute("aria-expanded", String(open));
+  bubble.setAttribute("aria-expanded", String(open));
   if (open) {
     setMenu(false);
     guide.querySelector("button").focus({ preventScroll: true });
   }
 }
-for (const btn of [mascot, bubble].filter(Boolean))
-  btn.onclick = () => {
-    guideTrigger = btn;
-    setGuide(guide.hidden);
-  };
+bubble.onclick = () => setGuide(guide.hidden);
 function closeGuide() {
   setGuide(false);
-  guideTrigger?.focus({ preventScroll: true });
+  bubble.focus({ preventScroll: true });
 }
 $("#guide .close").onclick = closeGuide;
 addEventListener("keydown", (event) => {
@@ -219,3 +206,112 @@ if (location.hash === "#preview") {
     fields.notes.value = "I liked your " + project.querySelector("h3").textContent.toLowerCase() + " demo. ";
   history.replaceState(null, "", location.pathname);
 }
+
+function setupCalculator(root) {
+  const inputs = Array.from(root.querySelectorAll("input"));
+  const amount = root.querySelector("output strong");
+  const explanation = root.querySelector("output span:last-child");
+  const usd = Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    signDisplay: "exceptZero",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  const count = Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  function updateImpact() {
+    const invalid = inputs.find((field) => !field.validity.valid);
+    if (invalid) {
+      amount.textContent = "—";
+      explanation.textContent = invalid.validationMessage;
+      return;
+    }
+    const [visits, price, start, end] = inputs.map((field) => field.valueAsNumber);
+    const baseline = (visits * start) / 100;
+    const scenario = (visits * end) / 100;
+    const delta = Math.round((scenario - baseline) * price * 100) / 100;
+    amount.textContent = usd.format(delta || 0);
+    explanation.textContent =
+      count.format(baseline) + " to " + count.format(scenario) + " bookings per month";
+  }
+  root.addEventListener("input", updateImpact);
+  window.addEventListener("pageshow", updateImpact);
+  updateImpact();
+}
+if ($(".calculator")) setupCalculator($(".calculator"));
+
+// The process is an illustration, never a measure of a real download or order.
+function mountJourney(root) {
+  const slider = root.querySelector("input");
+  const meter = root.querySelector(".meter");
+  const fill = root.querySelector(".fill");
+  const label = root.querySelector(".percentage");
+  const steps = Array.from(root.querySelectorAll(".phase"));
+  let motion = 0,
+    value = 0,
+    started = false;
+  function render(n) {
+    value = Math.min(100, Math.max(n, 0));
+    const progress = Math.round(value);
+    const current = Math.max(0, Math.ceil(progress / 25) - 1);
+    label.textContent = progress + "%";
+    slider.value = progress;
+    slider.setAttribute("aria-valuetext", progress + "%, " + steps[current].textContent);
+    fill.style.width = value + "%";
+    fill.classList.toggle("full", progress === 100);
+    for (const [i, step] of steps.entries()) step.setAttribute("aria-pressed", String(i === current));
+  }
+  function moveTo(n, duration) {
+    cancelAnimationFrame(motion);
+    started = true;
+    if (reduced.matches) {
+      render(n);
+      return;
+    }
+    const start = performance.now(),
+      begin = value;
+    function move(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      const curve = duration > 1000 ? t * (1.25 - 0.25 * t) : 1 - Math.pow(1 - t, 3);
+      render(begin + (n - begin) * curve);
+      if (t < 1) motion = requestAnimationFrame(move);
+    }
+    motion = requestAnimationFrame(move);
+  }
+  function scrub() {
+    cancelAnimationFrame(motion);
+    started = true;
+    render(slider.valueAsNumber);
+  }
+  slider.addEventListener("pointerdown", scrub);
+  slider.addEventListener("input", scrub);
+  for (const button of steps)
+    button.addEventListener("click", () => moveTo(Number(button.dataset.stage), 530));
+  const replay = root.querySelector(".replay");
+  replay.addEventListener("click", () => {
+    if (reduced.matches) {
+      moveTo(value >= 100 ? 0 : 100, 0);
+      return;
+    }
+    render(0);
+    moveTo(100, 4600);
+  });
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) moveTo(100, 0);
+  });
+  if (reduced.matches || !("IntersectionObserver" in window)) render(100);
+  else {
+    render(0);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          if (!started) moveTo(100, 4600);
+        }
+      },
+      { threshold: 0.9 },
+    );
+    observer.observe(meter);
+  }
+}
+if ($(".pathway")) mountJourney($(".pathway"));

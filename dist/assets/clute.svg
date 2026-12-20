@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 430">
+ <defs>
+  <radialGradient id="oat" cx="40%" cy="23%" r="82%">
+   <stop stop-color="#fffdf7"/><stop offset=".52" stop-color="#efe5d4"/><stop offset=".85" stop-color="#d7c5af"/><stop offset=".97" stop-color="#c9b4a2"/><stop offset="1" stop-color="#e7d8ce"/>
+  </radialGradient>
+  <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ </defs>
+ <path fill="url(#oat)" d="M68 261 C68 219 97 197 146 186 S205 145 241 108 C310 34 399 72 441 164 C462 208 472 264 470 299 C467 374 399 380 321 353 C258 332 232 346 198 349 C126 357 68 313 68 261Z"/>
+ <path fill="url(#light)" d="M238 150Q295 55 374 109Q307 86 263 156Q236 179 238 150M88 249Q99 206 161 205Q117 219 104 257Q87 264 88 249"/>
+ <g fill="#302d35"><ellipse cx="284" cy="233" rx="13.5" ry="22"/><ellipse cx="344" cy="233" rx="13.5" ry="22"/></g>
+</svg>

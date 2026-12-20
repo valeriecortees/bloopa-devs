@@ -76,13 +76,13 @@ export const sites = [
   {
     id: "nails",
     category: "Nail salons",
-    name: "Blush Nail Studio",
-    logo: "Blush <i>nail studio</i>",
+    name: "Blush Nail Salon",
+    logo: "Blush <i>nail salon</i>",
     area: "Downtown Murrieta",
     region: "Murrieta, CA",
     tag: "Murrieta, California",
     title: "A little time<br><em>for your hands.</em>",
-    description: "Natural nail care, custom art, and quiet appointments at our sunlit Murrieta studio.",
+    description: "Natural nail care, custom art, and quiet appointments at our sunlit Murrieta salon.",
     cta: "Book a manicure",
     link: "View services",
     feature: "Compare manicure styles and include time for gel removal.",
@@ -93,9 +93,9 @@ export const sites = [
       ["nails3", "Pink and gold manicure design on a pink background"],
     ],
     galleryTitle: "The lookbook",
-    menu: "The studio menu",
+    menu: "The service menu",
     intro:
-      "Each manicure starts with shaping, gentle cuticle work, and a color consultation. Bring a photo or pick a look from the studio.",
+      "Each manicure starts with shaping, gentle cuticle work, and a color consultation. Bring a photo or pick a look from our lookbook.",
     items: [
       ["The natural", 32, 35, "A hand massage and buffed shine or a single shade of classic lacquer."],
       ["Soft gel", 48, 50, "A thin soak-off gel in a single shade, finished with nourishing cuticle oil."],
@@ -107,7 +107,7 @@ export const sites = [
         110,
         "An individual design across ten natural nails. We plan the palette together.",
       ],
-      ["Studio pedicure", 54, 55, "A warm soak, exfoliation, massage, and your choice of regular polish."],
+      ["Classic pedicure", 54, 55, "A warm soak, exfoliation, massage, and your choice of regular polish."],
     ],
     option: "Appointment style",
     options: ["Classic appointment", "Quiet appointment", "Color consultation"],
@@ -145,7 +145,7 @@ export const sites = [
     ],
     hours: [[10, 16], null, [10, 18], [10, 18], [10, 19], [10, 19], [9, 17]],
     directions:
-      "The studio is in the downtown shopping district. Look for street parking near Washington Avenue.",
+      "The salon is in the downtown shopping district. Look for street parking near Washington Avenue.",
   },
   {
     id: "dog",

@@ -16,7 +16,7 @@ dialog {
   width: clamp(44px, 5vw, 60px);
 }
 .bubble img {
-  width: 88%;
+  width: 100%;
 }
 .bubble:hover {
   transform: rotate(-10deg);
@@ -161,7 +161,7 @@ form > .btn {
 }
 
 .bubble {
-  background: linear-gradient(#badfff, #eef6ff);
+  background: linear-gradient(#faffff, #ddecfc);
   border-color: #8bb5d1;
   display: grid;
   place-items: center;

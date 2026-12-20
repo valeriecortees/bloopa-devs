@@ -1,6 +1,6 @@
 # Clute Devs
 
-An independent design studio website with a six-industry demo library. The public site is at [clute-devs.valcortees.chatgpt.site](https://clute-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
+A small business web design agency website with a six-industry demo library. The public site is at [clute-devs.valcortees.chatgpt.site](https://clute-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
 
 ## Updating the website
 
@@ -12,9 +12,23 @@ An independent design studio website with a six-industry demo library. The publi
 ## Operations
 
 - Visitors review their inquiry and choose to send it via their email app or Gmail. Val and Roice confirm calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
-- The mascot opens a quick guide. The client assistant described in the beta FAQ is in development. It has no access to inboxes or client sites.
+- In the hero, Clute responds to hover, press, drag and keyboard input. The separate floating button opens the guide. The client assistant described in the beta FAQ is in development. It has no access to inboxes or client sites.
 - Demo businesses, review quotes, availability, locations, estimates, and sample guest details are illustrative. No real reservations, payments, contacts, or medical information are collected by the demos. Links to Google Maps show neighborhoods or service areas. Demo schedules use Pacific time and the next 14 open dates. Replace sample material with approved business content and connect a live scheduler before using a demo for a client.
 - Prices are estimates. Keep the beta terms and policies up to date as operations change.
+
+## Clute and the project timeline
+
+- The interactive wave uses the spring model in `dist/wave.js` and the curved surface renderer in `dist/jelly.js`. A matching SVG hit area follows the spline. The offscreen mascot suspends animation. Reduced motion keeps the static pose. The header and favicon reference `dist/assets/wave.svg`.
+- With Node 22.7 or newer run `node src/check-wave.mjs` to test the spring response, bounds, and eye positions. The public site itself runs without a build service or rendering library.
+- The project timeline runs once on entering the viewport. Select any step, scrub the slider, or press Replay. It illustrates the process and is independent of actual project status.
+
+## Conversion research
+
+The booking calculator compares two hypothetical booking rates for the same traffic and booking value. It reports gross revenue change before costs. Inputs stay in the browser. The cited studies do not determine the calculator inputs.
+
+- [BrightLocal 2026](https://www.brightlocal.com/research/local-consumer-review-survey/) surveyed 1,002 US adults about local reviews and the actions they take afterward.
+- [Unbounce 2024](https://unbounce.com/conversion-benchmark-report/professional-services-conversion-rate/) reports the mobile share of commercial and professional services landing page visits.
+- [Vodafone’s landing page test](https://web.dev/case-studies/vodafone) found higher sales with a 31% improvement in Largest Contentful Paint. This is an external case study.
 
 ## Design research
 
@@ -29,7 +43,7 @@ These public pages informed interaction patterns. Demo content and implementatio
 
 ## Assets
 
-The cloud logo, gradients and vector landscape are original. The off-white plush mascot was generated for Clute Devs. DM Sans, DM Serif Display, Barlow Condensed and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
+The wave logo, interactive Oat Milk character, gradients and vector landscape were created for Clute Devs. The founder avatars are approved AI-edited versions of the supplied portraits. DM Sans, DM Serif Display, Barlow Condensed and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
 
 Demo photos from Unsplash under the [Unsplash License](https://unsplash.com/license).
 

@@ -67,9 +67,9 @@ export function sitePage(s, sites) {
  <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional ${s.category.toLowerCase()} demo by Clute Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  ${s.id === "barber" || s.id === "nails" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
- <link rel="icon" href="assets/cloud.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
  <body class="demo ${s.id}" data-site="${s.id}">
- <header class="demoTop"><a href="demos.html"><img src="assets/cloud.svg" width="27" height="21" alt="">All demos</a>
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
  <select id="switcher" aria-label="Choose a website demo">${sites.map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select>
  <a href="demos.html?example=${s.id}#preview">Free preview</a></header>
  <main>

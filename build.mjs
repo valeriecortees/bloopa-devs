@@ -17,7 +17,7 @@ const nav = {
   faq: "FAQ",
 };
 const header = (page) => `<header><div class="wrap bar">
-<a class="brand" href="./"><img width="39" height="29" src="assets/cloud.svg" alt="">Clute Devs</a>
+<a class="brand" href="./"><img width="39" height="29" src="assets/wave.svg" alt="">Clute Devs</a>
 <nav id="navigation" aria-label="Main">${Object.entries(nav)
   .map(([id, title]) => `<a href="${id}.html" ${page === id ? 'aria-current="page"' : ""}>${title}</a>`)
   .join("")}</nav>
@@ -36,7 +36,7 @@ const explain = `<section class="wrap block divide why"><div><div class="kicker"
 const callout = `<section class="wrap final-call"><div><h2>See your site before you commit.</h2>
 <p>Tell us a little about your business. We’ll make a free homepage preview.</p></div>
 <button class="btn" data-intent="Preview">Get a free preview</button></section>`;
-const beta = `<section class="wrap beta"><img loading="lazy" src="assets/clute.webp" alt="" width="128" height="128"><div><h2>Meet Clute, your future site assistant.</h2>
+const beta = `<section class="wrap beta"><img loading="lazy" src="assets/clute.svg" alt="" width="128" height="128"><div><h2>Meet Clute, your future site assistant.</h2>
 <p>We’re building a chat assistant to take your update requests and prepare changes for our team to approve. Start a project now for free early access when the beta opens.</p>
 <a href="faq.html#beta">Read about the beta</a></div></section>`;
 const pages = {
@@ -44,6 +44,7 @@ const pages = {
     part("hero") +
     part("marks") +
     library() +
+    part("impact") +
     part("process") +
     explain +
     part("pricing") +
@@ -51,7 +52,7 @@ const pages = {
     beta +
     part("faq"),
   demos: library(true),
-  services: part("services") + explain + library(),
+  services: part("services") + part("impact") + explain + library(),
   process: part("process") + explain + part("faq"),
   pricing: part("pricing") + part("faq"),
   about: part("about") + beta + part("marks"),
@@ -69,10 +70,11 @@ for (const [id, content] of Object.entries(pages)) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title}</title>
  <meta name="description" content="${title}. Work directly with Val and Roice on an affordable website for your business. Try interactive demos, compare estimates, and request a free preview.">
- <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/cloud.svg">
+ <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/wave.svg">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('id="work"') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css">' : ""}
  <script defer src="assets/lenis.min.js"></script>
+ ${home ? '<script type="module" src="wave.js"></script>' : ""}
  </head><body class="${home ? "home" : "inside"}" id="top">
  <a href="#main" class="skip">Skip to content</a>${part("symbols")}${header(id)}
  <main id="main">${home || id === "demos" || id === "policies" ? content : content.replace("<h2>", "<h1>").replace("</h2>", "</h1>")}${id === "policies" ? "" : callout}</main>
