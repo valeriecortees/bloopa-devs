@@ -2,11 +2,7 @@ import { hero } from "./template.mjs";
 
 const scenes = [
   ["spa", "Guide first-time visitors", "Help people compare treatments and find their first appointment."],
-  [
-    "homecare",
-    "Make quotes simple",
-    "Show a price as customers change their home size and cleaning schedule.",
-  ],
+
   ["restaurant", "Fill the right table", "Let guests check the menu, pick a party size and choose a table."],
   ["dog", "Personalize the price", "Match grooming time and cost to a dog’s size and coat."],
   ["barber", "Put bookings in reach", "Let customers choose a cut, barber and time from their phones."],

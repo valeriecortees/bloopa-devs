@@ -76,10 +76,10 @@ document.querySelectorAll("[data-intent]").forEach(
             ? "Ask us anything"
             : "Ask about " + intent;
       $("#explain").textContent = call
-        ? "Suggest a time to discuss your website, budget and timeline with Val and Roice. We’ll confirm the 15-minute call by email."
+        ? "Suggest a time to discuss your website, budget and timeline with our team. We’ll confirm the 15-minute call by email."
         : preview
-          ? "Tell us a little about your business. You’ll review and send an email to both founders. No commitment."
-          : "Review your message, then send it by email to Val and Roice.";
+          ? "Tell us a little about your business. You’ll review and send an email to our team. No commitment."
+          : "Review your message, then send it by email to our team.";
       $("#time").hidden = $("#time").disabled = !call;
       $("#zone").textContent = "Your time zone · " + zone.replaceAll("_", " ");
       const today = new Date();
@@ -131,8 +131,8 @@ form.onsubmit = (event) => {
     fields.notes.setCustomValidity("Please enter a question.");
     return form.reportValidity();
   }
-  const subject = "Bloopa Devs · " + $("#dialog-title").textContent + " — " + data.company;
-  const message = ["Hi Val and Roice,", "", subject, "From: " + data.person, "Reply to: " + data.email];
+  const subject = "Sova · " + $("#dialog-title").textContent + " — " + data.company;
+  const message = ["Hi Sova team,", "", subject, "From: " + data.person, "Reply to: " + data.email];
   if (call)
     message.push(
       "Preferred time: " +
@@ -312,7 +312,7 @@ function setupShowcase(root) {
     timer;
   function schedule() {
     clearTimeout(timer);
-    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 3550);
+    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 2350);
   }
   function pause(next) {
     paused = next;
@@ -348,7 +348,7 @@ function setupShowcase(root) {
                 visibility: "visible",
               },
             ],
-            { duration: 435, easing: "cubic-bezier(.2,.74,.19,1)" },
+            { duration: 300, easing: "cubic-bezier(.2,.74,.19,1)" },
           );
         }
       }

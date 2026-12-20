@@ -59,7 +59,7 @@ export function schedule() {
        [
          "After launch",
          "Manage hosting, backups and routine updates",
-         "Send Val or Roice any changes as they come up",
+         "Send our team any changes as they come up",
        ],
      ]
        .map(
