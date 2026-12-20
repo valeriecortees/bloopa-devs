@@ -1,4 +1,4 @@
-// Coordinates in Clute's local frame. Each point is an independent spring anchor.
+// Coordinates in Bloopa's local frame. Each point is an independent spring anchor.
 export const width = 540,
   height = 430;
 export const points = [

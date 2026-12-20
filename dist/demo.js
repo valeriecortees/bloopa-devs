@@ -7,6 +7,34 @@ const clinic = site === "clinic";
 const home = site === "homecare";
 const dog = site === "dog";
 const hours = JSON.parse($("#hours").textContent);
+const demoToggle = $(".demo-toggle");
+const demoChoices = $("#demo-choices");
+function openDemos(open) {
+  demoChoices.hidden = !open;
+  demoToggle.setAttribute("aria-expanded", String(open));
+}
+demoToggle.onclick = () => openDemos(demoChoices.hidden);
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".demo-tools")) openDemos(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !demoChoices.hidden) {
+    openDemos(false);
+    demoToggle.focus();
+  }
+});
+document.addEventListener("focusin", (e) => {
+  if (!e.target.closest(".demo-tools")) openDemos(false);
+});
+const siteNav = $(".site-nav");
+function colorNav() {
+  siteNav.classList.toggle("scrolled", window.scrollY > 32);
+}
+addEventListener("scroll", colorNav, { passive: true });
+addEventListener("pageshow", colorNav);
+colorNav();
+const phoneDialog = $("#call-demo");
+for (const button of all("[data-phone]")) button.onclick = () => phoneDialog.showModal();
 $("#switcher").onchange = (e) => location.assign(e.target.value);
 window.addEventListener("pageshow", () => ($("#switcher").value = site + ".html"));
 for (const button of all("[data-close]")) button.onclick = () => button.closest("dialog").close();
@@ -174,6 +202,7 @@ function stage(id, label) {
 }
 for (const button of all("[data-book]"))
   button.onclick = () => {
+    if (phoneDialog.open) phoneDialog.close();
     plan.reset();
     service.selectedIndex = Number(button.dataset.book || 0);
     setDates();

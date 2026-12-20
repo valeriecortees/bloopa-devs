@@ -1,22 +1,22 @@
-# Clute Devs
+# Bloopa Devs
 
-A small business web design agency website with a seven-industry demo library. The public site is at [clute-devs.valcortees.chatgpt.site](https://clute-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
+A web development agency website with a seven-industry demo library. The public site is at [bloopa-devs.valcortees.chatgpt.site](https://bloopa-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
 
 ## Updating the website
 
 1. Edit the shared content in `src/*.html`, especially `src/pricing.html` for the three estimates and care plan. Agency navigation, section ordering, and titles are in `build.mjs`.
-2. Edit demo data in `src/businesses.mjs` and `src/spa.mjs`. Each business has home, about, services, journal and contact pages. The service recommendations, visitor information and journal entries are in `src/editorial.mjs`. The service finder uses zero-based service indices (seating areas for the restaurant). Keep them aligned with booking options. Change shared demo markup in `src/template.mjs`. The thumbnail and the large hero use the same template.
+2. Edit demo data in `src/businesses.mjs` and `src/spa.mjs`. Each business has home, about, services, journal and contact pages. The service recommendations, visitor information and journal entries are in `src/editorial.mjs`. The service finder uses zero-based service indices (seating areas for the restaurant). Keep them aligned with booking options. Change shared demo markup in `src/template.mjs`. The thumbnail and the large hero use the same template in `src/covers.mjs`. Its phone numbers are fictional examples and open sample contact dialogs. Update the schedule examples in `src/schedule.mjs` when changing pricing or timelines.
 3. Run `node build.mjs` with Node 20 or newer. This updates the generated pages in `dist/`. CSS, JavaScript, and local assets are maintained directly in `dist/`. The generator embeds `dist/app.js` in agency pages so the navigation and forms work before smooth scrolling loads. Run the build after changing this script. The shared demo hero styles are in `dist/examples.css`. Scheduling and pricing rules are in `dist/demo.js`.
 4. Preview locally with `python3 -m http.server 3000 --directory dist` at http://localhost:3000. Check the mobile menu and request flow after updates. Publish the entire `dist/` directory including its generated HTML.
 
 ## Operations
 
 - Visitors review their inquiry and choose to send it via their email app or Gmail. Val and Roice confirm calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
-- In the hero and the beta section, Clute responds to hover, press, drag and keyboard input. The separate floating button opens the guide. The client assistant described in the blue beta section is in development. The dashboard is an interactive illustration with three prewritten examples. It has no access to inboxes or client sites.
+- In the hero and the beta section, Bloopa responds to hover, press, drag and keyboard input. Additional decorative waves briefly peek in from the edge of selected pages. The client assistant described in the blue beta section is in development. The dashboard is an interactive illustration with three prewritten examples. It has no access to inboxes or client sites.
 - Demo businesses, review quotes, availability, locations, estimates, and sample guest details are illustrative. No real reservations, payments, contacts, or medical information are collected by the demos. Links to Google Maps show neighborhoods or service areas. Demo schedules use Pacific time and the next 14 open dates. Replace sample material with approved business content and connect a live scheduler before using a demo for a client.
-- The prices, time windows and project allocations in `src/pricing.html` are illustrative estimates. The optional care subscription is an email inquiry. This site does not process subscriptions or charge cards. Update the comparison rows and totals alongside the plans when amounts change. Keep the beta terms and policies up to date as operations change.
+- The prices, time windows and project allocations in `src/pricing.html` are illustrative estimates. The ongoing site care plan is quoted separately. Its button opens an email inquiry. This site does not process subscriptions or charge cards. Update the comparison rows and totals alongside the plans when amounts change. Keep the beta terms and policies up to date as operations change.
 
-## Clute and the project timeline
+## Bloopa and the project timeline
 
 - The interactive wave uses the spring model in `dist/wave.js` and the curved surface renderer in `dist/jelly.js`. A matching SVG hit area follows the spline. The offscreen mascot suspends animation. Reduced motion keeps the static pose. The header and favicon reference `dist/assets/wave.svg`.
 - With Node 22.7 or newer run `node src/check-wave.mjs` to test the spring response, bounds, and eye positions. The public site itself runs without a build service or rendering library.
@@ -47,7 +47,7 @@ These public pages informed interaction patterns. Demo content and implementatio
 
 ## Assets
 
-The wave logo, interactive Oat Milk character, gradients and vector landscape were created for Clute Devs. The founder avatars are approved AI-edited versions of the supplied portraits. DM Sans, DM Serif Display, Barlow Condensed and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
+The wave logo, interactive Oat Milk character, gradients and vector landscape were created for Bloopa Devs. The founder avatars are approved AI-edited versions of the supplied portraits. DM Sans, DM Serif Display, Barlow Condensed, Bodoni Moda and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
 
 Demo photos from Unsplash under the [Unsplash License](https://unsplash.com/license).
 

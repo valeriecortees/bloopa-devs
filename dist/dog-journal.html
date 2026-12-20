@@ -1,16 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Journal · The Good Pup · Pet groomers demo by Clute Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore The Good Pup, a fictional business website built by Clute Devs.">
+ <title>Journal · The Good Pup · Pet groomers demo by Bloopa Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore The Good Pup, a fictional business website built by Bloopa Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 
- <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
- <body class="demo dog" data-site="dog">
- <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
- <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" selected>Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
- <a href="demos.html?example=dog#preview">Free preview</a></header>
+
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo dog subpage" data-site="dog">
+ <div class="demo-tools">
+ <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <div id="demo-choices" hidden><strong>The Good Pup</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
+ <label>Switch demo<select id="switcher"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" selected>Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select></label>
+ <a href="demos.html">All demos</a><a href="demos.html?example=dog#preview">Get a free preview</a>
+ </div></div>
+ <button class="reserve" data-book><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Book a groom</button>
  <main>
  <div class="site-nav example"><div class="d-head"><a href="dog.html" class="d-logo"><svg viewBox="0 0 36 32" fill="currentColor"><ellipse cx="5" cy="13" rx="4" ry="5"/><ellipse cx="13" cy="6" rx="4" ry="5"/><ellipse cx="23" cy="6" rx="4" ry="5"/><ellipse cx="31" cy="13" rx="4" ry="5"/><path d="M6 25Q6 20 14 14Q18 11 22 14Q30 20 30 25Q30 33 18 29Q6 33 6 25"/></svg>The Good Pup</a>
- <div class="d-links"><a href="dog-about.html" >About</a><a href="dog-services.html" >Services</a><a href="dog.html#gallery" >Gallery</a><a href="dog-journal.html" aria-current="page">Journal</a><a href="dog-visit.html" >Contact</a></div><button data-book class="d-btn">Book a groom</button></div>
+ <div class="d-links"><a href="dog-about.html" >About</a><a href="dog-services.html" >Services</a><a href="dog.html#gallery" >Gallery</a><a href="dog-journal.html" aria-current="page">Journal</a><a href="dog-visit.html" >Contact</a></div><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0168</button><button data-book class="d-btn">Book a groom</button></div>
  <nav aria-label="The Good Pup" class="d-mobile"><a href="dog-about.html" >About</a><a href="dog-services.html" >Services</a><a href="dog.html#gallery" >Gallery</a><a href="dog-journal.html" aria-current="page">Journal</a><a href="dog-visit.html" >Contact</a></nav></div>
  <div class="story-hero">
  <img src="assets/dog.webp" alt="A smiling collie outdoors" >
@@ -24,12 +29,18 @@
  <button data-book class="d-btn">Book a groom</button><a href="dog-visit.html#visit" class="under">Hours & directions</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>The Good Pup</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>The Good Pup</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="dog.html">Home</a><a href="dog-about.html">About us</a><a href="dog-journal.html">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="dog-services.html">Services</a><a href="dog.html#gallery">Gallery</a><a href="dog.html#reviews">Reviews</a></div>
  <div><strong>Get in touch</strong><a href="dog-visit.html">Contact</a><a href="dog-visit.html#questions">FAQ</a><button data-book>Book a groom</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
- <dialog id="booking" aria-labelledby="book-title">
+ <dialog id="call-demo" aria-labelledby="line-label">
+ <button class="dismiss" aria-label="Close contact details" data-close>×</button>
+ <div class="eyeline">Demo · The Good Pup</div>
+ <h2 id="line-label">(951) 555-0168</h2>
+ <p>This example number doesn’t place calls. Try a sample appointment instead.</p>
+ <div class="location"><div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>9 am – 5 pm</dd></div><div><dt>Tuesday</dt><dd>9 am – 5 pm</dd></div><div><dt>Wednesday</dt><dd>9 am – 5 pm</dd></div><div><dt>Thursday</dt><dd>9 am – 5 pm</dd></div><div><dt>Friday</dt><dd>9 am – 5 pm</dd></div><div><dt>Saturday</dt><dd>9 am – 4 pm</dd></div></dl></div></div>
+ <button class="d-btn" data-book>Book a groom</button></dialog><dialog id="booking" aria-labelledby="book-title">
  <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Good Pup</div>
  <h2 id="book-title" tabindex="-1">Book a groom</h2>
  <form id="plan" method="dialog">

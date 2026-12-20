@@ -60,7 +60,7 @@ for (const index of [0, 4, 9, 12, 16, 21, 24]) {
     assert(Math.abs(test.x.value) + Math.abs(test.y.value) < 0.05);
   }
 }
-console.log("Clute passes squish, rebound, tracking and 28 extreme drag/release scenarios.");
+console.log("Bloopa passes squish, rebound, tracking and 28 extreme drag/release scenarios.");
 // No pointer press. Skim the top edge, swipe across the face, then leave.
 const hover = new SoftBody(),
   idle = new SoftBody();

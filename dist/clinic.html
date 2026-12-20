@@ -1,39 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Home · Cove Family Health · Medical clinics demo by Clute Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore Cove Family Health, a fictional business website built by Clute Devs.">
+ <title>Home · Cove Family Health · Medical clinics demo by Bloopa Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Cove Family Health, a fictional business website built by Bloopa Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 
- <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
- <body class="demo clinic" data-site="clinic">
- <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
- <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" selected>Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
- <a href="demos.html?example=clinic#preview">Free preview</a></header>
+
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo clinic front" data-site="clinic">
+ <div class="demo-tools">
+ <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <div id="demo-choices" hidden><strong>Cove Family Health</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
+ <label>Switch demo<select id="switcher"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" selected>Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select></label>
+ <a href="demos.html">All demos</a><a href="demos.html?example=clinic#preview">Get a free preview</a>
+ </div></div>
+ <button class="reserve" data-book><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Find a visit</button>
  <main>
  <div class="site-nav example"><div class="d-head"><a href="clinic.html" class="d-logo"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M11 1h10v10h10v10H21v10H11V21H1V11h10Z"/></svg>Cove <i>Family Health</i></a>
- <div class="d-links"><a href="clinic-about.html" >About</a><a href="clinic-services.html" >Visits</a><a href="clinic.html#gallery" >Gallery</a><a href="clinic-journal.html" >Journal</a><a href="clinic-visit.html" >Contact</a></div><button data-book class="d-btn">Find a visit</button></div>
+ <div class="d-links"><a href="clinic-about.html" >About</a><a href="clinic-services.html" >Visits</a><a href="clinic.html#gallery" >Gallery</a><a href="clinic-journal.html" >Journal</a><a href="clinic-visit.html" >Contact</a></div><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0186</button><button data-book class="d-btn">Find a visit</button></div>
  <nav aria-label="Cove Family Health" class="d-mobile"><a href="clinic-about.html" >About</a><a href="clinic-services.html" >Visits</a><a href="clinic.html#gallery" >Gallery</a><a href="clinic-journal.html" >Journal</a><a href="clinic-visit.html" >Contact</a></nav></div>
- <div class="example" id="start"><div class="d-hero">
+ <div class="example" id="start"><div class="cover">
+   <img class="scene-photo" src="assets/health.webp" alt="A physician talking through an image with a patient" fetchpriority="high">
 
- <div class="d-stage">
- <div class="d-copy">
- <div class="d-eyebrow">Primary care in Murrieta</div>
- <h1 class="d-title">Care for your<br><em>whole family.</em></h1>
- <div class="d-blurb">In-person and video visits for everyday care, with appointments for children and adults.</div>
- <div class="d-buttons"><button data-book class="d-btn">Find a visit</button><a class="d-outline" href="#menu">Visit types</a></div>
- <div class="d-proof"><a class="" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> Sample reviews</a></div>
- </div>
- <div class="d-image"><img src="assets/health.webp" alt="A physician talking through an image with a patient" ></div>
- </div></div></div>
+   <div class="cover-core">
+     <div class="place">Primary care · Murrieta, CA</div>
+     <h1 class="cover-title">A family doctor<br><em>close to home.</em></h1>
+     <div class="cover-body">Make an appointment for a school physical, a checkup or a follow-up. Compare office and video visits, see self-pay estimates and find a time.</div>
+     <div class="cover-actions"><button data-book>Find a visit</button><a href="#menu">Visit types</a>
+     </div>
+     <div class="cover-facts"><div><strong>8 am</strong><span>Weekday opening</span></div><div><strong>Sat</strong><span>Morning visits</span></div><div><strong>$80</strong><span>Video self-pay</span></div></div>
+   </div>
+   <a class="continue" href="#menu">Scroll</a>
+ </div></div>
  <section id="menu" class="section in">
  <div class="eyeline">Cove Family Health</div>
  <h2>Visit types</h2><p class="subtext">Sample self-pay rates cover the visit only. Lab work, vaccines, and imaging are separate. Check plan coverage with your insurer.</p>
 
- <div class="options"><article data-type="45"><div><h3>New patient visit</h3><strong>165</strong></div><p>Meet a primary care provider and make a plan for routine follow-up.</p>
- <div class="option-bottom"><small>45 minutes</small><button class="under" data-book="0" aria-label="Choose New patient visit">Choose</button></div></article><article data-type="20"><div><h3>Routine follow-up</h3><strong>95</strong></div><p>An office visit for established patients to review progress with their care team.</p>
- <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="1" aria-label="Choose Routine follow-up">Choose</button></div></article><article data-type="20"><div><h3>Video appointment</h3><strong>80</strong></div><p>A virtual check-in for an established patient, subject to clinician review.</p>
- <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="2" aria-label="Choose Video appointment">Choose</button></div></article><article data-type="40"><div><h3>Annual physical</h3><strong>175</strong></div><p>An in-person preventive appointment with time to discuss screening options.</p>
- <div class="option-bottom"><small>40 minutes</small><button class="under" data-book="3" aria-label="Choose Annual physical">Choose</button></div></article><article data-type="35"><div><h3>Well-child visit</h3><strong>140</strong></div><p>An age-appropriate wellness visit with a parent or guardian.</p>
- <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="4" aria-label="Choose Well-child visit">Choose</button></div></article><article data-type="20"><div><h3>Sports physical</h3><strong>65</strong></div><p>An in-person evaluation for school or team paperwork. Bring the required form.</p>
+ <div class="options"><article data-type="45" ><div><h3>New patient visit</h3><strong>$165</strong></div><p>Meet a primary care provider and make a plan for routine follow-up.</p>
+ <div class="option-bottom"><small>45 minutes</small><button class="under" data-book="0" aria-label="Choose New patient visit">Choose</button></div></article><article data-type="20" ><div><h3>Routine follow-up</h3><strong>$95</strong></div><p>An office visit for established patients to review progress with their care team.</p>
+ <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="1" aria-label="Choose Routine follow-up">Choose</button></div></article><article data-type="20" ><div><h3>Video appointment</h3><strong>$80</strong></div><p>A virtual check-in for an established patient, subject to clinician review.</p>
+ <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="2" aria-label="Choose Video appointment">Choose</button></div></article><article data-type="40" ><div><h3>Annual physical</h3><strong>$175</strong></div><p>An in-person preventive appointment with time to discuss screening options.</p>
+ <div class="option-bottom"><small>40 minutes</small><button class="under" data-book="3" aria-label="Choose Annual physical">Choose</button></div></article><article data-type="35" ><div><h3>Well-child visit</h3><strong>$140</strong></div><p>An age-appropriate wellness visit with a parent or guardian.</p>
+ <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="4" aria-label="Choose Well-child visit">Choose</button></div></article><article data-type="20" ><div><h3>Sports physical</h3><strong>$65</strong></div><p>An in-person evaluation for school or team paperwork. Bring the required form.</p>
  <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="5" aria-label="Choose Sports physical">Choose</button></div></article></div>
  <div class="menu-links"><a class="under" href="clinic-services.html">Which visit are you planning?</a><button class="d-btn" data-book>Find a visit</button></div></section><section class="in section spotlight"><div><img src="assets/team.webp" alt="A clinician in blue scrubs with a stethoscope" loading="lazy"></div><div>
  <div class="eyeline">About Cove Family Health</div><h2>One place for a family’s everyday care.</h2>
@@ -52,12 +58,18 @@
  <button data-book class="d-btn">Find a visit</button><a href="clinic-visit.html#visit" class="under">Hours & directions</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>Cove Family Health</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Cove Family Health</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="clinic.html">Home</a><a href="clinic-about.html">About us</a><a href="clinic-journal.html">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="clinic-services.html">Visits</a><a href="clinic.html#gallery">Gallery</a><a href="clinic.html#reviews">Reviews</a></div>
  <div><strong>Get in touch</strong><a href="clinic-visit.html">Contact</a><a href="clinic-visit.html#questions">FAQ</a><button data-book>Find a visit</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
- <dialog id="booking" aria-labelledby="book-title">
+ <dialog id="call-demo" aria-labelledby="line-label">
+ <button class="dismiss" aria-label="Close contact details" data-close>×</button>
+ <div class="eyeline">Demo · Cove Family Health</div>
+ <h2 id="line-label">(951) 555-0186</h2>
+ <p>This example number doesn’t place calls. Try a sample appointment instead.</p>
+ <div class="location"><div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>8 am – 5 pm</dd></div><div><dt>Tuesday</dt><dd>8 am – 5 pm</dd></div><div><dt>Wednesday</dt><dd>8 am – 5 pm</dd></div><div><dt>Thursday</dt><dd>8 am – 5 pm</dd></div><div><dt>Friday</dt><dd>8 am – 5 pm</dd></div><div><dt>Saturday</dt><dd>9 am – 1 pm</dd></div></dl></div></div>
+ <button class="d-btn" data-book>Find a visit</button></dialog><dialog id="booking" aria-labelledby="book-title">
  <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Cove Family Health</div>
  <h2 id="book-title" tabindex="-1">Find a visit</h2>
  <form id="plan" method="dialog">

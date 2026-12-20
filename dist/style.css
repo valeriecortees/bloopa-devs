@@ -172,8 +172,7 @@ nav,
 .marks,
 .caption,
 .fine,
-.final-call,
-.filters {
+.final-call {
   display: flex;
   align-items: center;
 }
@@ -298,7 +297,7 @@ nav [aria-current]:after {
 }
 .hero:after {
   background: url(assets/grain.svg);
-  opacity: 0.043;
+  opacity: 0.082;
   mask-image: linear-gradient(black 75%, transparent);
 }
 .intro {
@@ -579,23 +578,6 @@ nav [aria-current]:after {
 .tile p {
   font-size: 15px;
   margin-top: 8px;
-}
-.filters {
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 32px;
-}
-.filters button {
-  border-radius: 99px;
-  border: 1px solid #19375444;
-  background: #fff8;
-  font-size: 14px;
-  min-height: 39px;
-  padding: 0 16px;
-}
-.filters button[aria-pressed="true"] {
-  background: var(--ink);
-  color: white;
 }
 #process {
   background: linear-gradient(116deg, #eff8ff, #f5faff 46%, #faf8f4);
@@ -2089,54 +2071,6 @@ footer:after {
     scale: 1;
   }
 }
-.hill-friend {
-  position: absolute;
-  pointer-events: none;
-  bottom: clamp(14px, 2.4vw, 42px);
-  left: 28%;
-  width: clamp(66px, 7vw, 108px);
-  filter: drop-shadow(0 5px 3px #513e6821);
-  animation: surf 10s ease-in-out infinite;
-}
-@keyframes surf {
-  0%,
-  100% {
-    transform: translateX(-96%) rotate(-9deg);
-  }
-  38% {
-    transform: translate(8%, -28%) rotate(6deg);
-  }
-  70% {
-    transform: translate(124%, 16%) rotate(11deg) scale(1.12, 0.9);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bubble:not(:is(:hover, :focus, [aria-expanded="true"])) img {
-    animation: drift 5.6s ease-in-out infinite;
-  }
-  @keyframes drift {
-    0%,
-    60%,
-    100% {
-      translate: 0;
-    }
-    30% {
-      translate: 0 -6px;
-      rotate: -5deg;
-    }
-    67% {
-      scale: 1.1 0.87;
-    }
-    76% {
-      scale: 0.95 1.1;
-      translate: 0 -11px;
-      rotate: 9deg;
-    }
-    86% {
-      scale: 1.07 0.96;
-    }
-  }
-}
 .beta {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2358,5 +2292,166 @@ footer:after {
   }
   .reel-tools {
     gap: 4px;
+  }
+}
+
+/* A brief appearance at the edge of interior pages, with no persistent widget. */
+.peek {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peek {
+    display: block;
+    position: fixed;
+    z-index: 6;
+    pointer-events: none;
+    top: 65%;
+    width: clamp(64px, 7vw, 94px);
+    height: auto;
+    right: 0;
+    transform: translateX(115%);
+    animation: greeting 3.1s 1s both;
+  }
+  body:is([data-page="about"], [data-page="services"], [data-page="faq"]) .peek {
+    left: 0;
+    right: auto;
+    scale: -1 1;
+    transform-origin: center;
+    animation-name: greeting-left;
+  }
+  @keyframes greeting {
+    0%,
+    100% {
+      transform: translateX(115%) rotate(-36deg);
+    }
+    19%,
+    72% {
+      transform: translateX(27%) rotate(-27deg);
+    }
+    30%,
+    57% {
+      transform: translateX(37%) rotate(-15deg) scale(0.96, 1.04);
+    }
+    40% {
+      transform: translateX(26%) rotate(-22deg) scale(1.06, 0.92);
+    }
+  }
+  @keyframes greeting-left {
+    0%,
+    100% {
+      transform: translateX(115%) rotate(-40deg);
+    }
+    20%,
+    72% {
+      transform: translateX(26%) rotate(-28deg);
+    }
+    32%,
+    57% {
+      transform: translateX(36%) rotate(-16deg) scale(0.96, 1.04);
+    }
+    41% {
+      transform: translateX(27%) rotate(-22deg) scale(1.06, 0.92);
+    }
+  }
+}
+#process .actions {
+  gap: 22px;
+}
+.schedule {
+  border-bottom: 1px solid var(--line);
+}
+.schedule-head,
+.schedule-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 21px;
+}
+.schedule-head {
+  justify-content: space-between;
+}
+.schedule-picks {
+  padding: 4px;
+  border-radius: 48px;
+  background: #e6f2ff;
+  gap: 2px;
+}
+.schedule-picks button {
+  border-radius: 30px;
+  padding: 10px clamp(15px, 1.8vw, 26px);
+  font-size: 15px;
+  font-weight: 520;
+}
+.schedule-picks [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.schedule p {
+  margin: 17px 0 12px;
+}
+.schedule table {
+  width: 100%;
+  margin: 26px 0 20px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.schedule th,
+.schedule td {
+  width: 40%;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 20px 18px 0;
+}
+.schedule th {
+  font-weight: 550;
+}
+.schedule th:first-child {
+  width: 20%;
+}
+.schedule thead th {
+  color: var(--blue);
+  font-size: 15px;
+}
+.schedule td {
+  color: var(--body);
+}
+.schedule-plan {
+  animation: arrive 0.23s ease;
+}
+@media (max-width: 700px) {
+  .schedule table,
+  .schedule tbody,
+  .schedule tr,
+  .schedule td {
+    display: block;
+  }
+  .schedule thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .schedule th:first-child,
+  .schedule td {
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 7px 0;
+  }
+  .schedule tr {
+    border-top: 1px solid var(--line);
+    padding: 11px 0;
+  }
+  .schedule td:before {
+    display: block;
+    color: var(--blue);
+    font-size: 14px;
+    content: attr(data-label);
+    font-weight: 550;
+  }
+  .schedule tr th {
+    font-size: 20px;
+    letter-spacing: -0.03em;
   }
 }

@@ -198,7 +198,7 @@ function drawEyes(ctx, body, blink) {
     ctx.restore();
   }
 }
-export function mountClute(host) {
+export function mountBloopa(host) {
   const canvas = host.querySelector("canvas"),
     target = host.querySelector("path"),
     shadow = host.nextElementSibling;
@@ -381,4 +381,4 @@ export function mountClute(host) {
   canvas.hidden = false;
 }
 if (typeof document !== "undefined")
-  for (const host of document.querySelectorAll(".mascot")) mountClute(host);
+  for (const host of document.querySelectorAll(".mascot")) mountBloopa(host);

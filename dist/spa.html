@@ -1,39 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Home · Solenne Skin House · Day spas demo by Clute Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore Solenne Skin House, a fictional business website built by Clute Devs.">
+ <title>Home · Solenne Skin House · Day spas demo by Bloopa Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Solenne Skin House, a fictional business website built by Bloopa Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
- <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
- <body class="demo spa" data-site="spa">
- <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
- <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" selected>Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
- <a href="demos.html?example=spa#preview">Free preview</a></header>
+ <link rel="preload" as="font" href="assets/bodoni.ttf" type="font/ttf" crossorigin><link rel="preload" as="font" href="assets/bodoni-italic.ttf" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo spa front" data-site="spa">
+ <div class="demo-tools">
+ <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <div id="demo-choices" hidden><strong>Solenne Skin House</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
+ <label>Switch demo<select id="switcher"><option value="spa.html" selected>Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select></label>
+ <a href="demos.html">All demos</a><a href="demos.html?example=spa#preview">Get a free preview</a>
+ </div></div>
+ <button class="reserve" data-book><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Book consultation</button>
  <main>
  <div class="site-nav example"><div class="d-head"><a href="spa.html" class="d-logo">Solenne <i>Skin House</i></a>
- <div class="d-links"><a href="spa-about.html" >About</a><a href="spa-services.html" >Treatments</a><a href="spa.html#gallery" >Gallery</a><a href="spa-journal.html" >Journal</a><a href="spa-visit.html" >Contact</a></div><button data-book class="d-btn">Book a visit</button></div>
- <nav aria-label="Solenne Skin House" class="d-mobile"><a href="spa-about.html" >About</a><a href="spa-services.html" >Treatments</a><a href="spa.html#gallery" >Gallery</a><a href="spa-journal.html" >Journal</a><a href="spa-visit.html" >Contact</a></nav></div>
- <div class="example" id="start"><div class="d-hero">
+ <div class="d-links"><a href="spa-about.html" >About</a><a href="spa-about.html#team" >Provider</a><a href="spa-services.html" >Treatments</a><a href="spa-services.html#packages" >Packages</a><a href="spa.html#gallery" >Gallery</a><a href="spa-journal.html" >Journal</a><a href="spa-visit.html" >Contact</a></div><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0141</button><button data-book class="d-btn">Book consultation</button></div>
+ <nav aria-label="Solenne Skin House" class="d-mobile"><a href="spa-about.html" >About</a><a href="spa-about.html#team" >Provider</a><a href="spa-services.html" >Treatments</a><a href="spa-services.html#packages" >Packages</a><a href="spa.html#gallery" >Gallery</a><a href="spa-journal.html" >Journal</a><a href="spa-visit.html" >Contact</a></nav></div>
+ <div class="example" id="start"><div class="cover">
+   <img class="scene-photo" src="assets/spa3985333.webp" alt="An esthetician applying a facial mask with a brush" fetchpriority="high">
 
- <div class="d-stage">
- <div class="d-copy">
- <div class="d-eyebrow">Facials in Old Town Temecula</div>
- <h1 class="d-title">Quiet moments.<br><em>Glowing skin.</em></h1>
- <div class="d-blurb">Unhurried facials and personal skin consultations in a private room, just off Front Street.</div>
- <div class="d-buttons"><button data-book class="d-btn">Book a visit</button><a class="d-outline" href="#menu">Treatments</a></div>
- <div class="d-proof"><a class="" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> Sample reviews</a></div>
- </div>
- <div class="d-image"><img src="assets/spa3985333.webp" alt="An esthetician applying a facial mask with a brush" ></div>
- </div></div></div>
+   <div class="cover-core">
+     <div class="place">Old Town Temecula, CA</div>
+     <h1 class="cover-title">A little time<br>for <em>your skin.</em></h1>
+     <div class="cover-body">Make an appointment with Mira for a private facial, from a 35-minute reset on your lunch break to a full hour with a mask and massage.</div>
+     <div class="cover-actions"><button data-book>Book a consultation</button><button data-phone>Call (951) 555-0141</button>
+     </div>
+     <div class="cover-facts"><div><strong>1:1</strong><span>Private visits</span></div><div><strong>35 min</strong><span>Express facial</span></div><div><strong>$35</strong><span>Consultation</span></div></div>
+   </div>
+   <a class="continue" href="#menu">Scroll</a>
+ </div></div>
  <section id="menu" class="section in">
  <div class="eyeline">Solenne Skin House</div>
  <h2>The treatment menu</h2><p class="subtext">All times include a check-in before your service. First visit? Start with a consultation or choose a facial and we’ll talk through the details together.</p>
 
- <div class="options"><article data-type="25"><div><h3>First consultation</h3><strong>35</strong></div><p>Talk through your preferences, your current routine and what you’d like from a facial.</p>
- <div class="option-bottom"><small>25 minutes</small><button class="under" data-book="0" aria-label="Choose First consultation">Choose</button></div></article><article data-type="60"><div><h3>The signature</h3><strong>125</strong></div><p>A gentle cleanse, facial massage, mask and finishing moisturizer, all at a comfortable pace.</p>
- <div class="option-bottom"><small>60 minutes</small><button class="under" data-book="1" aria-label="Choose The signature">Choose</button></div></article><article data-type="35"><div><h3>The little reset</h3><strong>78</strong></div><p>A short facial with a double cleanse, mask and finishing mist to fit your lunch hour.</p>
- <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="2" aria-label="Choose The little reset">Choose</button></div></article><article data-type="90"><div><h3>The slow ritual</h3><strong>165</strong></div><p>Our signature with an extended massage, warm towels and a little more time to rest.</p>
- <div class="option-bottom"><small>90 minutes</small><button class="under" data-book="3" aria-label="Choose The slow ritual">Choose</button></div></article><article data-type="60"><div><h3>Two quiet mornings</h3><strong>230</strong></div><p>A pair of signature visits for one guest. Reserve the first hour today and arrange the second at your visit.</p>
- <div class="option-bottom"><small>60 minutes</small><button class="under" data-book="4" aria-label="Choose Two quiet mornings">Choose</button></div></article><article data-type="35"><div><h3>Three little resets</h3><strong>210</strong></div><p>Three short visits for one guest. Choose the first time now. We’ll plan the rest with you at checkout.</p>
+ <div class="options"><article data-type="25" ><div><h3>First consultation</h3><strong>$35</strong></div><p>Talk through your preferences, your current routine and what you’d like from a facial.</p>
+ <div class="option-bottom"><small>25 minutes</small><button class="under" data-book="0" aria-label="Choose First consultation">Choose</button></div></article><article data-type="60" ><div><h3>The signature</h3><strong>$125</strong></div><p>A gentle cleanse, facial massage, mask and finishing moisturizer, all at a comfortable pace.</p>
+ <div class="option-bottom"><small>60 minutes</small><button class="under" data-book="1" aria-label="Choose The signature">Choose</button></div></article><article data-type="35" ><div><h3>The little reset</h3><strong>$78</strong></div><p>A short facial with a double cleanse, mask and finishing mist to fit your lunch hour.</p>
+ <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="2" aria-label="Choose The little reset">Choose</button></div></article><article data-type="90" ><div><h3>The slow ritual</h3><strong>$165</strong></div><p>Our signature with an extended massage, warm towels and a little more time to rest.</p>
+ <div class="option-bottom"><small>90 minutes</small><button class="under" data-book="3" aria-label="Choose The slow ritual">Choose</button></div></article><article data-type="60" id="packages"><div><h3>Two quiet mornings</h3><strong>$230</strong></div><p>A pair of signature visits for one guest. Reserve the first hour today and arrange the second at your visit.</p>
+ <div class="option-bottom"><small>60 minutes</small><button class="under" data-book="4" aria-label="Choose Two quiet mornings">Choose</button></div></article><article data-type="35" ><div><h3>Three little resets</h3><strong>$210</strong></div><p>Three short visits for one guest. Choose the first time now. We’ll plan the rest with you at checkout.</p>
  <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="5" aria-label="Choose Three little resets">Choose</button></div></article></div>
  <div class="menu-links"><a class="under" href="spa-services.html">Which treatment suits your day?</a><button class="d-btn" data-book>Book a visit</button></div></section><section class="in section spotlight"><div><img src="assets/spa3985329.webp" alt="A face mask being removed with soft cotton pads" loading="lazy"></div><div>
  <div class="eyeline">About Solenne Skin House</div><h2>A quieter hour in Old Town.</h2>
@@ -49,15 +55,21 @@
  <button class="d-btn" data-book>Book a visit</button><button class="under" id="ask">Try an inquiry</button></div>
  </div></section>
  <section class="closing section"><div class="in"><div class="eyeline">Solenne Skin House</div><h2>Begin with a quiet moment.</h2>
- <button data-book class="d-btn">Book a visit</button><a href="spa-visit.html#visit" class="under">Hours & directions</a></div></section>
+ <button data-book class="d-btn">Book consultation</button><a href="spa-visit.html#visit" class="under">Hours & directions</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>Solenne Skin House</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Solenne Skin House</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="spa.html">Home</a><a href="spa-about.html">About us</a><a href="spa-journal.html">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="spa-services.html">Treatments</a><a href="spa.html#gallery">Gallery</a><a href="spa.html#reviews">Reviews</a></div>
  <div><strong>Get in touch</strong><a href="spa-visit.html">Contact</a><a href="spa-visit.html#questions">FAQ</a><button data-book>Book a visit</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
- <dialog id="booking" aria-labelledby="book-title">
+ <dialog id="call-demo" aria-labelledby="line-label">
+ <button class="dismiss" aria-label="Close contact details" data-close>×</button>
+ <div class="eyeline">Demo · Solenne Skin House</div>
+ <h2 id="line-label">(951) 555-0141</h2>
+ <p>This example number doesn’t place calls. Try a sample appointment instead.</p>
+ <div class="location"><div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>10 am – 4 pm</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>10 am – 6 pm</dd></div><div><dt>Wednesday</dt><dd>10 am – 6 pm</dd></div><div><dt>Thursday</dt><dd>10 am – 7 pm</dd></div><div><dt>Friday</dt><dd>10 am – 7 pm</dd></div><div><dt>Saturday</dt><dd>9 am – 5 pm</dd></div></dl></div></div>
+ <button class="d-btn" data-book>Book a visit</button></dialog><dialog id="booking" aria-labelledby="book-title">
  <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Solenne Skin House</div>
  <h2 id="book-title" tabindex="-1">Book a visit</h2>
  <form id="plan" method="dialog">

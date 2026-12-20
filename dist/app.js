@@ -2,9 +2,6 @@ const $ = (selector) => document.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const nav = $("nav");
 const menu = $(".hamburger");
-const bubble = $(".bubble");
-
-const guide = $("#guide");
 const dialog = $("dialog");
 const form = $("#inquiry");
 const review = $("#review");
@@ -14,9 +11,10 @@ function enableMotion() {
   if (reduced.matches || !window.Lenis || lenis) return;
   lenis = new Lenis({
     autoRaf: true,
-    lerp: 0.115,
+    lerp: 0.175,
+    wheelMultiplier: 1.24,
     anchors: {
-      // Resolve after resizes, matching the fixed navigation and room for Clute.
+      // Resolve after resizes, matching the fixed navigation and room for Bloopa.
       get offset() {
         return -$("header").offsetHeight - 40;
       },
@@ -34,57 +32,23 @@ function setMenu(open) {
 menu.onclick = () => setMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) setMenu(false);
-  if (!event.target.closest(".bubble,#guide") || event.target.closest("#guide a")) setGuide(false);
 });
 const header = $("header");
-const hero = $(".hero");
 function onScroll() {
   header.classList.toggle("past", scrollY > 12);
-  bubble.hidden = !!hero && scrollY < hero.offsetHeight * 0.72 && guide.hidden;
 }
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
 
-function setGuide(open) {
-  guide.hidden = !open;
-  bubble.setAttribute("aria-expanded", String(open));
-  if (open) {
-    setMenu(false);
-    guide.querySelector("button").focus({ preventScroll: true });
-  }
-}
-bubble.addEventListener(
-  "focus",
-  () => {
-    bubble.style.animation = "none";
-  },
-  { once: true },
-);
-bubble.onclick = () => setGuide(guide.hidden);
-function closeGuide() {
-  setGuide(false);
-  bubble.focus({ preventScroll: true });
-}
-$("#guide .close").onclick = closeGuide;
 addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !dialog.open) {
-    if (!guide.hidden) closeGuide();
     if (nav.classList.contains("open")) {
       setMenu(false);
       menu.focus();
     }
   }
 });
-const filters = document.querySelectorAll("[data-filter]");
-for (const button of filters) {
-  button.addEventListener("click", () => {
-    for (const tab of filters) tab.setAttribute("aria-pressed", String(tab === button));
-    for (const tile of document.querySelectorAll(".tile")) {
-      tile.hidden = button.dataset.filter !== "0" && tile.dataset.category !== button.dataset.filter;
-    }
-  });
-}
 const fields = form.elements;
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "local time";
 const recipients = "valcortes@berkeley.edu,qdecast1@jh.edu";
@@ -99,7 +63,6 @@ function edit() {
 document.querySelectorAll("[data-intent]").forEach(
   (button) =>
     (button.onclick = () => {
-      if (!guide.hidden) closeGuide();
       if (intent && intent !== button.dataset.intent) fields.notes.value = "";
       intent = button.dataset.intent;
       const call = intent === "Call";
@@ -113,7 +76,7 @@ document.querySelectorAll("[data-intent]").forEach(
             ? "Ask us anything"
             : "Ask about " + intent;
       $("#explain").textContent = call
-        ? "Propose a time for a 15-minute intro. Send your request by email and we’ll confirm a time with you."
+        ? "Suggest a time to discuss your website, budget and timeline with Val and Roice. We’ll confirm the 15-minute call by email."
         : preview
           ? "Tell us a little about your business. You’ll review and send an email to both founders. No commitment."
           : "Review your message, then send it by email to Val and Roice.";
@@ -126,9 +89,9 @@ document.querySelectorAll("[data-intent]").forEach(
       $("#prompt").textContent = question
         ? "What would you like to know?"
         : call
-          ? "Anything we should know? (optional)"
-          : intent === "the Clute beta"
-            ? "What would you like Clute to help with? (optional)"
+          ? "What would you like to discuss? (optional)"
+          : intent === "the Bloopa beta"
+            ? "What would you like Bloopa to help with? (optional)"
             : intent === "monthly site care"
               ? "What updates do you need most often? (optional)"
               : "What should customers be able to do on your site? (optional)";
@@ -168,7 +131,7 @@ form.onsubmit = (event) => {
     fields.notes.setCustomValidity("Please enter a question.");
     return form.reportValidity();
   }
-  const subject = $("#dialog-title").textContent + " — " + data.company;
+  const subject = "Bloopa Devs · " + $("#dialog-title").textContent + " — " + data.company;
   const message = ["Hi Val and Roice,", "", subject, "From: " + data.person, "Reply to: " + data.email];
   if (call)
     message.push(
@@ -350,7 +313,7 @@ function setupShowcase(root) {
     timer;
   function schedule() {
     clearTimeout(timer);
-    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 5300);
+    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 3550);
   }
   function pause(next) {
     paused = next;
@@ -386,7 +349,7 @@ function setupShowcase(root) {
                 visibility: "visible",
               },
             ],
-            { duration: 660, easing: "cubic-bezier(.2,.74,.19,1)" },
+            { duration: 435, easing: "cubic-bezier(.2,.74,.19,1)" },
           );
         }
       }
@@ -414,6 +377,29 @@ function setupShowcase(root) {
     show(current + (e.key === "ArrowRight" ? 1 : -1), true);
     picks[current].focus({ preventScroll: true });
   });
+  // Horizontal trackpad swipes move one site. Leave vertical wheel gestures to the page.
+  let wheelTime = 0,
+    amount = 0,
+    moved = false;
+  frame.addEventListener(
+    "wheel",
+    (event) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.25) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.timeStamp - wheelTime > 160 || Math.sign(amount) !== Math.sign(event.deltaX)) {
+        amount = 0;
+        moved = false;
+      }
+      wheelTime = event.timeStamp;
+      amount += event.deltaX * (event.deltaMode === 1 ? 16 : 1);
+      if (!moved && Math.abs(amount) > 25) {
+        moved = true;
+        show(current + Math.sign(amount), true);
+      }
+    },
+    { passive: false },
+  );
   let origin;
   frame.addEventListener(
     "touchstart",
@@ -428,7 +414,7 @@ function setupShowcase(root) {
     if (origin && e.type === "touchend") {
       const x = origin.clientX - e.changedTouches[0].clientX,
         y = origin.clientY - e.changedTouches[0].clientY;
-      if (Math.abs(x) > 38 && Math.abs(x) > Math.abs(y) * 1.3) show(current + Math.sign(x), true);
+      if (Math.abs(x) > 24 && Math.abs(x) > Math.abs(y) * 1.3) show(current + Math.sign(x), true);
     }
     inside = false;
     origin = null;
@@ -484,3 +470,12 @@ for (const pick of document.querySelectorAll("[data-draft]")) {
       );
   };
 }
+const planButtons = document.querySelectorAll("[data-plan]");
+planButtons.forEach((button, i) =>
+  button.addEventListener("click", () => {
+    planButtons.forEach((tab) => tab.setAttribute("aria-pressed", String(tab === button)));
+    document.querySelectorAll(".schedule-plan").forEach((panel, index) => {
+      panel.hidden = index !== i;
+    });
+  }),
+);

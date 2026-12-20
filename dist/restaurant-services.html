@@ -1,16 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Menu · Hearth & Vine · Restaurants demo by Clute Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore Hearth & Vine, a fictional business website built by Clute Devs.">
+ <title>Menu · Hearth & Vine · Restaurants demo by Bloopa Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Hearth & Vine, a fictional business website built by Bloopa Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
- <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
- <body class="demo restaurant" data-site="restaurant">
- <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
- <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" selected>Restaurants</option><option value="homecare.html" >Home services</option></select>
- <a href="demos.html?example=restaurant#preview">Free preview</a></header>
+
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo restaurant subpage" data-site="restaurant">
+ <div class="demo-tools">
+ <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <div id="demo-choices" hidden><strong>Hearth & Vine</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
+ <label>Switch demo<select id="switcher"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" selected>Restaurants</option><option value="homecare.html" >Home services</option></select></label>
+ <a href="demos.html">All demos</a><a href="demos.html?example=restaurant#preview">Get a free preview</a>
+ </div></div>
+ <button class="reserve" data-book><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Reserve a table</button>
  <main>
  <div class="site-nav example"><div class="d-head"><a href="restaurant.html" class="d-logo">Hearth &amp; Vine</a>
- <div class="d-links"><a href="restaurant-about.html" >About</a><a href="restaurant-services.html" aria-current="page">Menu</a><a href="restaurant.html#gallery" >Gallery</a><a href="restaurant-journal.html" >Journal</a><a href="restaurant-visit.html" >Contact</a></div><button data-book class="d-btn">Reserve a table</button></div>
+ <div class="d-links"><a href="restaurant-about.html" >About</a><a href="restaurant-services.html" aria-current="page">Menu</a><a href="restaurant.html#gallery" >Gallery</a><a href="restaurant-journal.html" >Journal</a><a href="restaurant-visit.html" >Contact</a></div><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0131</button><button data-book class="d-btn">Reserve a table</button></div>
  <nav aria-label="Hearth & Vine" class="d-mobile"><a href="restaurant-about.html" >About</a><a href="restaurant-services.html" aria-current="page">Menu</a><a href="restaurant.html#gallery" >Gallery</a><a href="restaurant-journal.html" >Journal</a><a href="restaurant-visit.html" >Contact</a></nav></div>
  <div class="story-hero">
  <img src="assets/pasta.webp" alt="Pasta with pesto and fresh cherry tomatoes" >
@@ -27,28 +32,34 @@
  <div class="eyeline">Hearth & Vine</div>
  <h2>Dinner menu</h2><p class="subtext">Our kitchen follows the season. Ask your server about ingredients and allergies before ordering.</p>
  <div class="courses"><button data-course="All" aria-pressed="true">All</button><button data-course="Starters" aria-pressed="false">Starters</button><button data-course="Mains" aria-pressed="false">Mains</button><button data-course="Dessert" aria-pressed="false">Dessert</button><button data-course="Drinks" aria-pressed="false">Drinks</button></div>
- <div class="options"><article data-type="Starters"><div><h3>Whipped ricotta</h3><strong>14</strong></div><p>Rosemary focaccia, lemon zest, and a drizzle of local honey.</p>
- <small>Starters</small></article><article data-type="Starters"><div><h3>Little gems</h3><strong>16</strong></div><p>Chilled lettuce, sourdough crumbs, shaved pecorino, and anchovy dressing.</p>
- <small>Starters</small></article><article data-type="Starters"><div><h3>Hearth flatbread</h3><strong>18</strong></div><p>Roasted mushrooms, smoked mozzarella, thyme, and garlic oil.</p>
- <small>Starters</small></article><article data-type="Mains"><div><h3>Basil pesto fusilli</h3><strong>26</strong></div><p>Fresh basil, cherry tomatoes, pine nuts, and aged parmesan.</p>
- <small>Mains</small></article><article data-type="Mains"><div><h3>Oak-grilled strip</h3><strong>42</strong></div><p>A 10 oz cut with fingerling potatoes, charred onions, and red wine jus.</p>
- <small>Mains</small></article><article data-type="Mains"><div><h3>Surf & turf</h3><strong>64</strong></div><p>Grilled steak, buttered lobster tail, garden vegetables, and lemon.</p>
- <small>Mains</small></article><article data-type="Dessert"><div><h3>Olive oil cake</h3><strong>12</strong></div><p>Blood orange, crème fraîche, and sea salt.</p>
- <small>Dessert</small></article><article data-type="Dessert"><div><h3>Dark chocolate tart</h3><strong>13</strong></div><p>Roasted hazelnuts, coffee caramel, and vanilla cream.</p>
- <small>Dessert</small></article><article data-type="Drinks"><div><h3>Orchard spritz</h3><strong>10</strong></div><p>Pear, rosemary, and sparkling water. Alcohol-free.</p>
- <small>Drinks</small></article><article data-type="Drinks"><div><h3>Valley red</h3><strong>15</strong></div><p>A rotating Temecula Valley red, served by the glass.</p>
+ <div class="options"><article data-type="Starters" ><div><h3>Whipped ricotta</h3><strong>$14</strong></div><p>Rosemary focaccia, lemon zest, and a drizzle of local honey.</p>
+ <small>Starters</small></article><article data-type="Starters" ><div><h3>Little gems</h3><strong>$16</strong></div><p>Chilled lettuce, sourdough crumbs, shaved pecorino, and anchovy dressing.</p>
+ <small>Starters</small></article><article data-type="Starters" ><div><h3>Hearth flatbread</h3><strong>$18</strong></div><p>Roasted mushrooms, smoked mozzarella, thyme, and garlic oil.</p>
+ <small>Starters</small></article><article data-type="Mains" ><div><h3>Basil pesto fusilli</h3><strong>$26</strong></div><p>Fresh basil, cherry tomatoes, pine nuts, and aged parmesan.</p>
+ <small>Mains</small></article><article data-type="Mains" ><div><h3>Oak-grilled strip</h3><strong>$42</strong></div><p>A 10 oz cut with fingerling potatoes, charred onions, and red wine jus.</p>
+ <small>Mains</small></article><article data-type="Mains" ><div><h3>Surf & turf</h3><strong>$64</strong></div><p>Grilled steak, buttered lobster tail, garden vegetables, and lemon.</p>
+ <small>Mains</small></article><article data-type="Dessert" ><div><h3>Olive oil cake</h3><strong>$12</strong></div><p>Blood orange, crème fraîche, and sea salt.</p>
+ <small>Dessert</small></article><article data-type="Dessert" ><div><h3>Dark chocolate tart</h3><strong>$13</strong></div><p>Roasted hazelnuts, coffee caramel, and vanilla cream.</p>
+ <small>Dessert</small></article><article data-type="Drinks" ><div><h3>Orchard spritz</h3><strong>$10</strong></div><p>Pear, rosemary, and sparkling water. Alcohol-free.</p>
+ <small>Drinks</small></article><article data-type="Drinks" ><div><h3>Valley red</h3><strong>$15</strong></div><p>A rotating Temecula Valley red, served by the glass.</p>
  <small>Drinks</small></article></div>
  <button class="d-btn" data-book>Reserve a table</button></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Can we sit outside?</summary><p>Choose the terrace when you reserve. Outdoor seating is subject to weather and availability.</p></details><details><summary>Do you take larger groups?</summary><p>The online calendar seats up to six. Use the private dining inquiry for larger groups.</p></details><details><summary>Can you accommodate allergies?</summary><p>Let the team know about allergies before ordering. The kitchen handles common allergens in a shared space.</p></details></div></section>
  <section class="closing section"><div class="in"><div class="eyeline">Hearth & Vine</div><h2>A table for two?</h2>
  <button data-book class="d-btn">Reserve a table</button><a href="restaurant-visit.html#visit" class="under">Hours & directions</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>Hearth & Vine</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Hearth & Vine</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="restaurant.html">Home</a><a href="restaurant-about.html">About us</a><a href="restaurant-journal.html">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="restaurant-services.html">Menu</a><a href="restaurant.html#gallery">Gallery</a><a href="restaurant.html#reviews">Reviews</a></div>
  <div><strong>Get in touch</strong><a href="restaurant-visit.html">Contact</a><a href="restaurant-visit.html#questions">FAQ</a><button data-book>Reserve a table</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
- <dialog id="booking" aria-labelledby="book-title">
+ <dialog id="call-demo" aria-labelledby="line-label">
+ <button class="dismiss" aria-label="Close contact details" data-close>×</button>
+ <div class="eyeline">Demo · Hearth & Vine</div>
+ <h2 id="line-label">(951) 555-0131</h2>
+ <p>This example number doesn’t place calls. Try a sample reservation instead.</p>
+ <div class="location"><div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>4 pm – 9 pm</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>5 pm – 9 pm</dd></div><div><dt>Wednesday</dt><dd>5 pm – 9 pm</dd></div><div><dt>Thursday</dt><dd>5 pm – 9 pm</dd></div><div><dt>Friday</dt><dd>5 pm – 10 pm</dd></div><div><dt>Saturday</dt><dd>4 pm – 10 pm</dd></div></dl></div></div>
+ <button class="d-btn" data-book>Reserve a table</button></dialog><dialog id="booking" aria-labelledby="book-title">
  <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Hearth & Vine</div>
  <h2 id="book-title" tabindex="-1">Reserve a table</h2>
  <form id="plan" method="dialog">

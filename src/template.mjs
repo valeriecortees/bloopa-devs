@@ -1,3 +1,4 @@
+import { cover, phone, phoneDialog, floatingBooking } from "./covers.mjs";
 import { editorial } from "./editorial.mjs";
 const hrs = (hour) => (hour % 12 || 12) + (hour >= 12 ? " pm" : " am");
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -20,7 +21,9 @@ const menuName = (s) => ({ spa: "Treatments", restaurant: "Menu", clinic: "Visit
 function navigation(s, page, mini = false) {
   const pages = [
     ["About", "about"],
+    ...(s.id === "spa" ? [["Provider", "about", "#team"]] : []),
     [menuName(s), "services"],
+    ...(s.id === "spa" ? [["Packages", "services", "#packages"]] : []),
     ["Gallery", "home", "#gallery"],
     ["Journal", "journal"],
     ["Contact", "visit"],
@@ -34,29 +37,16 @@ function navigation(s, page, mini = false) {
     .join("");
   const logo = glyph[s.id] + s.logo;
   return `<div class="d-head">${mini ? `<span class="d-logo">${logo}</span>` : `<a href="${demoUrl(s)}" class="d-logo">${logo}</a>`}
- <div class="d-links">${links}</div>${bookButton(s, mini)}</div>
+ <div class="d-links">${links}</div>${mini ? "" : phone(s)}${bookButton(s, mini)}</div>
  ${mini ? "" : `<nav aria-label="${s.name}" class="d-mobile">${links}</nav>`}`;
 }
 function bookButton(s, mini) {
-  return mini ? `<span class="d-btn">${s.cta}</span>` : `<button data-book class="d-btn">${s.cta}</button>`;
+  return mini
+    ? `<span class="d-btn">${s.cta}</span>`
+    : `<button data-book class="d-btn">${s.id === "spa" ? "Book consultation" : s.cta}</button>`;
 }
 export function hero(s, mini = false) {
-  const label = (title, hash, cls = "") =>
-    mini ? `<span class="${cls}">${title}</span>` : `<a class="${cls}" href="#${hash}">${title}</a>`;
-  const title = mini ? "div" : "h1",
-    book = bookButton(s, mini);
-  return `<div class="d-hero">
- ${mini ? navigation(s, "home", true) : ""}
- <div class="d-stage">
- <div class="d-copy">
- <div class="d-eyebrow">${s.tag}</div>
- <${title} class="d-title">${s.title}</${title}>
- <div class="d-blurb">${s.description}</div>
- <div class="d-buttons">${book}${label(s.link, "menu", "d-outline")}</div>
- <div class="d-proof">${label('<span class="stars" aria-hidden="true">★★★★★</span> Sample reviews', "reviews")}</div>
- </div>
- <div class="d-image">${image(s.gallery[0], mini, true)}${s.id === "homecare" ? image(s.gallery[1], mini, true) + image(s.gallery[2], mini, true) : ""}</div>
- </div></div>`;
+  return cover(s, mini, mini ? navigation(s, "home", true) : "");
 }
 function choices(s) {
   const restaurant = s.id === "restaurant";
@@ -91,7 +81,7 @@ export function sitePage(s, sites, page = "home") {
      (
        [title, price, time, desc],
        i,
-     ) => `<article data-type="${time}"><div><h3>${title}</h3><strong>${price}</strong></div><p>${desc}</p>
+     ) => `<article data-type="${time}" ${s.id === "spa" && i === 4 ? 'id="packages"' : ""}><div><h3>${title}</h3><strong>$${price}</strong></div><p>${desc}</p>
  ${restaurant ? `<small>${time}</small>` : `<div class="option-bottom"><small>${time} minutes</small><button class="under" data-book="${i}" aria-label="Choose ${title}">${s.id === "homecare" ? "Estimate" : "Choose"}</button></div>`}</article>`,
    )
    .join("")}</div>
@@ -101,11 +91,16 @@ export function sitePage(s, sites, page = "home") {
   const reviews = `<section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
  <div class="quotes">${s.reviews.map(([person, words, service]) => `<figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“${words}”</blockquote><figcaption>${person}<small>${service}</small></figcaption></figure>`).join("")}</div></section>`;
   const faq = `<section id="questions" class="in section questions"><h2>Good to know</h2><div>${s.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
+  const hours = s.hours
+    .map(
+      (h, i) => `<div><dt>${weekdays[i]}</dt><dd>${h ? hrs(h[0]) + " – " + hrs(h[1]) : "Closed"}</dd></div>`,
+    )
+    .join("");
   const locationBlock = `<section class="section visit" id="visit"><div class="in location"><div>
  <div class="eyeline">${s.id === "homecare" ? "Service area" : "Visit us"}</div><h2>${s.area}</h2>
  <p>${s.directions}</p>
  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.id === "homecare" ? "Temecula and Murrieta, California" : s.area + ", " + s.region)}" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
- <div><h3>Hours · Pacific time</h3><dl>${s.hours.map((h, i) => `<div><dt>${weekdays[i]}</dt><dd>${h ? hrs(h[0]) + " – " + hrs(h[1]) : "Closed"}</dd></div>`).join("")}</dl></div>
+ <div><h3>Hours · Pacific time</h3><dl>${hours}</dl></div>
  <div><h3>${inquire}</h3><p>${restaurant ? "For parties of seven or more, ask about our private dining room." : "Have a question before you book?"}</p>
  <button class="d-btn" data-book>${s.cta}</button><button class="under" id="ask">Try an inquiry</button></div>
  </div></section>`;
@@ -138,7 +133,7 @@ export function sitePage(s, sites, page = "home") {
  </div>`;
   const story = `<section class="in section story">
  <div><div class="eyeline">Our story</div><h2>${s.name}</h2><p>${e.origin}</p>
- <h3>${e.team}</h3><p>${e.people}</p>
+ <h3 id="team">${e.team}</h3><p>${e.people}</p>
  <a class="under" href="${demoUrl(s, "services")}">${e.finder}</a></div>${image(s.gallery[1])}</section>`;
   const finder = `<section class="finder"><div class="in section">
  <div class="eyeline">${restaurant ? "Seating" : "Find a match"}</div>
@@ -191,15 +186,20 @@ export function sitePage(s, sites, page = "home") {
     spa: "Begin with a quiet moment.",
   }[s.id];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${title} · ${s.name} · ${s.category} demo by Clute Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional business website built by Clute Devs.">
+ <title>${title} · ${s.name} · ${s.category} demo by Bloopa Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional business website built by Bloopa Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  ${s.id === "barber" || s.id === "nails" || s.id === "spa" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
- <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
- <body class="demo ${s.id}" data-site="${s.id}">
- <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
- <select id="switcher" aria-label="Choose a website demo">${sites.map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select>
- <a href="demos.html?example=${s.id}#preview">Free preview</a></header>
+ ${s.id === "spa" ? `<link rel="preload" as="font" href="assets/bodoni.ttf" type="font/ttf" crossorigin><link rel="preload" as="font" href="assets/bodoni-italic.ttf" type="font/ttf" crossorigin>` : ""}
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo ${s.id} ${page === "home" ? "front" : "subpage"}" data-site="${s.id}">
+ <div class="demo-tools">
+ <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <div id="demo-choices" hidden><strong>${s.name}</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
+ <label>Switch demo<select id="switcher">${sites.map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select></label>
+ <a href="demos.html">All demos</a><a href="demos.html?example=${s.id}#preview">Get a free preview</a>
+ </div></div>
+ ${floatingBooking(s)}
  <main>
  <div class="site-nav example">${navigation(s, page)}</div>
  ${page === "home" ? `<div class="example" id="start">${hero(s)}</div>` : banner}
@@ -208,12 +208,12 @@ export function sitePage(s, sites, page = "home") {
  ${bookButton(s)}<a href="${demoUrl(s, "visit")}#visit" class="under">${s.id === "homecare" ? "Hours & service area" : "Hours & directions"}</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>${s.name}</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>${s.name}</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="${demoUrl(s)}">Home</a><a href="${demoUrl(s, "about")}">About us</a><a href="${demoUrl(s, "journal")}">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="${demoUrl(s, "services")}">${menuName(s)}</a><a href="${demoUrl(s)}#gallery">Gallery</a><a href="${demoUrl(s)}#reviews">Reviews</a></div>
  <div><strong>Get in touch</strong><a href="${demoUrl(s, "visit")}">Contact</a><a href="${demoUrl(s, "visit")}#questions">FAQ</a><button data-book>${s.cta}</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
- ${choices(s)}
+ ${phoneDialog(s, hours)}${choices(s)}
  <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
  <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
  <div class="eyeline">Sample inquiry</div><h2 id="question">${inquire}</h2>
