@@ -2019,6 +2019,7 @@ footer:after {
   animation: arrive 0.45s ease both;
 }
 .care {
+  scroll-margin-top: 26px;
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -2056,7 +2057,7 @@ footer:after {
 }
 .care-friend {
   position: absolute;
-  top: -30px;
+  top: -28px;
   right: 27%;
   width: 90px;
   transform: rotate(-11deg);

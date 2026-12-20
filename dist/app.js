@@ -12,7 +12,17 @@ let lenis = null;
 // The form and navigation work immediately, before optional smooth scrolling is ready.
 function enableMotion() {
   if (reduced.matches || !window.Lenis || lenis) return;
-  lenis = new Lenis({ autoRaf: true, lerp: 0.115, anchors: { offset: -8 }, allowNestedScroll: true });
+  lenis = new Lenis({
+    autoRaf: true,
+    lerp: 0.115,
+    anchors: {
+      // Resolve after resizes, matching the fixed navigation and room for Clute.
+      get offset() {
+        return -$("header").offsetHeight - 40;
+      },
+    },
+    allowNestedScroll: true,
+  });
   if (dialog.open) lenis.stop();
 }
 enableMotion();
