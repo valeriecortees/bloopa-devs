@@ -205,6 +205,7 @@ for (const button of all("[data-book]"))
     if (phoneDialog.open) phoneDialog.close();
     plan.reset();
     service.selectedIndex = Number(button.dataset.book || 0);
+    if (button.dataset.barber) variant.selectedIndex = Number(button.dataset.barber);
     setDates();
     update();
     booking.showModal();
@@ -233,3 +234,122 @@ $("#complete").onclick = () => {
   $("#receipt").textContent = $("#summary").textContent;
   stage("result", "Demo complete");
 };
+
+const mast = $(".masthead");
+if (mast) {
+  const toggle = $(".brand-toggle");
+  const lists = all(".brand-links details");
+  function closeMenus(except) {
+    for (const menu of lists) if (menu !== except) menu.open = false;
+  }
+  function expand(open) {
+    mast.classList.toggle("expanded", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    if (!open) closeMenus();
+  }
+  toggle.onclick = () => expand(!mast.classList.contains("expanded"));
+  for (const menu of lists)
+    menu.addEventListener("toggle", () => {
+      if (menu.open) closeMenus(menu);
+    });
+  document.addEventListener("click", (e) => {
+    if (!mast.contains(e.target) || e.target.closest("a,[data-book],[data-phone]")) expand(false);
+    else closeMenus(e.target.closest("details"));
+  });
+  document.addEventListener("focusin", (e) => {
+    if (!mast.contains(e.target)) expand(false);
+    else closeMenus(e.target.closest("details"));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !mast.contains(document.activeElement)) return;
+    const open = lists.find((menu) => menu.open);
+    if (open) {
+      open.open = false;
+      open.querySelector("summary").focus();
+    } else if (mast.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+}
+const motion = $(".spa-motion");
+if (motion) {
+  const frames = all(".spa-frame");
+  const track = $(".spa-slides");
+  const control = $(".spa-play");
+  let showing = 0;
+  let running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (running && !document.hidden && !document.querySelector("dialog[open]"))
+      timer = setTimeout(() => display(showing + 1), 6500);
+  }
+  function display(index) {
+    showing = (index + frames.length) % frames.length;
+    track.style.transform = "translateX(" + -showing * 100 + "%)";
+    frames.forEach((frame, i) => {
+      frame.toggleAttribute("inert", i !== showing);
+      $('[data-spa-slide="' + i + '"]').setAttribute("aria-pressed", String(i === showing));
+    });
+    schedule();
+  }
+  function animate(enabled) {
+    running = enabled;
+    track.setAttribute("aria-live", running ? "off" : "polite");
+    control.textContent = running ? "Ⅱ" : "▶";
+    control.setAttribute("aria-label", running ? "Pause slides" : "Play slides");
+    schedule();
+  }
+  animate(running);
+  display(0);
+  control.onclick = () => animate(!running);
+  function choose(at) {
+    animate(false);
+    display(at);
+  }
+  for (const button of all("[data-spa-slide]")) {
+    const index = button.dataset.spaSlide;
+    button.onclick = () =>
+      choose(index === "prev" ? showing - 1 : index === "next" ? showing + 1 : Number(index));
+  }
+  motion.addEventListener("keydown", (e) => {
+    if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    e.preventDefault();
+    choose(showing + (e.key === "ArrowRight" ? 1 : -1));
+    $('[data-spa-slide="' + showing + '"]').focus({ preventScroll: true });
+  });
+  motion.addEventListener("focusin", (e) => {
+    if (e.target.closest(".spa-frame")) animate(false);
+  });
+  let x;
+  motion.addEventListener("touchstart", (e) => (x = e.touches[0].clientX), { passive: true });
+  motion.addEventListener(
+    "touchend",
+    (e) => {
+      const dx = e.changedTouches[0].clientX - x;
+      if (Math.abs(dx) > 45) choose(showing + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
+  document.addEventListener("visibilitychange", schedule);
+  for (const dialog of all("dialog")) dialog.addEventListener("close", schedule);
+  $("[data-dismiss-offer]").onclick = () => ($(".offer-line").hidden = true);
+  $(".signup").onsubmit = (e) => {
+    e.preventDefault();
+    $(".signup button").hidden = true;
+    $(".signup input").hidden = true;
+    $(".signup small").hidden = false;
+  };
+  const targets = all("[data-focus]");
+  const panels = all(".spa-rec-item");
+  for (const [idx, target] of targets.entries()) {
+    target.onclick = () => {
+      panels.forEach((card, i) => {
+        card.hidden = i !== idx;
+        targets[i].setAttribute("aria-pressed", String(i === idx));
+      });
+      $(".spa-rec").scrollIntoView?.({ block: "nearest" });
+    };
+  }
+}

@@ -1,37 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Home · The Modern Barber · Barbershops demo by Bloopa Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore The Modern Barber, a fictional business website built by Bloopa Devs.">
+ <title>Home · The Fade Barbershop · Barbershops demo by Bloopa Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore The Fade Barbershop, a fictional business website built by Bloopa Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin>
 
- <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
  <body class="demo barber front" data-site="barber">
  <div class="demo-tools">
  <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
- <div id="demo-choices" hidden><strong>The Modern Barber</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
+ <div id="demo-choices" hidden><strong>The Fade Barbershop</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
  <label>Switch demo<select id="switcher"><option value="spa.html" >Day spas</option><option value="barber.html" selected>Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select></label>
  <a href="demos.html">All demos</a><a href="demos.html?example=barber#preview">Get a free preview</a>
  </div></div>
- <button class="reserve" data-book><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Book a cut</button>
- <main>
- <div class="site-nav example"><div class="d-head"><a href="barber.html" class="d-logo">THE MODERN BARBER</a>
- <div class="d-links"><a href="barber-about.html" >About</a><a href="barber-services.html" >Services</a><a href="barber.html#gallery" >Gallery</a><a href="barber-journal.html" >Journal</a><a href="barber-visit.html" >Contact</a></div><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0127</button><button data-book class="d-btn">Book a cut</button></div>
- <nav aria-label="The Modern Barber" class="d-mobile"><a href="barber-about.html" >About</a><a href="barber-services.html" >Services</a><a href="barber.html#gallery" >Gallery</a><a href="barber-journal.html" >Journal</a><a href="barber-visit.html" >Contact</a></nav></div>
- <div class="example" id="start"><div class="cover">
-   <img class="scene-photo" src="assets/barber3.webp" alt="Scissors, clippers and combs laid out on the counter" fetchpriority="high">
 
-   <div class="cover-core">
-     <div class="place">Old Town Temecula, CA</div>
-     <h1 class="cover-title">Your cut.<br><em>Your barber.</em></h1>
-     <div class="cover-body">Book a cut with Alex, Sam or Jordan. Bring a photo, talk through the length and leave with a style you can get right at home.</div>
-     <div class="cover-actions"><button data-book>Book a cut</button><a href="#menu">Our services</a>
-     </div>
-     <div class="cover-facts"><div><strong>$38</strong><span>Classic cut</span></div><div><strong>3</strong><span>Barbers</span></div><div><strong>8 am</strong><span>Saturday start</span></div></div>
-   </div>
-   <a class="continue" href="#menu">Scroll</a>
- </div></div>
- <section id="menu" class="section in">
- <div class="eyeline">The Modern Barber</div>
+ <main>
+
+ <div class="site-nav example"><div class="masthead"><a class="brandtype" href="barber.html">The Fade<small>Barbershop</small></a><nav class="brand-links" aria-label="Site navigation"><a class="" href="barber.html">Home</a><button class="nav-book" data-book>Appointments</button><a class="" href="barber.html#barbers">The team</a><a class="" href="barber-visit.html">Contact</a></nav><a class="gallery-link" href="barber.html#gallery"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-label="Photo gallery" role="img"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.7" cy="6.4" r=".6"/></svg></a><button class="brand-toggle" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div></div>
+ <div class="example" id="start"><div class="custom-cover"><h1 class="visually-hidden">The Fade Barbershop · Old Town Temecula</h1><div class="sign-wall"><img class="scene-photo" src="assets/the-fade.webp" alt="The Fade Barbershop sign surrounded by hanging ferns" fetchpriority="high"><button class="brand-book" data-book>Book an appointment</button></div></div></div>
+ <div class="shop-intro"><svg aria-hidden="true" viewBox="0 0 1400 230"><defs><path id="wavy" d="M-200 55Q 50 235 330 110 T 900 118 T 1500 112 T 2010 112"/></defs><text><textPath href="#wavy">THE FADE BARBERSHOP • THE FADE BARBERSHOP • THE FADE BARBERSHOP</textPath></text></svg><div class="in"><img src="assets/barber.webp" loading="lazy" alt="Leather chairs along the mirrors at The Fade"><div><h2>Old Town Temecula, CA.</h2><p>Three chairs, just off Front Street. Walk in Tuesday through Saturday or book your usual barber ahead of time.</p><a href="#menu">Cuts and prices</a></div></div></div><section class="barbers in section" id="barbers"><h2>Meet the team</h2><div><article><img src="assets/alex.webp" alt="Alex at The Fade" loading="lazy"><h3>Alex</h3><b>Classic cuts and tapers</b><p>Show me the side you usually part your hair on. I’ll shape the cut around it.</p><button class="under" data-barber="1" data-book="0">Book with Alex</button></article><article><img src="assets/jordan.webp" alt="Jordan at The Fade" loading="lazy"><h3>Jordan</h3><b>Long hair and texture</b><p>I love a scissor cut. My favorite part is getting the weight off the ends without taking off all the length.</p><button class="under" data-barber="2" data-book="5">Book with Jordan</button></article><article><img src="assets/sam.webp" alt="Sam at The Fade" loading="lazy"><h3>Sam</h3><b>Fades and shaves</b><p>I’ll ask how high you want the fade and how often you’re back in the chair. Both make a difference.</p><button class="under" data-barber="3" data-book="1">Book with Sam</button></article></div></section><section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>Inside the shop</h2>
+ <div class="photos"><button data-pic="0" aria-label="Enlarge photo of a barber shaping a client’s hair"><img src="assets/barber4.webp" alt="A barber shaping a client’s hair" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of a straight razor beard trim"><img src="assets/barber2.webp" alt="A straight razor beard trim" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of leather chairs and mirrors inside the shop"><img src="assets/barber.webp" alt="Leather chairs and mirrors inside the shop" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of scissors, clippers and combs laid out on the counter"><img src="assets/barber3.webp" alt="Scissors, clippers and combs laid out on the counter" loading="lazy"></button></div></div></section><section id="menu" class="section in">
+ <div class="eyeline">The Fade Barbershop</div>
  <h2>Cuts & shaves</h2><p class="subtext">Every cut includes a consultation, a neckline cleanup, and a quick lesson on styling it at home.</p>
 
  <div class="options"><article data-type="35" ><div><h3>Classic cut</h3><strong>$38</strong></div><p>Scissors or clippers, a tidy taper, and a matte or polished finish.</p>
@@ -41,36 +29,32 @@
  <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="3" aria-label="Choose Hot towel shave">Choose</button></div></article><article data-type="20" ><div><h3>Beard sculpt</h3><strong>$24</strong></div><p>Shape the length, sharpen the cheek line, and finish with beard oil.</p>
  <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="4" aria-label="Choose Beard sculpt">Choose</button></div></article><article data-type="55" ><div><h3>Long scissor cut</h3><strong>$54</strong></div><p>Keep the length with a shape tailored to your texture and natural part.</p>
  <div class="option-bottom"><small>55 minutes</small><button class="under" data-book="5" aria-label="Choose Long scissor cut">Choose</button></div></article></div>
- <div class="menu-links"><a class="under" href="barber-services.html">What would you like to keep?</a><button class="d-btn" data-book>Book a cut</button></div></section><section class="in section spotlight"><div><img src="assets/barber.webp" alt="Leather chairs and mirrors inside the shop" loading="lazy"></div><div>
- <div class="eyeline">About The Modern Barber</div><h2>An Old Town chair with time to listen.</h2>
- <p>Our first chair faced the front window. Neighbors would stop to talk on their way down the street. Now there are three chairs, and a few of those neighbors still come in every other Saturday.</p><a class="under" href="barber-about.html">More about us</a>
- </div></section><section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>Inside the shop</h2>
- <div class="photos"><button data-pic="0" aria-label="Enlarge photo of a barber shaping a client’s hair"><img src="assets/barber4.webp" alt="A barber shaping a client’s hair" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of a straight razor beard trim"><img src="assets/barber2.webp" alt="A straight razor beard trim" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of leather chairs and mirrors inside the shop"><img src="assets/barber.webp" alt="Leather chairs and mirrors inside the shop" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of scissors, clippers and combs laid out on the counter"><img src="assets/barber3.webp" alt="Scissors, clippers and combs laid out on the counter" loading="lazy"></button></div></div></section><section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
+ <div class="menu-links"><a class="under" href="barber-services.html">What would you like to keep?</a><button class="d-btn" data-book>Book a cut</button></div></section><section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
  <div class="quotes"><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I brought in a photo and Alex showed me how the cut would grow out. The taper still looked clean three weeks later.”</blockquote><figcaption>Miles R.<small>Classic cut</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“Sam took time to get the blend right around my cowlick. It’s the first time I’ve left a shop knowing what to do with it.”</blockquote><figcaption>Chris M.<small>Skin fade</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I booked a shave the morning of my wedding. The towels, the music, the pace of it all put me at ease.”</blockquote><figcaption>Theo L.<small>Hot towel shave</small></figcaption></figure></div></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Can I walk in?</summary><p>We keep a few openings for walk-ins. Reserve ahead for a specific barber or a Saturday appointment.</p></details><details><summary>What should I bring?</summary><p>A photo helps. Come with your hair dry and styled the way you normally wear it.</p></details><details><summary>What if I’m running late?</summary><p>Please let the shop know. After ten minutes we may need to shorten the service or move it to another time.</p></details></div></section><aside class="journal-teaser"><div class="in"><span class="eyeline">From the journal</span><a href="barber-journal.html">How to ask for a cut that grows out well</a></div></aside><section class="section visit" id="visit"><div class="in location"><div>
  <div class="eyeline">Visit us</div><h2>Old Town Temecula</h2>
  <p>A block from the Old Town shops. Allow a few extra minutes for parking on Saturdays.</p>
  <a href="https://www.google.com/maps/search/?api=1&query=Old%20Town%20Temecula%2C%20Temecula%2C%20CA" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
  <div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Wednesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Thursday</dt><dd>9 am – 7 pm</dd></div><div><dt>Friday</dt><dd>9 am – 7 pm</dd></div><div><dt>Saturday</dt><dd>8 am – 5 pm</dd></div></dl></div>
- <div><h3>Contact</h3><p>Have a question before you book?</p>
+ <div><h3>Contact</h3><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0127</button><p>Have a question before you book?</p>
  <button class="d-btn" data-book>Book a cut</button><button class="under" id="ask">Try an inquiry</button></div>
  </div></section>
- <section class="closing section"><div class="in"><div class="eyeline">The Modern Barber</div><h2>Find your chair.</h2>
+ <section class="closing section"><div class="in"><div class="eyeline">The Fade Barbershop</div><h2>Find your chair.</h2>
  <button data-book class="d-btn">Book a cut</button><a href="barber-visit.html#visit" class="under">Hours & directions</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>The Modern Barber</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>The Fade Barbershop</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="barber.html">Home</a><a href="barber-about.html">About us</a><a href="barber-journal.html">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="barber-services.html">Services</a><a href="barber.html#gallery">Gallery</a><a href="barber.html#reviews">Reviews</a></div>
  <div><strong>Get in touch</strong><a href="barber-visit.html">Contact</a><a href="barber-visit.html#questions">FAQ</a><button data-book>Book a cut</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
  <dialog id="call-demo" aria-labelledby="line-label">
  <button class="dismiss" aria-label="Close contact details" data-close>×</button>
- <div class="eyeline">Demo · The Modern Barber</div>
+ <div class="eyeline">Demo · The Fade Barbershop</div>
  <h2 id="line-label">(951) 555-0127</h2>
  <p>This example number doesn’t place calls. Try a sample appointment instead.</p>
  <div class="location"><div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Wednesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Thursday</dt><dd>9 am – 7 pm</dd></div><div><dt>Friday</dt><dd>9 am – 7 pm</dd></div><div><dt>Saturday</dt><dd>8 am – 5 pm</dd></div></dl></div></div>
  <button class="d-btn" data-book>Book a cut</button></dialog><dialog id="booking" aria-labelledby="book-title">
- <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Modern Barber</div>
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Fade Barbershop</div>
  <h2 id="book-title" tabindex="-1">Book a cut</h2>
  <form id="plan" method="dialog">
  <label>Service<select name="service"><option value="0" data-cost="38" data-duration="35">Classic cut · $38</option><option value="1" data-cost="46" data-duration="50">Skin fade · $46</option><option value="2" data-cost="25" data-duration="20">Buzz cut · $25</option><option value="3" data-cost="34" data-duration="35">Hot towel shave · $34</option><option value="4" data-cost="24" data-duration="20">Beard sculpt · $24</option><option value="5" data-cost="54" data-duration="55">Long scissor cut · $54</option></select></label>

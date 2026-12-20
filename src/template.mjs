@@ -1,4 +1,14 @@
-import { cover, phone, phoneDialog, floatingBooking } from "./covers.mjs";
+import {
+  branded,
+  masthead,
+  signature,
+  promo,
+  spaFinder,
+  chairs,
+  shopIntro,
+  pupIntro,
+} from "./identities.mjs";
+import { sampleNumber, cover, phone, phoneDialog, floatingBooking } from "./covers.mjs";
 import { editorial } from "./editorial.mjs";
 const hrs = (hour) => (hour % 12 || 12) + (hour >= 12 ? " pm" : " am");
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -19,11 +29,10 @@ export const sections = ["home", "about", "services", "journal", "visit"];
 export const demoUrl = (s, page = "home") => s.id + (page === "home" ? "" : "-" + page) + ".html";
 const menuName = (s) => ({ spa: "Treatments", restaurant: "Menu", clinic: "Visits" })[s.id] || "Services";
 function navigation(s, page, mini = false) {
+  if (branded(s.id)) return masthead(s, mini, sampleNumber(s));
   const pages = [
     ["About", "about"],
-    ...(s.id === "spa" ? [["Provider", "about", "#team"]] : []),
     [menuName(s), "services"],
-    ...(s.id === "spa" ? [["Packages", "services", "#packages"]] : []),
     ["Gallery", "home", "#gallery"],
     ["Journal", "journal"],
     ["Contact", "visit"],
@@ -46,6 +55,7 @@ function bookButton(s, mini) {
     : `<button data-book class="d-btn">${s.id === "spa" ? "Book consultation" : s.cta}</button>`;
 }
 export function hero(s, mini = false) {
+  if (branded(s.id)) return signature(s, mini, sampleNumber(s));
   return cover(s, mini, mini ? navigation(s, "home", true) : "");
 }
 function choices(s) {
@@ -81,7 +91,7 @@ export function sitePage(s, sites, page = "home") {
      (
        [title, price, time, desc],
        i,
-     ) => `<article data-type="${time}" ${s.id === "spa" && i === 4 ? 'id="packages"' : ""}><div><h3>${title}</h3><strong>$${price}</strong></div><p>${desc}</p>
+     ) => `<article data-type="${time}" ${s.id === "spa" && i === 4 ? 'id="packages"' : s.id === "spa" && i === 5 ? 'id="resets"' : s.id === "nails" && i === 5 ? 'id="pedicure"' : ""}><div><h3>${title}</h3><strong>$${price}</strong></div><p>${desc}</p>
  ${restaurant ? `<small>${time}</small>` : `<div class="option-bottom"><small>${time} minutes</small><button class="under" data-book="${i}" aria-label="Choose ${title}">${s.id === "homecare" ? "Estimate" : "Choose"}</button></div>`}</article>`,
    )
    .join("")}</div>
@@ -101,7 +111,7 @@ export function sitePage(s, sites, page = "home") {
  <p>${s.directions}</p>
  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.id === "homecare" ? "Temecula and Murrieta, California" : s.area + ", " + s.region)}" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
  <div><h3>Hours · Pacific time</h3><dl>${hours}</dl></div>
- <div><h3>${inquire}</h3><p>${restaurant ? "For parties of seven or more, ask about our private dining room." : "Have a question before you book?"}</p>
+ <div><h3>${inquire}</h3>${branded(s.id) ? phone(s) : ""}<p>${restaurant ? "For parties of seven or more, ask about our private dining room." : "Have a question before you book?"}</p>
  <button class="d-btn" data-book>${s.cta}</button><button class="under" id="ask">Try an inquiry</button></div>
  </div></section>`;
   const e = editorial[s.id];
@@ -157,20 +167,20 @@ export function sitePage(s, sites, page = "home") {
  <p>${e.origin}</p><a class="under" href="${demoUrl(s, "about")}">More about us</a>
  </div></section>`;
   const teaser = `<aside class="journal-teaser"><div class="in"><span class="eyeline">From the journal</span><a href="${demoUrl(s, "journal")}">${e.journal}</a></div></aside>`;
+  const firstMenu = menu
+    .replace(
+      '<button class="d-btn" data-book>',
+      `<div class="menu-links"><a class="under" href="${demoUrl(s, "services")}">${e.finder}</a><button class="d-btn" data-book>`,
+    )
+    .replace("</button></section>", "</button></div></section>");
+  const homes = {
+    spa: () => spaFinder(s) + feature + firstMenu + reviews + faq + teaser + locationBlock + gallery,
+    barber: () => shopIntro() + chairs() + gallery + firstMenu + reviews + faq + teaser + locationBlock,
+    nails: () => feature + gallery + firstMenu + reviews + faq + teaser + locationBlock,
+    dog: () => pupIntro() + gallery + feature + firstMenu + reviews + faq + teaser + locationBlock,
+  };
   const body = {
-    home:
-      menu
-        .replace(
-          '<button class="d-btn" data-book>',
-          `<div class="menu-links"><a class="under" href="${demoUrl(s, "services")}">${e.finder}</a><button class="d-btn" data-book>`,
-        )
-        .replace("</button></section>", "</button></div></section>") +
-      feature +
-      gallery +
-      reviews +
-      faq +
-      teaser +
-      locationBlock,
+    home: homes[s.id]?.() ?? firstMenu + feature + gallery + reviews + faq + teaser + locationBlock,
     about: story + gallery + reviews + teaser,
     services: finder + menu + faq,
     journal: journal + gallery,
@@ -191,7 +201,7 @@ export function sitePage(s, sites, page = "home") {
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  ${s.id === "barber" || s.id === "nails" || s.id === "spa" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
  ${s.id === "spa" ? `<link rel="preload" as="font" href="assets/bodoni.ttf" type="font/ttf" crossorigin><link rel="preload" as="font" href="assets/bodoni-italic.ttf" type="font/ttf" crossorigin>` : ""}
- <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
  <body class="demo ${s.id} ${page === "home" ? "front" : "subpage"}" data-site="${s.id}">
  <div class="demo-tools">
  <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
@@ -199,8 +209,9 @@ export function sitePage(s, sites, page = "home") {
  <label>Switch demo<select id="switcher">${sites.map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select></label>
  <a href="demos.html">All demos</a><a href="demos.html?example=${s.id}#preview">Get a free preview</a>
  </div></div>
- ${floatingBooking(s)}
+ ${branded(s.id) ? "" : floatingBooking(s)}
  <main>
+ ${page === "home" && s.id === "spa" ? promo(false) : ""}
  <div class="site-nav example">${navigation(s, page)}</div>
  ${page === "home" ? `<div class="example" id="start">${hero(s)}</div>` : banner}
  ${body}
@@ -211,7 +222,7 @@ export function sitePage(s, sites, page = "home") {
  <div><strong>${s.name}</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="${demoUrl(s)}">Home</a><a href="${demoUrl(s, "about")}">About us</a><a href="${demoUrl(s, "journal")}">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="${demoUrl(s, "services")}">${menuName(s)}</a><a href="${demoUrl(s)}#gallery">Gallery</a><a href="${demoUrl(s)}#reviews">Reviews</a></div>
- <div><strong>Get in touch</strong><a href="${demoUrl(s, "visit")}">Contact</a><a href="${demoUrl(s, "visit")}#questions">FAQ</a><button data-book>${s.cta}</button></div>
+ <div><strong>Get in touch</strong>${branded(s.id) && !["home", "visit"].includes(page) ? phone(s) : ""}<a href="${demoUrl(s, "visit")}">Contact</a><a href="${demoUrl(s, "visit")}#questions">FAQ</a><button data-book>${s.cta}</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
  ${phoneDialog(s, hours)}${choices(s)}
  <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>

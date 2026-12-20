@@ -174,12 +174,11 @@ $("#copy").onclick = async () => {
 
 if (location.hash === "#preview") {
   const example = new URLSearchParams(location.search).get("example");
-  const project = Array.from(document.querySelectorAll(".tile")).find(
+  const project = Array.from(document.querySelectorAll("[data-example]")).find(
     (tile) => tile.getAttribute("href") === example + ".html",
   );
   $("[data-intent=Preview]").click();
-  if (project)
-    fields.notes.value = "I liked your " + project.querySelector("h3").textContent.toLowerCase() + " demo. ";
+  if (project) fields.notes.value = "I liked your " + project.dataset.example.toLowerCase() + " demo. ";
   history.replaceState(null, "", location.pathname);
 }
 

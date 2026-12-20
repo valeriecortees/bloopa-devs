@@ -1,0 +1,1518 @@
+/* The miniature sites and live demos share container-relative type and geometry.
+   Pixel floors apply to full sites only. */
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+.spa {
+  --bg: white;
+  --inkD: #423c3c;
+  --soft: #eee5e2;
+  --accent: #5c5353;
+  --buttonText: white;
+  --radius: 4px;
+  --headline: Georgia, serif;
+  --light: white;
+  --wash: 56 49 49;
+  --nav-height: clamp(68px, 5.75vw, 96px);
+}
+.barber {
+  --bg: #fff;
+  --inkD: #0c0c0c;
+  --soft: #f7f6f3;
+  --accent: #0b0a09;
+  --buttonText: white;
+  --radius: 40px;
+  --headline: DM, sans-serif;
+  --nav-height: clamp(67px, 5.9vw, 95px);
+}
+.nails {
+  --bg: white;
+  --soft: #fbf6ed;
+  --inkD: #26211f;
+  --accent: #805812;
+  --buttonText: #fff;
+  --radius: 0px;
+  --headline: Bodoni, serif;
+  --nav-height: clamp(73px, 5.6vw, 104px);
+}
+.dog {
+  --bg: #fff;
+  --inkD: #211621;
+  --soft: #ffcddc;
+  --accent: #972051;
+  --buttonText: white;
+  --radius: 4px;
+  --headline: Serif, Georgia, serif;
+  --nav-height: clamp(159px, 17.5vw, 253px);
+}
+html:has(.dog.demo) {
+  scroll-padding-top: calc(clamp(159px, 17.5vw, 253px) + 10px);
+}
+.demo:is(.nails, .dog) .site-nav {
+  margin: 0;
+  color: var(--inkD);
+  background: white;
+}
+.demo:is(.barber, .spa) .site-nav {
+  color: white;
+  background: #141313;
+}
+.demo.spa .site-nav {
+  background: #494240;
+}
+.demo.spa.front .site-nav:not(.scrolled) {
+  background: linear-gradient(#130e0de3, #12090840);
+  border-bottom: 1px solid #fff5;
+}
+.demo.barber.front .site-nav:not(.scrolled) {
+  background: transparent;
+  color: #080808;
+}
+.demo:is(.spa, .barber, .nails, .dog) .site-nav a:hover {
+  text-decoration: none;
+  opacity: 0.83;
+}
+.masthead,
+.custom-cover,
+.offer-line {
+  --floor: 13px;
+  --small: 12px;
+  --read: 16px;
+  --hit: 39px;
+  --large: 34px;
+  --pad: 14px;
+  --micro: 9px;
+}
+.mini :is(.masthead, .custom-cover, .offer-line) {
+  --floor: 0px;
+  --small: 0px;
+  --read: 0px;
+  --hit: 0px;
+  --large: 0px;
+  --pad: 0px;
+  --micro: 0px;
+}
+.masthead {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4.4%;
+  z-index: 3;
+  font-size: max(var(--floor), 1.09cqw);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.brand-toggle {
+  display: none;
+}
+.brandtype {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brandtype small {
+  display: block;
+}
+.brand-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  white-space: nowrap;
+}
+.brand-links details {
+  position: relative;
+}
+.brand-links summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  list-style: none;
+}
+.brand-links summary::-webkit-details-marker {
+  display: none;
+}
+.brand-links summary:after,
+.brand-links .has-more:after {
+  content: "+";
+  font-size: 0.85em;
+  margin-left: 0.2em;
+}
+.brand-links details[open] summary:after {
+  content: "−";
+}
+.brand-links details > div {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -14px;
+  min-width: 174px;
+  font:
+    450 14px/1.35 DM,
+    sans-serif;
+  display: grid;
+  gap: 2px;
+  color: var(--inkD);
+  background: var(--bg);
+  padding: 9px;
+  border-radius: 5px;
+  box-shadow: 0 10px 34px #180d0d30;
+}
+.brand-links details:nth-last-child(-n + 2) > div {
+  left: auto;
+  right: -14px;
+}
+.brand-links details a {
+  padding: 10px 12px;
+}
+.brand-links details a:hover {
+  background: var(--soft);
+}
+.brand-book,
+.pup-buttons .hotline,
+.signup :is(button, b) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: max(var(--hit), 3cqw);
+  padding: 0 1.3em;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.2s;
+  letter-spacing: 0;
+}
+.brand-book:hover,
+.pup-buttons .hotline:hover,
+.signup button:hover {
+  filter: brightness(0.92);
+}
+.custom-cover {
+  position: relative;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.custom-cover .scene-photo {
+  z-index: -2;
+  object-position: center;
+}
+.custom-cover :is(.salon, .sign-wall, .spa-frame, .pup) {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.mini .custom-cover {
+  height: 56cqw;
+  overflow: hidden;
+}
+.mini .custom-cover .masthead {
+  height: 6cqw;
+}
+.mini .custom-cover .brand-links {
+  display: flex;
+  flex-direction: row;
+}
+.demo .phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+}
+.demo .phone:hover {
+  text-decoration: underline;
+}
+.demo .phone svg {
+  color: currentColor;
+}
+.demo:is(.spa, .barber, .nails, .dog) .demo-toggle {
+  font-size: 12px;
+  min-height: 33px;
+  padding: 0 12px;
+  box-shadow: 0 2px 12px #0002;
+  border: 1px solid #3332;
+}
+.demo:is(.spa, .barber, .nails, .dog) .demo-tools {
+  bottom: 12px;
+  left: 12px;
+}
+
+/* Solenne */
+.offer-line {
+  background: #cdbeb9;
+  color: #211c19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: max(var(--small), 1.11cqw);
+  position: relative;
+  min-height: max(var(--hit), 3.26cqw);
+  text-align: center;
+  padding: 0 8%;
+  line-height: 1.25;
+}
+.offer-line button {
+  position: absolute;
+  right: 3.2%;
+  font-size: 1.5em;
+  color: #443832;
+  width: 32px;
+}
+.offer-line a:hover {
+  text-decoration: underline;
+}
+.mini.spa .masthead {
+  background: linear-gradient(#150f0ee0, #2018174a);
+  color: white;
+  border-bottom: 0.1cqw solid #fff5;
+  margin-bottom: -6cqw;
+}
+.spa .brandtype {
+  flex-direction: row;
+  gap: 0.25em;
+  font:
+    400 max(calc(var(--floor) * 2), 2.45cqw)/0.96 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.spa .brandtype b {
+  font:
+    italic 400 1.08em/1 Bodoni,
+    serif;
+  display: grid;
+  place-content: center;
+  width: 1.05em;
+  height: 1.17em;
+  border: 0.048em solid;
+  border-radius: 50%;
+}
+.spa .brandtype small {
+  font: 500 0.2em/1 DM;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 0.4em;
+}
+.spa .brand-links {
+  margin: auto;
+  gap: 1.9cqw;
+}
+.spa .brand-book {
+  background: #f5f4f0;
+  color: #191412;
+  border-radius: 0.27em;
+  font-weight: 500;
+  font-size: max(var(--floor), 1cqw);
+}
+.spa .shortlink {
+  margin-left: 1.5cqw;
+}
+.spa-motion {
+  position: relative;
+  overflow: hidden;
+  background: #645954;
+  touch-action: pan-y pinch-zoom;
+}
+.spa-slides {
+  display: flex;
+  transition: transform 0.74s cubic-bezier(0.26, 0.67, 0.24, 1);
+}
+.spa .spa-frame {
+  min-width: 100%;
+  height: clamp(500px, calc(100svh - clamp(39px, 3.26vw, 64px) - clamp(90px, 6.4vw, 140px)), 62vw);
+  justify-content: flex-end;
+  padding: 0 4.4%;
+  color: white;
+}
+.mini.spa .spa-frame {
+  height: 46.34cqw;
+}
+.spa-frame:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #20151257 20%, #1911114a 45%, #1913118f 83%);
+  z-index: -1;
+}
+.spa-frame .scene-photo {
+  object-position: 50% 44%;
+}
+.spa-copy {
+  text-align: right;
+  font-size: max(var(--read), 1.36cqw);
+  line-height: 1.3;
+  width: 39%;
+  text-wrap: pretty;
+}
+.spa-headline {
+  font:
+    400 max(var(--large), 3.62cqw)/1.13 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin-bottom: 0.31em;
+}
+.spa-copy .brand-book {
+  margin-top: 1.2em;
+}
+.spa-controls {
+  position: absolute;
+  bottom: max(1.15cqw, var(--pad));
+  right: 4.4%;
+  display: flex;
+  align-items: center;
+  padding: 0 0.28em;
+  gap: 0.15em;
+  border-radius: 0.28em;
+  color: #282325;
+  background: #d5c5c0ed;
+  font-size: max(15px, 1.34cqw);
+}
+.mini .spa-controls {
+  font-size: 1.34cqw;
+}
+.spa-controls > * {
+  display: grid;
+  place-items: center;
+  font-weight: 400;
+  font-size: 1.6em;
+  line-height: 1;
+  min-width: 1em;
+  height: max(1.35em, 32px);
+}
+.mini .spa-controls > * {
+  height: 1.13em;
+}
+.spa-controls > *:nth-last-child(n + 2):not([data-spa-slide="prev"], .spa-play)::before {
+  content: "";
+  width: 1.08em;
+  height: 0.1em;
+  background: #5f494662;
+}
+.spa-controls > [aria-pressed="true"]:before,
+.mini .spa-controls > *:nth-child(2):before {
+  background: #544441 !important;
+}
+.spa-controls .spa-play {
+  font-size: 0.82em;
+  font-weight: 700;
+  min-width: 1.8em;
+}
+.spa-controls button:hover {
+  background: #ffffff56;
+}
+.updates {
+  min-height: clamp(90px, 6.4vw, 140px);
+  padding: 0 4.4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e9dfdc;
+  color: #282323;
+  font-size: max(var(--floor), 1.14cqw);
+  gap: 6%;
+  line-height: 1.3;
+}
+.mini .updates {
+  min-height: 6.4cqw;
+}
+.updates > div:first-child > * {
+  display: block;
+  width: fit-content;
+  margin-top: 1em;
+  text-decoration: underline;
+}
+.signup {
+  display: flex;
+  gap: 1em;
+  align-items: stretch;
+  position: relative;
+  width: 33%;
+}
+.signup :is(input, span) {
+  color: #504645;
+  min-width: 0;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-bottom: 0.08em solid #655c5b;
+  display: flex;
+  align-items: center;
+}
+.signup :is(button, b) {
+  background: #5d5352;
+  color: white;
+  font-size: max(var(--floor), 0.98cqw);
+  border-radius: 0.26em;
+  font-weight: 460;
+}
+.signup small {
+  align-self: center;
+  display: block;
+  width: 100%;
+  font-size: 0.94em;
+}
+.spa .in {
+  width: min(91.2%, 1410px);
+}
+#concerns {
+  background: linear-gradient(90deg, #cbd2d4, #dddddb) top/100% 215px no-repeat;
+}
+.concern-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+  min-height: 215px;
+  position: relative;
+  isolation: isolate;
+}
+.concern-row:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle, transparent 48%, #70696925 49%, transparent 51%) 0 0 / 92px 92px,
+    radial-gradient(circle, transparent 48%, #70696925 49%, transparent 51%) 46px 46px / 92px 92px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.spa .eyeline {
+  font-size: 12px;
+  font-weight: 510;
+  letter-spacing: 0.03em;
+}
+.spa h2 {
+  font-size: clamp(32px, 3.05vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  color: #5a5050;
+}
+.concern-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+  width: 58%;
+}
+.concern-options button {
+  padding: 1.45em 0.75em;
+  font: 400 clamp(17px, 1.45vw, 24px)/1.15 Georgia;
+  border-radius: 7px;
+  border: 1px solid #6a858d;
+  background: #fff;
+  color: #244254;
+  transition: background 0.3s;
+}
+.concern-options button:hover,
+.concern-options [aria-pressed="true"] {
+  background: #35566a;
+  color: white;
+}
+.spa-rec {
+  padding-block: 64px;
+}
+.spa-rec-item {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 7%;
+  max-width: 1140px;
+  margin: auto;
+}
+.spa-rec img {
+  width: 100%;
+  aspect-ratio: 1.56;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.spa-rec h3 {
+  font-size: clamp(28px, 2.6vw, 46px);
+  font-weight: 400;
+}
+.spa-rec p {
+  margin: 1.2em 0;
+  max-width: 39ch;
+}
+.spa-rec b {
+  display: block;
+  margin-bottom: 1.25em;
+  font-weight: 560;
+}
+.spa-offer {
+  text-align: center;
+  background: #e8dedc;
+  font: 400 clamp(20px, 2.3vw, 36px)/1.4 Georgia;
+  padding: 1.4em 6%;
+}
+.spa-offer a {
+  margin-left: 1.4em;
+  font: 500 0.58em DM;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.spa.front .gallery {
+  padding-bottom: calc(8vw + 60px);
+}
+.spa.front .closing {
+  display: none;
+}
+.spa.front footer {
+  position: relative;
+  background: #605856;
+  color: white;
+  --accent: #fff;
+}
+.spa.front footer:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 99%;
+  width: 100%;
+  height: 8vw;
+  background: #605856;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.spa.front footer .in {
+  padding-block: 25px;
+}
+.spa.front #reviews .quotes span {
+  color: #4a6e77;
+}
+
+/* The Fade */
+.barber .masthead {
+  padding: 0 3%;
+  font-size: max(var(--small), 1.06cqw);
+  text-transform: uppercase;
+  color: inherit;
+  line-height: 1;
+}
+.barber .brandtype {
+  font:
+    1000 max(calc(var(--floor) * 2), 3.05cqw)/0.88 DM,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+}
+.barber .brandtype small {
+  letter-spacing: 0.49em;
+  font: 780 0.39em/1.3 DM;
+  letter-spacing: 0.49em;
+  padding-left: 0.4em;
+}
+.barber .brand-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 1.45cqw;
+}
+.barber .brand-links > * {
+  text-transform: uppercase;
+}
+.barber .gallery-link svg {
+  display: block;
+  width: max(1.4cqw, var(--read));
+  height: auto;
+}
+.mini.barber .masthead {
+  margin-bottom: -6cqw;
+  color: #0c0a09;
+}
+.barber .sign-wall {
+  background: #a79d92;
+  height: clamp(420px, 100svh, 64vw);
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 3.6% 7.2%;
+}
+.barber .sign-wall img {
+  object-fit: fill;
+  object-position: center;
+}
+.mini.barber .sign-wall {
+  height: 56cqw;
+}
+.barber .brand-book,
+.shop-intro a {
+  font: 800 max(var(--small), 1.05cqw)/1 DM;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  border-radius: 8em;
+  border: 0.13em solid white;
+  min-height: max(var(--hit), 3.95cqw);
+  padding: 0 2.4em;
+  color: white;
+  background: #0907066b;
+  backdrop-filter: blur(3px);
+}
+.barber .brand-book:hover {
+  background: white;
+  color: #111;
+}
+.shop-intro a {
+  color: #111;
+  border-color: #111;
+  background: white;
+  display: inline-flex;
+  align-items: center;
+  min-height: 43px;
+  justify-content: center;
+  font-size: 14px;
+}
+.shop-intro a:hover {
+  color: white;
+  background: #111;
+}
+.barber .in {
+  width: min(93%, 1440px);
+}
+.shop-intro {
+  position: relative;
+  padding: 6vw 0 1vw;
+  text-align: center;
+}
+.shop-intro .in {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  align-items: end;
+  gap: 9%;
+  width: min(80%, 1260px);
+}
+.shop-intro svg {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  fill: #111;
+  font: 1000 68px DM;
+}
+.shop-intro img {
+  width: 100%;
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.shop-intro .in > div {
+  padding: 1.5em 0;
+  background: white;
+}
+.barber h2,
+.barber h3 {
+  font-weight: 950;
+  letter-spacing: -0.045em;
+}
+.shop-intro h2 {
+  font-size: clamp(24px, 2.5vw, 40px);
+}
+.shop-intro p,
+.barbers p,
+.barbers b {
+  font:
+    400 14px/1.45 "Courier New",
+    monospace;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 1.45em 0;
+  opacity: 1;
+}
+.barbers h2 {
+  text-align: center;
+  text-transform: none;
+  margin-bottom: 1.25em;
+}
+.barbers > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7%;
+}
+.barbers img {
+  width: 100%;
+  aspect-ratio: 0.75;
+  object-fit: cover;
+}
+.barbers h3 {
+  margin: 0.65em 0 0.3em;
+}
+.barbers b {
+  font-weight: 700;
+}
+.barbers .under {
+  font-weight: 720;
+}
+.barber .photos button,
+.barber .story img {
+  border-radius: 0;
+}
+.barber .gallery {
+  background: #fff;
+  padding-top: 0;
+}
+
+/* Blush */
+.nails .masthead {
+  padding: 0 9.5%;
+  font-size: max(1.25cqw, var(--read));
+  color: #996617;
+}
+.nails .brand-links > *:first-child {
+  color: #241f1b;
+}
+.nails .brand-links summary:after,
+.nails .brand-links .has-more:after {
+  content: "";
+  display: inline-block;
+  border: solid currentColor;
+  border-width: 0 0.14em 0.14em 0;
+  transform: rotate(45deg);
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0 0.18em 0.34em;
+}
+.nails .brandtype {
+  font:
+    600 max(1.48cqw, calc(var(--floor) * 1.3))/0.98 Bodoni,
+    serif;
+  letter-spacing: -0.09em;
+  border-block: 0.026em solid #302921a3;
+  padding: 0.29em 0.55em;
+  text-transform: uppercase;
+  color: #211e1d;
+  text-align: center;
+}
+.nails .brandtype small {
+  font-size: 1em;
+  letter-spacing: -0.105em;
+}
+.nails .brandtype:first-letter {
+  font-style: italic;
+}
+.nails .brand-book {
+  color: #292013;
+  background: #e6b237;
+  border: 0.08em solid #fff;
+  box-shadow:
+    0 0 0 0.07em #dfaa2a,
+    0 0.1em 0.8em #633c151f;
+  min-height: max(3.03cqw, var(--hit));
+  padding: 0 1.37em;
+  font-weight: 520;
+}
+.salon {
+  height: clamp(435px, calc(100svh - var(--nav-height) - 3vw), 64vw);
+  font-size: max(1.26cqw, var(--read));
+  color: #222;
+  isolation: isolate;
+}
+.mini.nails .salon {
+  height: 50cqw;
+}
+.salon:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fff4, #fffcf762);
+  z-index: -1;
+}
+.salon-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.11em;
+  text-align: center;
+}
+.salon-name .brandtype {
+  font-size: max(3.97cqw, calc(var(--large) * 1.48));
+  margin: 0;
+  line-height: 1.02;
+  letter-spacing: -0.098em;
+}
+.salon-name .brandtype + div {
+  letter-spacing: 0.35em;
+  font-weight: 530;
+}
+.nails #menu,
+.nails .gallery,
+.nails .spotlight {
+  --headline: Bodoni, serif;
+}
+.nails .gallery {
+  text-align: center;
+}
+.nails .gallery h2 {
+  font-style: italic;
+}
+.nails .photos button {
+  aspect-ratio: 0.78;
+}
+.nails .spotlight > .under {
+  font-weight: 500;
+}
+.nails .options article {
+  border-color: #dfb66088;
+}
+.nails .options strong {
+  color: #8a611e;
+}
+.nails .d-btn {
+  outline: 1px solid #fff;
+  outline-offset: -4px;
+}
+
+/* The Good Pup */
+.dog {
+  --pink: #e46796;
+}
+.dog .masthead {
+  display: grid;
+  grid-template-rows: 76% 24%;
+  padding: 0;
+  color: #120e14;
+  background: white;
+  font-size: max(1.17cqw, var(--floor));
+  font-weight: 540;
+  border-top: 0.33cqw solid var(--pink);
+  grid-template-columns: 100%;
+}
+.mini.dog .masthead {
+  height: 17.5cqw;
+}
+.pup-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 2.8%;
+  height: 100%;
+}
+.pup-strip > div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: flex-start;
+}
+.pup-strip > div:nth-child(3) {
+  align-items: flex-end;
+  text-align: right;
+}
+.pup-strip :is(strong, .hotline) {
+  display: block;
+  font-size: 1.6em;
+  font-weight: 850;
+}
+.dog-reviews b {
+  font-size: 1.75em;
+  color: #f6aa0a;
+  letter-spacing: -0.07em;
+  vertical-align: middle;
+  margin-right: 0.3em;
+}
+.dog .brandtype {
+  font:
+    italic max(2.27cqw, calc(var(--floor) * 1.7))/0.94 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  color: #43253b;
+}
+.dog .brandtype small {
+  font: 620 0.37em/1.9 DM;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.dog .brandtype svg {
+  width: 3em;
+  height: auto;
+  margin-bottom: 0.1em;
+}
+.dog .brand-links {
+  background: var(--pink);
+  height: 100%;
+  box-shadow: 0 0.25em 0.35em #0002;
+  gap: 3.5cqw;
+  font-weight: 625;
+}
+.dog .brand-links summary:after,
+.dog .has-more:after {
+  content: "⌄";
+  margin-bottom: 0.3em;
+  margin-left: 0.4em;
+  font-size: 1.1em;
+}
+.dog .brand-book,
+.dog .pup-buttons .hotline {
+  color: #140f13;
+  background: var(--pink);
+  font-size: max(var(--floor), 1.35cqw);
+  font-weight: 760;
+  min-height: max(3.36cqw, var(--hit));
+  border-radius: 0.3em;
+  box-shadow: 0 0.24em 0.49em #0e081619;
+}
+.dog .pup {
+  height: clamp(360px, 36vw, 690px);
+  color: white;
+  background: #575056;
+  text-align: center;
+}
+.mini.dog .pup {
+  height: 38.5cqw;
+}
+.pup:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #120c0d80;
+  z-index: -1;
+}
+.dog .pup h1,
+.mini .pup-copy > div:first-child {
+  margin: 0;
+  font:
+    400 max(var(--large), 4cqw)/1.12 Serif,
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.pup-copy strong {
+  font:
+    400 max(calc(var(--read) * 1.35), 2.44cqw)/1.3 Serif,
+    Georgia,
+    serif;
+}
+.pup-facts {
+  font-size: max(var(--floor), 1.5cqw);
+  margin: 0.95em 0;
+  font-weight: 790;
+}
+.pup-facts b {
+  margin: 0 0.5em;
+}
+.pup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.7cqw;
+}
+.pup-buttons > * {
+  min-width: 21cqw;
+}
+.dog .in {
+  width: min(91%, 1370px);
+}
+.dog .in h2 {
+  font-size: clamp(28px, 3vw, 46px);
+  letter-spacing: -0.02em;
+}
+.pup-intro,
+.pup-reasons {
+  padding: 4vw 0;
+}
+.pup-intro p {
+  max-width: 85ch;
+  margin-top: 1em;
+}
+.pup-reasons,
+.dog footer {
+  background: var(--soft);
+}
+.pup-reasons ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  gap: 1.4em;
+  margin: 2em 0 0;
+}
+.pup-reasons li {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-weight: 550;
+}
+.pup-reasons li:before {
+  content: "✓";
+  color: white;
+  background: #20191e;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 1.2em;
+  line-height: 1.55;
+  flex: 0 0 1.55em;
+}
+.dog .gallery {
+  background: white;
+}
+.dog .photos {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.dog .photos button {
+  aspect-ratio: 0.77;
+}
+.dog .spotlight {
+  padding-top: 0;
+}
+.dog #reviews {
+  text-align: center;
+}
+.dog .visit {
+  background: #e67199;
+  --accent: #351529;
+}
+.dog #menu {
+  background: #feedf3;
+  width: 100%;
+  padding-inline: max(4.5%, calc((100% - 1300px) / 2));
+}
+
+/* The clinic uses a calm, daylight split. The cleaning estimate leads with a furnished room. */
+.clinic .cover {
+  color: #173e4c;
+  background: linear-gradient(125deg, #f9fdfa, #dbf6f0);
+  --light: #006d6b;
+  --buttonText: white;
+}
+.clinic .cover .scene-photo {
+  inset: 17% auto auto 55%;
+  width: 41%;
+  height: 68%;
+  object-position: 68% center;
+  border-radius: 48% 48% 3% 3% / 33% 33% 2% 2%;
+}
+.clinic.front .cover:before,
+.clinic.mini .cover:before {
+  background: none;
+}
+.clinic .cover-body,
+.clinic .cover-facts span,
+.clinic .cover-actions > :last-child {
+  color: #325160;
+}
+.clinic .cover-actions > :first-child {
+  color: #fff;
+}
+.clinic .cover-actions > :last-child,
+.clinic .cover-facts {
+  border-color: #234f5940;
+}
+.clinic.front .site-nav:not(.scrolled) {
+  color: var(--inkD);
+  --accent: #006d6b;
+  --buttonText: white;
+  --light: #006d6b;
+}
+.clinic .cover .cover-body {
+  max-width: 41cqw;
+}
+.clinic .cover .cover-facts {
+  max-width: 42cqw;
+}
+.clinic .cover-core {
+  margin-block: auto;
+}
+.homecare .cover:before {
+  background: linear-gradient(92deg, #173958ed 9%, #21456999 47%, #16466a08 76%);
+}
+.mini:is(.homecare, .clinic, .restaurant) .cover {
+  height: 56cqw;
+}
+.mini:is(.homecare, .clinic, .restaurant) .cover-core {
+  margin-bottom: 4.25cqw;
+}
+.mini:is(.homecare, .clinic, .restaurant) .cover-title {
+  font-size: 5.22cqw;
+}
+.mini:is(.homecare, .clinic, .restaurant) .cover-body {
+  font-size: 1.68cqw;
+  line-height: 1.43;
+  margin: 0.8em 0 1em;
+}
+
+/* Keep demo controls large enough on phones without changing the scaled previews. */
+.brand-links details {
+  border: 0;
+}
+.brand-links summary {
+  padding: 8px 0;
+  font-weight: inherit;
+}
+@media (max-width: 1100px) {
+  .nails.demo .masthead {
+    padding: 0 5%;
+  }
+  .demo.spa .brand-links {
+    gap: 1.25vw;
+  }
+  .demo.spa .masthead {
+    padding: 0 3%;
+    font-size: 12px;
+  }
+  .spa-copy {
+    width: 43%;
+  }
+  .mini .spa-copy {
+    width: 39%;
+  }
+  .demo .signup {
+    width: 40%;
+  }
+  .barber.front .sign-wall {
+    height: 58vw;
+    min-height: 390px;
+  }
+}
+@media (max-width: 940px) {
+  .demo.spa .brand-links,
+  .demo.nails .brand-links,
+  .demo.dog .brand-links,
+  .demo.barber .brand-links {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 16px 6%;
+    background: var(--bg);
+    color: var(--inkD);
+    font-size: 16px;
+    height: auto;
+    max-height: 64svh;
+    overflow: auto;
+    box-shadow: 0 18px 25px #21151626;
+  }
+  .demo.barber .brand-links {
+    background: black;
+    color: white;
+  }
+  .demo .masthead.expanded .brand-links {
+    display: flex;
+  }
+  .demo .masthead .brand-links > * {
+    width: 100%;
+    text-align: left;
+  }
+  .demo .brand-links :is(a, summary, button) {
+    padding: 13px 0;
+  }
+  .demo .brand-links summary {
+    justify-content: space-between;
+  }
+  .demo .brand-links details > div {
+    position: static;
+    box-shadow: none;
+    padding: 0 18px;
+    background: var(--soft);
+  }
+  .brand-toggle {
+    display: flex;
+    gap: 6px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    margin-left: 10px;
+  }
+  .brand-toggle i {
+    width: 23px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.2s;
+  }
+  .expanded .brand-toggle i:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .expanded .brand-toggle i:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+  .masthead.expanded {
+    background: var(--bg);
+    color: var(--inkD);
+  }
+  .barber .masthead.expanded {
+    color: white;
+    background: black;
+  }
+  .demo .masthead > .brandtype {
+    margin-right: auto;
+  }
+  .demo .masthead > .shortlink {
+    display: none;
+  }
+  .demo .pup-strip {
+    grid-template-columns: auto 1fr auto;
+  }
+  .demo .pup-strip > div:first-child {
+    display: none;
+  }
+  .dog.demo {
+    --nav-height: 100px;
+  }
+  html:has(.dog.demo) {
+    scroll-padding-top: 106px;
+  }
+  .demo .dog-reviews {
+    display: none;
+  }
+  .demo.dog .masthead {
+    grid-template-rows: 100%;
+  }
+  .pup-strip .brand-toggle {
+    margin-left: 1vw;
+  }
+  .demo .pup-strip > div:nth-child(3) > span {
+    font-size: 0;
+  }
+  .demo .pup-strip .hotline {
+    font-size: 14px;
+  }
+  .demo.spa .spa-frame {
+    height: 510px;
+  }
+  .concern-row {
+    flex-direction: column;
+    gap: 1.5em;
+    padding: 2em 0;
+    align-items: flex-start;
+    min-height: auto;
+  }
+  .concern-options {
+    width: 100%;
+    gap: 1em;
+  }
+  .concern-options button {
+    padding: 1em;
+  }
+  #concerns {
+    background: linear-gradient(#dce2e4, #fff);
+  }
+  .spa-rec {
+    padding-block: 20px 52px;
+  }
+  .spa-rec img {
+    aspect-ratio: 1.1;
+  }
+  .shop-intro .in {
+    width: 90%;
+  }
+  .shop-intro svg {
+    top: 1%;
+  }
+  .barbers > div {
+    gap: 4%;
+  }
+  .demo.clinic .cover .cover-title {
+    font-size: 5.35vw;
+  }
+  .front.clinic .cover-actions > * {
+    font-size: 13px;
+    padding: 0 15px;
+  }
+}
+@media (max-width: 700px) {
+  .demo.spa .masthead {
+    padding-inline: 5%;
+  }
+  .demo .updates {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 160px;
+    gap: 16px;
+    padding: 23px 6% 34px;
+  }
+  .demo .signup {
+    width: 100%;
+  }
+  .demo .updates > div:first-child > * {
+    margin-top: 0.6em;
+  }
+  .demo.spa .spa-frame {
+    height: clamp(525px, 72svh, 650px);
+    align-items: flex-end;
+    padding: 0 6% 84px;
+  }
+  .demo.spa .spa-frame:after {
+    background: linear-gradient(0deg, #1b100ef7 0%, #1d1715a3 26%, transparent 68%);
+  }
+  .demo.spa .spa-frame img {
+    object-position: 50% top;
+  }
+  .demo.spa .spa-copy {
+    width: 100%;
+    text-align: left;
+    max-width: 480px;
+  }
+  .demo .spa-controls {
+    bottom: 20px;
+    right: 6%;
+  }
+  .demo .spa-controls button {
+    width: 32px;
+    height: 36px;
+  }
+  .demo.spa .offer-line {
+    padding-inline: 8% 12%;
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .concern-options {
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .spa-rec-item {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .spa-rec img {
+    aspect-ratio: 1.8;
+  }
+  .spa-offer a {
+    display: block;
+    margin: 10px 0 0;
+    font-size: 15px;
+  }
+  .barber.front .sign-wall {
+    height: calc(57vw + 160px);
+    min-height: 0;
+    padding: 0 0 26px;
+    justify-content: center;
+    background: #171712;
+  }
+  .barber.front .sign-wall img {
+    height: auto;
+    top: 67px;
+  }
+  .barber.front .site-nav:not(.scrolled) {
+    background: #171712;
+    color: white;
+  }
+  .barber.front .brand-book {
+    font-size: 12px;
+  }
+  .barbers > div,
+  .shop-intro .in {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .barbers > div {
+    max-width: 430px;
+    margin: auto;
+  }
+  .shop-intro .in {
+    padding-top: 8vw;
+    gap: 0;
+  }
+  .shop-intro svg {
+    top: 0;
+  }
+  .shop-intro .in img {
+    aspect-ratio: 1.5;
+  }
+  .barbers {
+    padding-top: 1em;
+  }
+  .demo.nails .salon {
+    height: clamp(440px, 70svh, 600px);
+    align-items: flex-end;
+    padding-bottom: 14%;
+  }
+  .demo.nails .salon .scene-photo {
+    object-position: 35% center;
+  }
+  .demo.nails .salon:after {
+    background: linear-gradient(transparent, #fff3 30%, #fffc 90%);
+  }
+  .demo .salon-name .brandtype + div {
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+  .demo.dog .pup {
+    height: clamp(408px, 62svh, 555px);
+    align-items: flex-end;
+    padding: 0 5% 10%;
+  }
+  .demo.dog .pup:after {
+    background: linear-gradient(#120a0c1a, #12080ac9 80%);
+  }
+  .demo .pup-buttons {
+    flex-direction: column;
+    gap: 8px;
+    max-width: 245px;
+    margin: auto;
+  }
+  .pup-intro,
+  .pup-reasons {
+    padding: 38px 0;
+  }
+  .pup-reasons ul {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 14px;
+    gap: 18px;
+  }
+  .pup-reasons li {
+    gap: 8px;
+  }
+  .demo.dog .photos {
+    grid-template-columns: 1fr 1fr;
+  }
+  .demo.clinic .cover {
+    padding: calc(var(--nav-height) + 8px) 0 100px;
+  }
+  .demo.clinic .cover .scene-photo {
+    position: relative;
+    inset: 0;
+    width: 89%;
+    height: 30vh;
+    object-position: center 38%;
+    border-radius: 18px;
+    margin-bottom: 24px;
+  }
+  .demo.clinic .cover .cover-title {
+    font-size: clamp(36px, 9.2vw, 48px);
+  }
+  .front.clinic .cover .cover-facts,
+  .front.clinic .cover .cover-body {
+    max-width: 100%;
+  }
+  .front.clinic .cover .cover-actions > * {
+    padding: 0 12px;
+  }
+  .front.clinic .cover .cover-actions > *:last-child {
+    border-color: #537e82;
+  }
+  .front.clinic .continue {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .demo.dog .pup-strip .brand-book {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .demo .pup-strip .brandtype {
+    font-size: 18px;
+  }
+  .pup-reasons ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spa-slides {
+    transition: none;
+  }
+}

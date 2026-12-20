@@ -30,7 +30,14 @@ const library = `<section class="wrap block work" id="work">
 <div class="kicker">Interactive demos</div>
 <h1>Take a look around.</h1>
 <p class="lead">Choose a site to explore its pages and try a booking. The businesses, prices and reviews are examples.</p>
-<div class="grid">${sites.map((s) => `<a href="${s.id}.html" class="tile"><div class="mini ${s.id} example" aria-hidden="true" inert>${hero(s, true)}</div><div class="caption"><h3>${s.category}</h3><span>View demo</span></div><p>${s.feature}</p></a>`).join("")}</div>
+<div class="grid">${sites
+  .filter((s) => s.id !== "homecare")
+  .map(
+    (s) =>
+      `<a href="${s.id}.html" class="tile" data-example="${s.category}"><div class="mini ${s.id} example" aria-hidden="true" inert>${hero(s, true)}</div><div class="caption"><h3>${s.category}</h3><span>View demo</span></div><p>${s.feature}</p></a>`,
+  )
+  .join("")}</div>
+<p class="library-extra">Run a home service? <a href="homecare.html" data-example="Home services">Try the cleaning estimate calculator</a> and see how the price changes with each visit.</p>
 </section>`;
 const explain = `<section class="wrap block divide why"><div><div class="kicker">Our approach</div><h2>What’s in your quote?</h2></div>
 <div><p>We’ll list the pages, booking tools, revisions and target launch date. You’ll see the build price and monthly costs separately, including any domain or software fees, before you sign.</p><a class="btn outline" href="pricing.html">Compare builds and monthly care</a></div></section>`;
@@ -70,7 +77,7 @@ for (const [id, content] of Object.entries(pages)) {
  <meta name="description" content="${title}. Discuss your site with Val and Roice. See a free homepage preview, a written quote and a plan for ongoing care.">
  <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('class="mini ') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css">' : ""}
+ <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('class="mini ') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="identities.css">' : ""}
  <script defer src="assets/lenis.min.js"></script>
  ${content.includes('class="mascot"') ? '<script type="module" src="wave.js"></script>' : ""}
  </head><body class="${home ? "home" : "inside"}" id="top" data-page="${id}">

@@ -322,8 +322,8 @@ nav [aria-current]:after {
   color: #467ac1;
 }
 .pitch h1 {
-  font-size: clamp(55px, 5.17vw, 74px);
-  line-height: 1.015;
+  font-size: min(4.77vw, 66px);
+  line-height: 1.06;
   font-weight: 535;
   letter-spacing: -0.065em;
 }
@@ -342,7 +342,7 @@ nav [aria-current]:after {
   font-size: clamp(16px, 1.29vw, 18px);
   letter-spacing: -0.017em;
   margin: 30px 0 27px;
-  max-width: 25em;
+  max-width: min(27em, 97%);
 }
 .actions {
   gap: 12px;
@@ -552,6 +552,17 @@ nav [aria-current]:after {
   transition:
     transform 0.35s,
     box-shadow 0.35s;
+}
+.library-extra {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding: 24px 0 0;
+  font-size: 16px;
+}
+.library-extra a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .tile:hover .mini {
   transform: translateY(-5px);
@@ -1129,7 +1140,7 @@ footer:after {
     font-size: 18px;
   }
   .pitch h1 {
-    font-size: 6.3vw;
+    font-size: 5vw;
   }
   .pitch p {
     font-size: 16px;
@@ -1266,7 +1277,7 @@ footer:after {
     height: 18px;
   }
   .pitch h1 {
-    font-size: clamp(43px, 11.35vw, 58px);
+    font-size: min(9.75vw, 56px);
     line-height: 1.035;
   }
   .pitch p {
@@ -2274,7 +2285,7 @@ footer:after {
     padding-inline: 13px;
   }
   .pitch h1 {
-    font-size: min(11.2vw, 54px);
+    font-size: min(9.75vw, 54px);
   }
 }
 @media (max-width: 375px) {

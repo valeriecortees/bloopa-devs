@@ -1,22 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Services · The Modern Barber · Barbershops demo by Bloopa Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore The Modern Barber, a fictional business website built by Bloopa Devs.">
+ <title>Services · The Fade Barbershop · Barbershops demo by Bloopa Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore The Fade Barbershop, a fictional business website built by Bloopa Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin>
 
- <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
  <body class="demo barber subpage" data-site="barber">
  <div class="demo-tools">
  <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
- <div id="demo-choices" hidden><strong>The Modern Barber</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
+ <div id="demo-choices" hidden><strong>The Fade Barbershop</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
  <label>Switch demo<select id="switcher"><option value="spa.html" >Day spas</option><option value="barber.html" selected>Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select></label>
  <a href="demos.html">All demos</a><a href="demos.html?example=barber#preview">Get a free preview</a>
  </div></div>
- <button class="reserve" data-book><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Book a cut</button>
+
  <main>
- <div class="site-nav example"><div class="d-head"><a href="barber.html" class="d-logo">THE MODERN BARBER</a>
- <div class="d-links"><a href="barber-about.html" >About</a><a href="barber-services.html" aria-current="page">Services</a><a href="barber.html#gallery" >Gallery</a><a href="barber-journal.html" >Journal</a><a href="barber-visit.html" >Contact</a></div><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0127</button><button data-book class="d-btn">Book a cut</button></div>
- <nav aria-label="The Modern Barber" class="d-mobile"><a href="barber-about.html" >About</a><a href="barber-services.html" aria-current="page">Services</a><a href="barber.html#gallery" >Gallery</a><a href="barber-journal.html" >Journal</a><a href="barber-visit.html" >Contact</a></nav></div>
+
+ <div class="site-nav example"><div class="masthead"><a class="brandtype" href="barber.html">The Fade<small>Barbershop</small></a><nav class="brand-links" aria-label="Site navigation"><a class="" href="barber.html">Home</a><button class="nav-book" data-book>Appointments</button><a class="" href="barber.html#barbers">The team</a><a class="" href="barber-visit.html">Contact</a></nav><a class="gallery-link" href="barber.html#gallery"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-label="Photo gallery" role="img"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.7" cy="6.4" r=".6"/></svg></a><button class="brand-toggle" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div></div>
  <div class="story-hero">
  <img src="assets/barber4.webp" alt="A barber shaping a client’s hair" >
  <div class="in"><div class="crumbs"><a href="barber.html">Home</a> / Services</div><h1>What would you like to keep?</h1></div>
@@ -33,7 +32,7 @@
  <p>A longer scissor appointment gives us time to shape the ends and check the fall of your hair as it dries.</p></div><button data-book="5" class="d-btn">Book a cut</button></div><div class="match" hidden><div>
  <h2>Beard sculpt</h2><small>$24 · 20 minutes</small>
  <p>Keep the length you like and let us sharpen up the edges. Pairing it with a haircut? Select a cut and add the shorter trim.</p></div><button data-book="4" class="d-btn">Book a cut</button></div></div></div></section><section id="menu" class="section in">
- <div class="eyeline">The Modern Barber</div>
+ <div class="eyeline">The Fade Barbershop</div>
  <h2>Cuts & shaves</h2><p class="subtext">Every cut includes a consultation, a neckline cleanup, and a quick lesson on styling it at home.</p>
 
  <div class="options"><article data-type="35" ><div><h3>Classic cut</h3><strong>$38</strong></div><p>Scissors or clippers, a tidy taper, and a matte or polished finish.</p>
@@ -44,23 +43,23 @@
  <div class="option-bottom"><small>20 minutes</small><button class="under" data-book="4" aria-label="Choose Beard sculpt">Choose</button></div></article><article data-type="55" ><div><h3>Long scissor cut</h3><strong>$54</strong></div><p>Keep the length with a shape tailored to your texture and natural part.</p>
  <div class="option-bottom"><small>55 minutes</small><button class="under" data-book="5" aria-label="Choose Long scissor cut">Choose</button></div></article></div>
  <button class="d-btn" data-book>Book a cut</button></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Can I walk in?</summary><p>We keep a few openings for walk-ins. Reserve ahead for a specific barber or a Saturday appointment.</p></details><details><summary>What should I bring?</summary><p>A photo helps. Come with your hair dry and styled the way you normally wear it.</p></details><details><summary>What if I’m running late?</summary><p>Please let the shop know. After ten minutes we may need to shorten the service or move it to another time.</p></details></div></section>
- <section class="closing section"><div class="in"><div class="eyeline">The Modern Barber</div><h2>Find your chair.</h2>
+ <section class="closing section"><div class="in"><div class="eyeline">The Fade Barbershop</div><h2>Find your chair.</h2>
  <button data-book class="d-btn">Book a cut</button><a href="barber-visit.html#visit" class="under">Hours & directions</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>The Modern Barber</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>The Fade Barbershop</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="barber.html">Home</a><a href="barber-about.html">About us</a><a href="barber-journal.html">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="barber-services.html">Services</a><a href="barber.html#gallery">Gallery</a><a href="barber.html#reviews">Reviews</a></div>
- <div><strong>Get in touch</strong><a href="barber-visit.html">Contact</a><a href="barber-visit.html#questions">FAQ</a><button data-book>Book a cut</button></div>
+ <div><strong>Get in touch</strong><button class="phone" data-phone aria-label="Sample phone number and hours"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4Q4 2 8 3L10 8L8 10Q10 14 14 16L16 14L21 16Q22 20 20 21C10 22 2 14 3 4Z"/></svg>(951) 555-0127</button><a href="barber-visit.html">Contact</a><a href="barber-visit.html#questions">FAQ</a><button data-book>Book a cut</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
  <dialog id="call-demo" aria-labelledby="line-label">
  <button class="dismiss" aria-label="Close contact details" data-close>×</button>
- <div class="eyeline">Demo · The Modern Barber</div>
+ <div class="eyeline">Demo · The Fade Barbershop</div>
  <h2 id="line-label">(951) 555-0127</h2>
  <p>This example number doesn’t place calls. Try a sample appointment instead.</p>
  <div class="location"><div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Wednesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Thursday</dt><dd>9 am – 7 pm</dd></div><div><dt>Friday</dt><dd>9 am – 7 pm</dd></div><div><dt>Saturday</dt><dd>8 am – 5 pm</dd></div></dl></div></div>
  <button class="d-btn" data-book>Book a cut</button></dialog><dialog id="booking" aria-labelledby="book-title">
- <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Modern Barber</div>
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Fade Barbershop</div>
  <h2 id="book-title" tabindex="-1">Book a cut</h2>
  <form id="plan" method="dialog">
  <label>Service<select name="service"><option value="0" data-cost="38" data-duration="35">Classic cut · $38</option><option value="1" data-cost="46" data-duration="50">Skin fade · $46</option><option value="2" data-cost="25" data-duration="20">Buzz cut · $25</option><option value="3" data-cost="34" data-duration="35">Hot towel shave · $34</option><option value="4" data-cost="24" data-duration="20">Beard sculpt · $24</option><option value="5" data-cost="54" data-duration="55">Long scissor cut · $54</option></select></label>

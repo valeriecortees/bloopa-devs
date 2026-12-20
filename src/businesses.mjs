@@ -6,8 +6,8 @@ export const sites = [
   {
     id: "barber",
     category: "Barbershops",
-    name: "The Modern Barber",
-    logo: "THE MODERN BARBER",
+    name: "The Fade Barbershop",
+    logo: "THE FADE <i>Barbershop</i>",
     area: "Old Town Temecula",
     region: "Temecula, CA",
     tag: "Independent barbershop",
@@ -15,7 +15,7 @@ export const sites = [
     description: "Classic cuts, clean fades and hot towel shaves in the heart of Old Town Temecula.",
     cta: "Book a cut",
     link: "Our services",
-    feature: "Pick a cut, choose a barber, and add a beard trim.",
+    feature: "Meet the team and book a cut with your favorite barber.",
     gallery: [
       ["barber3", "Scissors, clippers and combs laid out on the counter"],
       ["barber4", "A barber shaping a client’s hair"],

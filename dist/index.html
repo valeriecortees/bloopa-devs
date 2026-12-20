@@ -48,14 +48,17 @@
         >Web development
       </div>
       <h1>
-        A website worth<br />putting your<br /><span
-          >name on.<svg viewBox="0 0 343 20" preserveAspectRatio="none" aria-hidden="true">
+        Your customers<br />
+        are Googling you.<br />
+        What do they
+        <span
+          >find?<svg viewBox="0 0 343 20" preserveAspectRatio="none" aria-hidden="true">
             <path d="M3 16C94 2 225 -2 339 12Q347 15 335 16Q199 5 6 20Q-3 20 3 16" fill="currentColor" /></svg
         ></span>
       </h1>
       <p>
-        Tell us what you do and who you want to reach. We’ll send you a free homepage preview and a written
-        quote before you commit.
+        Professional websites for local businesses, at a fraction of agency prices. Get a free homepage
+        preview and a written quote, and you only pay if you move forward.
       </p>
       <div class="actions">
         <button class="btn" data-intent="Preview">Get my free preview</button>
@@ -951,12 +954,11 @@ $("#copy").onclick = async () => {
 
 if (location.hash === "#preview") {
   const example = new URLSearchParams(location.search).get("example");
-  const project = Array.from(document.querySelectorAll(".tile")).find(
+  const project = Array.from(document.querySelectorAll("[data-example]")).find(
     (tile) => tile.getAttribute("href") === example + ".html",
   );
   $("[data-intent=Preview]").click();
-  if (project)
-    fields.notes.value = "I liked your " + project.querySelector("h3").textContent.toLowerCase() + " demo. ";
+  if (project) fields.notes.value = "I liked your " + project.dataset.example.toLowerCase() + " demo. ";
   history.replaceState(null, "", location.pathname);
 }
 
