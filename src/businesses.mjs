@@ -6,8 +6,8 @@ export const sites = [
   {
     id: "barber",
     category: "Barbershops",
-    name: "The Fade Barbershop",
-    logo: "THE FADE <i>Barbershop</i>",
+    name: "Railhouse Barber Co.",
+    logo: "RAILHOUSE <i>Barbershop</i>",
     area: "Old Town Temecula",
     region: "Temecula, CA",
     tag: "Independent barbershop",

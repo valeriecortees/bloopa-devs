@@ -283,7 +283,7 @@ if (motion) {
   function schedule() {
     clearTimeout(timer);
     if (running && !document.hidden && !document.querySelector("dialog[open]"))
-      timer = setTimeout(() => display(showing + 1), 6500);
+      timer = setTimeout(() => display(showing + 1), 3700);
   }
   function display(index) {
     showing = (index + frames.length) % frames.length;

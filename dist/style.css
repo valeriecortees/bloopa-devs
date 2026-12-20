@@ -2466,3 +2466,14 @@ footer:after {
     letter-spacing: -0.03em;
   }
 }
+
+footer{background:radial-gradient(circle at 72% 92%,#fff6c7 0 6%,transparent 6.3%),linear-gradient(#fffaf1 10%,#ffe5c6 62%,#ffb376)}
+.hills{filter:none}
+.experience .schools{width:100%;margin:24px 0;padding:12px 0}
+.experience .marks{flex-wrap:wrap;gap:22px;justify-content:flex-start}
+.care-note{font-size:15px;line-height:1.65;margin:24px auto;color:#47423e}
+.care-note button,.tier-link{color:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.tier-link{display:grid;place-items:center;font-size:15px;margin-top:10px}
+.reel-select button{min-height:44px;touch-action:manipulation}
+.reel-window{touch-action:pan-y pinch-zoom}
+@media(max-width:690px){.reel-tools{flex-wrap:wrap;justify-content:center}.reel-select{flex-basis:100%;width:100%;max-width:none}.reel-tools .transport{min-width:44px;min-height:44px}}

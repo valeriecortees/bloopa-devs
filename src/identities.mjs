@@ -1,7 +1,7 @@
 // The thumbnail uses inert elements with the same proportions as the full page.
 const names = {
   spa: '<b aria-hidden="true">S</b><span>solenne<small>Skin House</small></span>',
-  barber: "The Fade<small>Barbershop</small>",
+  barber: "Railhouse<small>Barber Co.</small>",
   nails: "Blush Nail<small>Salon</small>",
   dog: '<svg aria-hidden="true" viewBox="0 0 100 76" fill="none" stroke="#442839" stroke-width="3.6" stroke-linejoin="round"><path fill="#fce8df" d="M29 24Q18 13 11 30T5 57Q9 68 27 56M71 24Q82 13 89 30T95 57Q91 68 73 56"/><path fill="white" d="M23 28Q29 12 50 14Q78 14 79 43Q88 70 53 73Q9 73 23 28Z"/><path fill="#e5719f" d="M50 12Q25 -9 31 17Q34 25 50 14Q70 27 70 13Q74 -5 50 12Z"/><path fill="#442839" d="M31 42a2 3 0 1 0 4 0a2 3 0 1 0 -4 0M65 42a2 3 0 1 0 4 0a2 3 0 1 0 -4 0M45 49Q50 47 55 49L51 54Z"/><path stroke-linecap="round" d="M50 53V57Q46 64 40 58M50 57Q56 64 60 58"/></svg>The Good Pup<small>Grooming Salon</small>',
 };
@@ -56,7 +56,7 @@ const navs = {
   ],
   barber: [
     ["Home", "barber.html"],
-    ["Appointments", "book"],
+    ["Cuts & prices", "barber-services.html"],
     ["The team", "barber.html#barbers"],
     ["Contact", "barber-visit.html"],
   ],
@@ -125,7 +125,7 @@ export function masthead(s, mini, number) {
   const home = id + ".html";
   const content = {
     spa: `${logo}${nav}${cta}${link(mini, "Visit", "spa-visit.html", "shortlink")}${toggle}`,
-    barber: `${logo}${nav}${link(mini, '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-label="Photo gallery" role="img"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.7"/><circle cx="17.7" cy="6.4" r=".6"/></svg>', home + "#gallery", "gallery-link")}${toggle}`,
+    barber: `${logo}${nav}${book(mini,"Book a chair")}${toggle}`,
     nails: `${logo}${nav}${cta}${toggle}`,
     dog: `<div class="pup-strip"><div>${link(mini, "<b>★★★★★</b> <u>Sample reviews</u>", home + "#reviews", "dog-reviews")}<span>Serving the<strong>Temecula Valley</strong></span></div>${logo}<div>${book(mini, "Schedule Appointment")}<span>Call Us Today${phone(mini, number)}</span></div>${toggle}</div>${nav}`,
   };
@@ -199,14 +199,14 @@ export function signature(s, mini, number) {
   if (id === "spa") return wrap(hiddenTitle + spaCover(mini) + subscribe(mini));
   if (id === "barber")
     return wrap(
-      `${hiddenTitle}<div class="sign-wall">${photo("the-fade", "The Fade Barbershop sign surrounded by hanging ferns")}${book(mini, "Book an appointment")}</div>`,
+      `<div class="rail"><div><small>OLD TOWN TEMECULA</small><${title}>Railhouse<br>Barber Co.</${title}>${book(mini,"Book a chair")}</div>${photo("barber4","A barber shaping a client’s hair")}</div>`,
     );
   if (id === "nails")
     return wrap(
-      `<div class="salon"><div class="salon-name"><${title} class="brandtype">${names.nails}</${title}><div>Nail Salon in Murrieta, CA</div>${book(mini, "Book Now")}</div>${photo("blush", "Glossy peach manicure with white chrysanthemums")}</div>`,
+      `<div class="salon"><div class="salon-name"><${title} class="brandtype">${names.nails}</${title}><div>Nail Salon in Murrieta, CA</div>${book(mini, "Book Now")}</div>${photo("nails3", "Pink and gold manicure")}${photo("nails2","Pearlescent nails and a knit sleeve")}</div>`,
     );
   return wrap(
-    `<div class="pup">${photo("goodpup", "A neatly brushed Yorkshire terrier wearing a red bow")}<div class="pup-copy"><${title}>The Good Pup Grooming</${title}><strong>Temecula, CA</strong><div class="pup-facts">Open Monday to Saturday <b>•</b> One dog at a time <b>•</b> Puppy visits from $35</div><div class="pup-buttons">${book(mini, "Schedule Appointment Online")}${phone(mini, number)}</div></div></div>`,
+    `<div class="pup">${photo("dog2","French bulldog in a yellow hoodie")}<div class="pup-copy"><${title}>The Good Pup Grooming</${title}><strong>Temecula, CA</strong><div class="pup-facts">Open Monday to Saturday <b>•</b> One dog at a time <b>•</b> Puppy visits from $35</div><div class="pup-buttons">${book(mini, "Book a groom")}${phone(mini, number)}</div></div></div>`,
   );
 }
 
@@ -266,10 +266,10 @@ export function chairs() {
       1,
     ],
   ];
-  return `<section class="barbers in section" id="barbers"><h2>Meet the team</h2><div>${team.map(([name, trade, about, service], i) => `<article><img src="assets/${name.toLowerCase()}.webp" alt="${name} at The Fade" loading="lazy"><h3>${name}</h3><b>${trade}</b><p>${about}</p><button class="under" data-barber="${i + 1}" data-book="${service}">Book with ${name}</button></article>`).join("")}</div></section>`;
+  return `<section class="barbers in section" id="barbers"><h2>Meet the team</h2><div>${team.map(([name, trade, about, service], i) => `<article><img src="assets/${name.toLowerCase()}.webp" alt="${name} at Railhouse" loading="lazy"><h3>${name}</h3><b>${trade}</b><p>${about}</p><button class="under" data-barber="${i + 1}" data-book="${service}">Book with ${name}</button></article>`).join("")}</div></section>`;
 }
 export function shopIntro() {
-  return `<div class="shop-intro"><svg aria-hidden="true" viewBox="0 0 1400 230"><defs><path id="wavy" d="M-200 55Q 50 235 330 110 T 900 118 T 1500 112 T 2010 112"/></defs><text><textPath href="#wavy">THE FADE BARBERSHOP • THE FADE BARBERSHOP • THE FADE BARBERSHOP</textPath></text></svg><div class="in"><img src="assets/barber.webp" loading="lazy" alt="Leather chairs along the mirrors at The Fade"><div><h2>Old Town Temecula, CA.</h2><p>Three chairs, just off Front Street. Walk in Tuesday through Saturday or book your usual barber ahead of time.</p><a href="#menu">Cuts and prices</a></div></div></div>`;
+  return `<div class="shop-intro"><svg aria-hidden="true" viewBox="0 0 1400 230"><defs><path id="wavy" d="M-200 55Q 50 235 330 110 T 900 118 T 1500 112 T 2010 112"/></defs><text><textPath href="#wavy">RAILHOUSE BARBER CO. • RAILHOUSE BARBER CO. • RAILHOUSE BARBER CO.</textPath></text></svg><div class="in"><img src="assets/barber.webp" loading="lazy" alt="Leather chairs along the mirrors at Railhouse"><div><h2>Old Town Temecula, CA.</h2><p>Three chairs, just off Front Street. Walk in Tuesday through Saturday or book your usual barber ahead of time.</p><a href="#menu">Cuts and prices</a></div></div></div>`;
 }
 export function pupIntro() {
   return `<section class="in pup-intro"><h2>Before your pup’s first groom</h2><p>Tell us about your dog’s coat, how they feel about the dryer and any sensitive spots. We’ll talk through the trim at drop-off and call when it’s time to come back.</p></section>

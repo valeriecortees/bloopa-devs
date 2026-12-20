@@ -1536,33 +1536,6 @@ html:has(.dog.demo) {
   }
 }
 /* Keep the demo switcher in the margin, away from offers and booking controls. */
-@media (min-width: 820px) {
-  .demo:is(.spa, .barber, .nails, .dog) .demo-tools {
-    left: 0;
-    bottom: 11vh;
-  }
-  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle {
-    writing-mode: vertical-rl;
-    width: 29px;
-    padding: 13px 0;
-    border-radius: 0 10px 10px 0;
-    border-left: 0;
-  }
-  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle svg {
-    transform: rotate(90deg);
-    width: 11px;
-  }
-  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle[aria-expanded="true"] svg {
-    transform: rotate(-90deg);
-  }
-  .demo:is(.spa, .barber, .nails, .dog) .demo-toggle:hover {
-    transform: none;
-  }
-  .demo:is(.spa, .barber, .nails, .dog) #demo-choices {
-    left: 38px;
-    bottom: 0;
-  }
-}
 @media (max-width: 819px) {
   .demo.spa .updates {
     padding-bottom: 58px;
@@ -1589,3 +1562,41 @@ html:has(.dog.demo) {
     padding-inline: 12px;
   }
 }
+
+.barber{--inkD:#153a32;--accent:#184739;--soft:#efe8d6;--bg:#faf5e9;--radius:3px}
+.demo.barber.front .site-nav:not(.scrolled),.demo.barber .site-nav,.mini.barber .masthead{background:#153a32;color:#fff6df}
+.rail{display:grid;grid-template-columns:48% 52%;background:#153a32;color:#fff6df;align-items:center;height:clamp(530px,85svh,850px);overflow:hidden}
+.rail>div{padding:10%}
+.rail small{font:600 1.1cqw DM;letter-spacing:.17em;color:#ffbd83}
+.rail>div>:nth-child(2){font:400 7.4cqw/.94 Georgia,serif;letter-spacing:-.065em;margin:.34em 0 .55em;color:inherit}
+.rail img.scene-photo,.salon img.scene-photo,.dog .pup img.scene-photo{position:static;width:100%;height:100%;object-fit:cover;min-height:0;z-index:auto}
+.rail img{filter:grayscale(1) sepia(.23)}
+.barber .rail .brand-book,.barber .masthead .brand-book{background:#ffb17d;color:#17382f;border-radius:3px}
+.mini .rail{height:50cqw}
+.rail,.custom-cover .salon,.dog .custom-cover .pup{grid-template-rows:100%}
+.custom-cover .salon{display:grid;grid-template-columns:38% 33% 29%;background:#f6e4df;gap:0}
+.salon:after,.pup:after{display:none}
+.salon-name{padding:6%}
+.salon img:last-child{padding:10% 8%}
+.nails .salon-name .brandtype{letter-spacing:-.04em;font-size:5.5cqw;color:#682f38}
+.nails{--accent:#813e44;--soft:#fae8e2}
+.dog{--pink:#ffd5e3;--soft:#fff2b9;--accent:#77304a}
+.dog .custom-cover .pup{display:grid;grid-template-columns:44% 56%;background:#fff2b9;color:#462335}
+.dog .pup img.scene-photo{border-radius:50% 50% 0 0;padding:4% 4% 0}
+.pup-copy{padding:5%}
+.dog .pup-buttons{flex-wrap:wrap}
+.demo .brand-toggle,.demo .brand-links summary,.demo .brand-links a,.demo .brand-book{min-height:44px;align-content:center}
+@media(max-width:740px){
+.demo .rail,.demo .custom-cover .salon,.demo.dog .custom-cover .pup{height:auto;grid-template-columns:100%;grid-template-rows:auto 40svh}
+.demo .rail>div{padding:100px 7% 32px}
+.demo .rail small{font-size:12px}
+.demo .rail h1{font-size:15vw}
+.demo .salon-name{padding:40px 10px}
+.demo .salon-name .brandtype{font-size:14vw}
+.demo .salon img:last-child{display:none}
+.demo .pup-copy{grid-row:1}
+.demo.dog .pup img.scene-photo{padding:0 8%}
+}
+.demo.nails .custom-cover .salon,.demo.dog .custom-cover .pup{padding:0;align-items:center}
+.demo:is(.spa,.barber,.nails,.dog) .demo-tools .demo-toggle{min-height:44px}
+@media(max-width:740px){.demo.nails .custom-cover .salon,.demo.dog .custom-cover .pup{height:auto}}

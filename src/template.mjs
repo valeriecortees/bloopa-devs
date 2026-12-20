@@ -204,9 +204,9 @@ export function sitePage(s, sites, page = "home") {
  <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
  <body class="demo ${s.id} ${page === "home" ? "front" : "subpage"}" data-site="${s.id}">
  <div class="demo-tools">
- <button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices">Demo options <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+ <a class="back-library" href="demos.html">← Demos</a><button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices" aria-label="Switch demo">More <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
  <div id="demo-choices" hidden><strong>${s.name}</strong><p>This is a sample site. Reviews, prices and bookings are fictional.</p>
- <label>Switch demo<select id="switcher">${sites.map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select></label>
+ <label>Switch demo<select id="switcher">${sites.filter(o=>o.id!=="homecare" || s.id==="homecare").map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select></label>
  <a href="demos.html">All demos</a><a href="demos.html?example=${s.id}#preview">Get a free preview</a>
  </div></div>
  ${branded(s.id) ? "" : floatingBooking(s)}

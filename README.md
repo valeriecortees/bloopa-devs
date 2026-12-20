@@ -5,14 +5,14 @@ A web development agency website with a seven-industry demo library. The public 
 ## Updating the website
 
 1. Edit the shared content in `src/*.html`, especially `src/pricing.html` for the three estimates and care plan. Agency navigation, section ordering, and titles are in `build.mjs`.
-2. Edit demo data in `src/businesses.mjs` and `src/spa.mjs`. Each business has home, about, services, journal and contact pages. The service recommendations, visitor information and journal entries are in `src/editorial.mjs`. The service finder uses zero-based service indices (seating areas for the restaurant). Keep them aligned with booking options. Change shared demo markup in `src/template.mjs`. Thumbnails and full heroes share `src/covers.mjs` and `src/identities.mjs`. The latter includes Solenne’s treatment finder, The Fade’s barber profiles, Blush’s wordmark and The Good Pup’s grooming features. Demo phone numbers are fictional examples and open sample contact dialogs. Update the schedule examples in `src/schedule.mjs` when changing pricing or timelines.
+2. Edit demo data in `src/businesses.mjs` and `src/spa.mjs`. Each business has home, about, services, journal and contact pages. The service recommendations, visitor information and journal entries are in `src/editorial.mjs`. The service finder uses zero-based service indices (seating areas for the restaurant). Keep them aligned with booking options. Change shared demo markup in `src/template.mjs`. Thumbnails and full heroes share `src/covers.mjs` and `src/identities.mjs`. The latter includes Solenne’s treatment finder, Railhouse’s barber profiles, Blush’s wordmark and The Good Pup’s grooming features. Demo phone numbers are fictional examples and open sample contact dialogs. Update the schedule examples in `src/schedule.mjs` when changing pricing or timelines.
 3. Run `node build.mjs` with Node 20 or newer. This updates the generated pages in `dist/`. CSS, JavaScript, and local assets are maintained directly in `dist/`. The generator embeds `dist/app.js` in agency pages so the navigation and forms work before smooth scrolling loads. Run the build after changing this script. The shared demo hero styles are in `dist/examples.css` and `dist/identities.css`. Scheduling and pricing rules are in `dist/demo.js`.
 4. Preview locally with `python3 -m http.server 3000 --directory dist` at http://localhost:3000. Check the mobile menu and request flow after updates. Publish the entire `dist/` directory including its generated HTML.
 
 ## Operations
 
-- Visitors review their inquiry and choose to send it via their email app or Gmail. Val and Roice confirm calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
-- In the hero and the beta section, Bloopa responds to hover, press, drag and keyboard input. Additional decorative waves briefly peek in from the edge of selected pages. The client assistant described in the blue beta section is in development. The dashboard is an interactive illustration with three prewritten examples. It has no access to inboxes or client sites.
+- Visitors review their inquiry and choose to send it via their email app or Gmail. The team confirms calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
+- In the hero and the beta section, Bloopa responds to hover, press, drag and keyboard input.  The client assistant described in the blue beta section is in development. The dashboard is an interactive illustration with three prewritten examples. It has no access to inboxes or client sites.
 - Demo businesses, review quotes, availability, locations, estimates, and sample guest details are illustrative. No real reservations, payments, contacts, or medical information are collected by the demos. Links to Google Maps show neighborhoods or service areas. Demo schedules use Pacific time and the next 14 open dates. Replace sample material with approved business content and connect a live scheduler before using a demo for a client.
 - The prices, time windows and project allocations in `src/pricing.html` are illustrative estimates. The ongoing site care plan is quoted separately. Its button opens an email inquiry. This site does not process subscriptions or charge cards. Update the comparison rows and totals alongside the plans when amounts change. Keep the beta terms and policies up to date as operations change.
 
@@ -24,7 +24,7 @@ A web development agency website with a seven-industry demo library. The public 
 
 ## Services showcase
 
-`src/showcase.mjs` controls which examples appear on Services. Visitors can swipe or use the keyboard to change examples. Manual selection pauses autoplay, and reduced motion starts paused. The Demos page has a six-tile grid with the home services calculator linked separately below. All seven sites are available in the Services carousel and demo switcher.
+`src/showcase.mjs` controls which examples appear on Services. Visitors can swipe or use the keyboard to change examples. Manual selection pauses autoplay, and reduced motion starts paused. The Demos page has a six-tile grid. Six businesses appear in the Services carousel and demo switcher. Pricing links to three Sunnyday editions generated by src/tiers.mjs.
 
 ## Conversion research
 
@@ -49,7 +49,7 @@ These public pages informed interaction patterns. Demo content and implementatio
 
 The wave logo, interactive Oat Milk character, gradients and vector landscape were created for Bloopa Devs. The founder avatars are approved AI-edited versions of the supplied portraits. DM Sans, DM Serif Display, Barlow Condensed, Bodoni Moda and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
 
-The two Solenne portraits, The Fade sign and three barber portraits, the Blush manicure and The Good Pup cover photo were generated for these fictional examples. The sample spa mailing list is a local simulation with a preset address.
+The two Solenne portraits, Railhouse sign and three barber portraits, the Blush manicure and The Good Pup cover photo were generated for these fictional examples. The sample spa mailing list is a local simulation with a preset address.
 
 Other demo photos from Unsplash under the [Unsplash License](https://unsplash.com/license).
 

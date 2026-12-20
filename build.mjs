@@ -37,10 +37,8 @@ const library = `<section class="wrap block work" id="work">
       `<a href="${s.id}.html" class="tile" data-example="${s.category}"><div class="mini ${s.id} example" aria-hidden="true" inert>${hero(s, true)}</div><div class="caption"><h3>${s.category}</h3><span>View demo</span></div><p>${s.feature}</p></a>`,
   )
   .join("")}</div>
-<p class="library-extra">Run a home service? <a href="homecare.html" data-example="Home services">Try the cleaning estimate calculator</a> and see how the price changes with each visit.</p>
+
 </section>`;
-const explain = `<section class="wrap block divide why"><div><div class="kicker">Our approach</div><h2>What’s in your quote?</h2></div>
-<div><p>We’ll list the pages, booking tools, revisions and target launch date. You’ll see the build price and monthly costs separately, including any domain or software fees, before you sign.</p><a class="btn outline" href="pricing.html">Compare builds and monthly care</a></div></section>`;
 const callout = `<section class="wrap final-call"><div><h2>What would you like your site to do?</h2>
 <p>Tell us what you have in mind. We’ll show you how it could look on your homepage.</p></div>
 <button class="btn" data-intent="Preview">Get a free preview</button></section>`;
@@ -48,20 +46,14 @@ const beta = part("beta").replace("<!-- bloopa -->", part("mascot"));
 const pages = {
   index:
     part("hero").replace("<!-- bloopa -->", part("mascot")) +
-    part("marks") +
-    part("process") +
-    part("impact") +
-    part("pricing") +
-    part("about") +
-    beta +
-    part("faq"),
+    '<section class="wrap block"><h2>Explore our work</h2><p>Try booking a haircut, planning a spa visit or reserving a table in one of our sample sites.</p><a class="btn" href="demos.html">Browse demos</a></section>' + beta,
   demos: library,
-  services: part("services").replace("<!-- reel -->", showcase(sites)) + part("impact") + explain,
+  services: part("services").replace("<!-- reel -->", showcase(sites)) + part("impact"),
   process:
-    part("process").replace('href="process.html#schedule"', 'href="#schedule"') + schedule() + part("faq"),
-  pricing: part("pricing") + part("faq"),
-  about: part("about") + beta + part("marks"),
-  faq: part("faq") + beta,
+    part("process").replace('href="process.html#schedule"', 'href="#schedule"') + schedule(),
+  pricing: part("pricing"),
+  about: part("about").replace("<!-- schools -->",part("marks")),
+  faq: part("faq"),
   policies: '<div class="wrap legal">' + part("policies") + "</div>",
 };
 for (const [id, content] of Object.entries(pages)) {
@@ -74,7 +66,7 @@ for (const [id, content] of Object.entries(pages)) {
     `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title}</title>
- <meta name="description" content="${title}. Discuss your site with Val and Roice. See a free homepage preview, a written quote and a plan for ongoing care.">
+ <meta name="description" content="${title}. Discuss your site with our team. See a free homepage preview, a written quote and a plan for ongoing care.">
  <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('class="mini ') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="identities.css">' : ""}
@@ -84,9 +76,11 @@ for (const [id, content] of Object.entries(pages)) {
  <a href="#main" class="skip">Skip to content</a>${part("symbols")}${header(id)}
  <main id="main">${home || id === "demos" || id === "policies" ? content : content.replace("<h2>", "<h1>").replace("</h2>", "</h1>")}${id === "policies" ? "" : callout}</main>
  ${part("footer")}${part("contact")}
- ${["about", "services", "process", "pricing", "demos", "faq"].includes(id) ? '<img class="peek" src="assets/bloopa.svg" width="88" height="70" alt="">' : ""}
+
  <script>${fs.readFileSync(new URL("./dist/app.js", import.meta.url), "utf8")}</script></body></html>`,
   );
 }
 for (const s of sites)
   for (const page of sections) save(demoUrl(s, page).slice(0, -5), sitePage(s, sites, page));
+import { tiers } from "./src/tiers.mjs";
+tiers(sites.find(s=>s.id==="homecare"),save);
