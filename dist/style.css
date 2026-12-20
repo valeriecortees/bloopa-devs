@@ -924,9 +924,13 @@ nav [aria-current]:after {
 .beta button:hover {
   text-decoration: underline;
 }
-.beta button span {
-  font-size: 1.12em;
-  padding-left: 4px;
+.beta button .icon {
+  vertical-align: -0.22em;
+  margin-left: 4px;
+  transition: transform 0.24s ease;
+}
+.beta button:hover .icon {
+  transform: translateX(3px);
 }
 
 .beta h2 {
