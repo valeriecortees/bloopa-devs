@@ -1,4 +1,3 @@
-.bubble,
 #guide,
 dialog {
   background: #fffefa;
@@ -8,18 +7,78 @@ dialog {
   color: var(--ink);
   z-index: 11;
 }
+/* A single floating guide peeks in from different sides on selected pages. */
 .bubble {
+  position: fixed;
+  z-index: 11;
+  display: grid;
+  place-items: center;
   right: clamp(8px, 6.25vw - 62px, 24px);
   bottom: 22px;
+  width: clamp(54px, 6vw, 76px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  height: clamp(44px, 5vw, 60px);
-  width: clamp(44px, 5vw, 60px);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  --side: 1;
 }
 .bubble img {
+  display: block;
   width: 100%;
+  filter: drop-shadow(0 4px 6px #27345430);
+  pointer-events: none;
+  transform: scale(1.15);
+  transform-origin: center 70%;
+  transition: transform 0.5s cubic-bezier(0.25, 1.9, 0.48, 1);
 }
-.bubble:hover {
-  transform: rotate(-10deg);
+.bubble:is(:hover, :focus-visible) img {
+  transform: rotate(calc(var(--side) * -10deg)) scale(1.31, 0.95) translateY(-5%);
+}
+.bubble:active img {
+  transition-duration: 0.12s;
+  transform: scale(1.36, 0.74);
+}
+.bubble:focus-visible {
+  outline: none;
+}
+.bubble:focus-visible img {
+  filter: drop-shadow(0 4px 4px #204982);
+}
+body:is([data-page="services"], [data-page="about"]) .bubble {
+  left: clamp(8px, 6.25vw - 62px, 24px);
+  right: auto;
+  --side: -1;
+}
+body:is([data-page="services"], [data-page="about"]) #guide {
+  left: min(5%, 24px);
+  right: auto;
+}
+body:is([data-page="pricing"], [data-page="demos"], [data-page="services"], [data-page="about"]) .bubble {
+  animation: peek-in 2.1s 0.2s both;
+}
+.bubble:is(:hover, :focus, [aria-expanded="true"]) {
+  animation-play-state: paused;
+}
+@keyframes peek-in {
+  0% {
+    transform: translateX(calc(var(--side) * (100% + 28px))) rotate(calc(var(--side) * -42deg));
+  }
+  24% {
+    transform: translateX(calc(var(--side) * 19%)) rotate(calc(var(--side) * -26deg)) scale(1.12, 0.85);
+  }
+  38%,
+  56% {
+    transform: translateX(calc(var(--side) * 35%)) rotate(calc(var(--side) * -19deg)) scale(0.98, 1.08);
+  }
+  76% {
+    transform: translateX(calc(var(--side) * -7%)) rotate(calc(var(--side) * 5deg)) scale(1.07, 0.94);
+  }
+  88% {
+    transform: scale(0.98, 1.03);
+  }
+  100% {
+    transform: none;
+  }
 }
 #guide {
   border-radius: 24px;
@@ -160,13 +219,6 @@ form > .btn {
   margin-bottom: 22px;
 }
 
-.bubble {
-  background: linear-gradient(#faffff, #ddecfc);
-  border-color: #8bb5d1;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 5px 18px #1a407528;
-}
 #guide {
   bottom: 95px;
 }

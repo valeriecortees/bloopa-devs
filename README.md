@@ -12,9 +12,9 @@ A small business web design agency website with a six-industry demo library. The
 ## Operations
 
 - Visitors review their inquiry and choose to send it via their email app or Gmail. Val and Roice confirm calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
-- In the hero, Clute responds to hover, press, drag and keyboard input. The separate floating button opens the guide. The client assistant described in the beta FAQ is in development. It has no access to inboxes or client sites.
+- In the hero and the beta section, Clute responds to hover, press, drag and keyboard input. The separate floating button opens the guide. The client assistant described in the blue beta section is in development. It has no access to inboxes or client sites.
 - Demo businesses, review quotes, availability, locations, estimates, and sample guest details are illustrative. No real reservations, payments, contacts, or medical information are collected by the demos. Links to Google Maps show neighborhoods or service areas. Demo schedules use Pacific time and the next 14 open dates. Replace sample material with approved business content and connect a live scheduler before using a demo for a client.
-- Prices are estimates. Keep the beta terms and policies up to date as operations change.
+- The prices, time windows and project allocations in `src/pricing.html` are illustrative estimates. Update the comparison rows and totals alongside the plans when amounts change. Keep the beta terms and policies up to date as operations change.
 
 ## Clute and the project timeline
 

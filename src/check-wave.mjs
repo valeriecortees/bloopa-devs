@@ -61,3 +61,26 @@ for (const index of [0, 4, 9, 12, 16, 21, 24]) {
   }
 }
 console.log("Clute passes squish, rebound, tracking and 28 extreme drag/release scenarios.");
+// No pointer press. Skim the top edge, swipe across the face, then leave.
+const hover = new SoftBody(),
+  idle = new SoftBody();
+hover.skim(...points[9]);
+tick(hover, 14);
+tick(idle, 14);
+assert(!hover.held);
+assert(hover.nodes[9].y.value > idle.nodes[9].y.value + 14, "Rim should dent within 120 ms");
+check(hover);
+for (let i = 0; i < 120; i++) {
+  hover.skim(267 + 202 * Math.sin(i / 9), 220 + 136 * Math.cos(i / 6));
+  tick(hover, 2);
+  tick(idle, 2);
+  check(hover);
+}
+hover.skim(900, 720);
+assert(!hover.over);
+hover.leave();
+hover.look = [0, 0];
+tick(hover, 280);
+tick(idle, 280);
+assert(Math.abs(hover.nodes[9].y.value - idle.nodes[9].y.value) < 0.01);
+console.log("Hover ripples pass 120 pointer positions and settle back to idle.");

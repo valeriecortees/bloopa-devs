@@ -36,12 +36,17 @@ const explain = `<section class="wrap block divide why"><div><div class="kicker"
 const callout = `<section class="wrap final-call"><div><h2>See your site before you commit.</h2>
 <p>Tell us a little about your business. We’ll make a free homepage preview.</p></div>
 <button class="btn" data-intent="Preview">Get a free preview</button></section>`;
-const beta = `<section class="wrap beta"><img loading="lazy" src="assets/clute.svg" alt="" width="128" height="128"><div><h2>Meet Clute, your future site assistant.</h2>
-<p>We’re building a chat assistant to take your update requests and prepare changes for our team to approve. Start a project now for free early access when the beta opens.</p>
-<a href="faq.html#beta">Read about the beta</a></div></section>`;
+const beta = `<section class="wrap beta" id="beta">
+<div class="beta-wave">${part("mascot")}</div>
+<div class="beta-copy"><div class="kicker">Clute beta · In development</div>
+<h2>Meet Clute, your own website assistant.</h2>
+<p>We’re building Clute to work with your site and the tools you use. Ask in chat to change your hours or menu. Clute will draft the update for our team to approve.</p>
+<p><b>Start a project now and be first to try the beta for free.</b></p>
+<button data-intent="the Clute beta">Ask about early access <span aria-hidden="true">↗</span></button></div>
+</section>`;
 const pages = {
   index:
-    part("hero") +
+    part("hero").replace("<!-- clute -->", part("mascot")) +
     part("marks") +
     library() +
     part("impact") +
@@ -74,8 +79,8 @@ for (const [id, content] of Object.entries(pages)) {
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('id="work"') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css">' : ""}
  <script defer src="assets/lenis.min.js"></script>
- ${home ? '<script type="module" src="wave.js"></script>' : ""}
- </head><body class="${home ? "home" : "inside"}" id="top">
+ ${content.includes('class="mascot"') ? '<script type="module" src="wave.js"></script>' : ""}
+ </head><body class="${home ? "home" : "inside"}" id="top" data-page="${id}">
  <a href="#main" class="skip">Skip to content</a>${part("symbols")}${header(id)}
  <main id="main">${home || id === "demos" || id === "policies" ? content : content.replace("<h2>", "<h1>").replace("</h2>", "</h1>")}${id === "policies" ? "" : callout}</main>
  ${part("footer")}${part("contact")}

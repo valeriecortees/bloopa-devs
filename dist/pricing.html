@@ -7,7 +7,7 @@
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">
  <script defer src="assets/lenis.min.js"></script>
 
- </head><body class="inside" id="top">
+ </head><body class="inside" id="top" data-page="pricing">
  <a href="#main" class="skip">Skip to content</a><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="cal" viewBox="0 0 24 24">
     <rect x="3" y="5" width="18" height="16" rx="3" />
@@ -38,46 +38,143 @@
   <div class="kicker">Pricing</div>
   <h1>What will your website cost?</h1>
   <p>
-    These are one-time estimates in USD. We’ll confirm your quote and any third-party costs before you decide.
+    We handle everything from the first draft to launch. These are one-time estimates in USD. You’ll see the
+    full quote before you commit.
   </p>
   <div class="columns plans">
     <article>
-      <h3>Starter</h3>
-      <strong>$750</strong>
-      <p>One page for the essentials.</p>
+      <div class="plan-title"><h3>Starter</h3></div>
+      <p>Give customers one place to find you, check your services and call.</p>
+      <strong>$500</strong>
+      <span class="scope">3 pages <span>·</span> 1–2 weeks</span>
       <ul>
-        <li>Mobile-friendly layout</li>
-        <li>Services, hours, and directions</li>
-        <li>Tap-to-call and email links</li>
+        <li>Home, services and contact pages</li>
+        <li>Design and copy for your brand</li>
+        <li>Contact form and tap to call</li>
+        <li>Page titles and search descriptions</li>
+        <li>Mobile testing and launch</li>
       </ul>
       <button class="btn outline" data-intent="Starter">Ask about Starter</button>
     </article>
-    <article>
-      <h3>Professional</h3>
-      <strong>$1,000</strong>
-      <p>3–5 pages for a growing business.</p>
+    <article class="recommended">
+      <div class="plan-title">
+        <h3>Growth</h3>
+        <span>Our pick</span>
+      </div>
+      <p>Help local customers compare services, see your work and book.</p>
+      <strong>$1,500</strong>
+      <span class="scope">6 pages <span>·</span> 2–4 weeks</span>
       <ul>
         <li>Everything in Starter</li>
-        <li>Branded service pages</li>
-        <li>Booking links and on-page SEO</li>
+        <li>Dedicated pages for key services</li>
+        <li>Local search and Google Business Profile review</li>
+        <li>Photo gallery of your work</li>
+        <li>Booking tool or custom quote form</li>
       </ul>
-      <button class="btn" data-intent="Professional">Ask about Professional</button>
+      <button class="btn" data-intent="Growth">Ask about Growth</button>
     </article>
     <article>
-      <h3>Premium</h3>
-      <strong>$1,500</strong>
-      <p>5–6 pages with custom features.</p>
+      <div class="plan-title"><h3>Pro</h3></div>
+      <p>Reach more locations and see which campaigns bring in leads.</p>
+      <strong>$3,000</strong>
+      <span class="scope">10+ pages <span>·</span> 4–6 weeks</span>
       <ul>
-        <li>Everything in Professional</li>
-        <li>Custom layouts and galleries</li>
-        <li>Forms or booking integrations</li>
+        <li>Everything in Growth</li>
+        <li>Pages for each service area</li>
+        <li>Before-and-after gallery and customer reviews</li>
+        <li>Blog setup and speed tuning</li>
+        <li>Analytics and ad tracking with consent controls</li>
       </ul>
-      <button class="btn outline" data-intent="Premium">Ask about Premium</button>
+      <button class="btn outline" data-intent="Pro">Ask about Pro</button>
     </article>
   </div>
+  <div class="costs">
+    <details>
+      <summary>Where does the project budget go?</summary>
+      <p>
+        Starter keeps the writing and design to three pages. Growth adds time to write for local searches and
+        connect your booking system. Pro covers more locations, plus testing for analytics and ads.
+      </p>
+      <table>
+        <caption>
+          Example budget breakdown in USD
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Work</th>
+            <th scope="col">Starter</th>
+            <th scope="col">Growth</th>
+            <th scope="col">Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Planning and copy</th>
+            <td>$100</td>
+            <td>$300</td>
+            <td>$600</td>
+          </tr>
+          <tr>
+            <th scope="row">Page design</th>
+            <td>$150</td>
+            <td>$450</td>
+            <td>$800</td>
+          </tr>
+          <tr>
+            <th scope="row">Build and integrations</th>
+            <td>$175</td>
+            <td>$550</td>
+            <td>$1,150</td>
+          </tr>
+          <tr>
+            <th scope="row">Testing and launch</th>
+            <td>$75</td>
+            <td>$200</td>
+            <td>$450</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Estimated total</th>
+            <td>$500</td>
+            <td>$1,500</td>
+            <td>$3,000</td>
+          </tr>
+        </tfoot>
+      </table>
+      <p>
+        We include our development tools, such as Cursor, Claude and Codex, in the build estimate. You won’t
+        get a separate bill for AI tokens.
+      </p>
+    </details>
+    <details>
+      <summary>How much time do you need from me?</summary>
+      <p>
+        Start with a 15-minute call. Share your services, prices and any photos you’d like us to use. We’ll
+        write the pages and send you a preview to review. You give us feedback and approve the final version
+        before launch.
+      </p>
+      <p>
+        Our timelines start once we have your materials. Extra revisions, late approvals and third-party
+        account checks can move the launch date.
+      </p>
+    </details>
+    <details>
+      <summary>What could cost extra?</summary>
+      <p>
+        <b>Domain and hosting.</b> Your domain name and its renewal price depend on the name and registrar.
+        Hosting costs depend on traffic and features. We check existing accounts first so you can keep what
+        works.
+      </p>
+      <p>
+        <b>Connected tools.</b> Booking software may charge a subscription. If you need a database, a service
+        like Supabase may charge by plan and usage. We’ll ask for your approval before adding any paid
+        service.
+      </p>
+    </details>
+  </div>
   <p class="care">
-    <b>Optional site care · Estimated $99/month</b> &nbsp; Ask about hosting, backups, technical support, and
-    minor edits.
+    <b>Optional site care · Estimated $99/month</b> for hosting, backups, technical support and small edits.
   </p>
 </section>
 <section class="block wrap divide faq" id="faq">
@@ -120,15 +217,6 @@
       <p>
         Care is optional. Before work begins, we’ll agree in writing on ownership, hosting access, third-party
         licenses, handoff, and how you can make changes after launch.
-      </p>
-    </details>
-    <details id="beta">
-      <summary>What does Clute’s free beta include?</summary>
-      <p>
-        We’re building a chat assistant for clients. The plan is for Clute to collect update requests and
-        prepare routine changes for our team to approve before anything goes live. Sign a website project with
-        us now and you’ll get free first access when the beta opens. We’re aiming for the next few months.
-        Today, Clute can guide you around this site.
       </p>
     </details>
   </div>
@@ -291,7 +379,6 @@ const guide = $("#guide");
 const dialog = $("dialog");
 const form = $("#inquiry");
 const review = $("#review");
-const beta = $("#beta");
 let lenis = null;
 // The form and navigation work immediately, before optional smooth scrolling is ready.
 function enableMotion() {
@@ -308,15 +395,8 @@ function setMenu(open) {
 menu.onclick = () => setMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) setMenu(false);
-  if (event.target.closest('a[href="faq.html#beta"]') && beta && /\/faq(?:\.html)?$/.test(location.pathname))
-    beta.open = true;
   if (!event.target.closest(".bubble,#guide") || event.target.closest("#guide a")) setGuide(false);
 });
-function revealBeta() {
-  if (location.hash === "#beta" && beta) beta.open = true;
-}
-revealBeta();
-addEventListener("hashchange", revealBeta);
 const header = $("header");
 const hero = $(".hero");
 function onScroll() {
@@ -335,6 +415,13 @@ function setGuide(open) {
     guide.querySelector("button").focus({ preventScroll: true });
   }
 }
+bubble.addEventListener(
+  "focus",
+  () => {
+    bubble.style.animation = "none";
+  },
+  { once: true },
+);
 bubble.onclick = () => setGuide(guide.hidden);
 function closeGuide() {
   setGuide(false);
@@ -401,7 +488,9 @@ document.querySelectorAll("[data-intent]").forEach(
         ? "What would you like to know?"
         : call
           ? "Anything we should know? (optional)"
-          : "What should customers be able to do on your site? (optional)";
+          : intent === "the Clute beta"
+            ? "What would you like Clute to help with? (optional)"
+            : "What should customers be able to do on your site? (optional)";
       fields.notes.required = question;
       dialog.showModal();
       edit();
@@ -528,21 +617,27 @@ function mountJourney(root) {
   const slider = root.querySelector("input");
   const meter = root.querySelector(".meter");
   const fill = root.querySelector(".fill");
-  const label = root.querySelector(".percentage");
   const steps = Array.from(root.querySelectorAll(".phase"));
   let motion = 0,
     value = 0,
     started = false;
+  let lastProgress = -1,
+    lastStep = -1;
   function render(n) {
     value = Math.min(100, Math.max(n, 0));
     const progress = Math.round(value);
     const current = Math.max(0, Math.ceil(progress / 25) - 1);
-    label.textContent = progress + "%";
-    slider.value = progress;
-    slider.setAttribute("aria-valuetext", progress + "%, " + steps[current].textContent);
-    fill.style.width = value + "%";
-    fill.classList.toggle("full", progress === 100);
-    for (const [i, step] of steps.entries()) step.setAttribute("aria-pressed", String(i === current));
+    // Keep the eyes visible at the start and use the whole remaining track.
+    fill.style.width = "calc(" + value + "% + " + 52 * (1 - value / 100) + "px)";
+    if (progress !== lastProgress) {
+      lastProgress = progress;
+      slider.value = progress;
+    }
+    if (current !== lastStep) {
+      lastStep = current;
+      slider.setAttribute("aria-valuetext", steps[current].textContent.trim());
+      for (const [i, step] of steps.entries()) step.setAttribute("aria-pressed", String(i === current));
+    }
   }
   function moveTo(n, duration) {
     cancelAnimationFrame(motion);
@@ -555,7 +650,7 @@ function mountJourney(root) {
       begin = value;
     function move(now) {
       const t = Math.min(1, Math.max(0, (now - start) / duration));
-      const curve = duration > 1000 ? t * (1.25 - 0.25 * t) : 1 - Math.pow(1 - t, 3);
+      const curve = duration > 1000 ? (1 - Math.cos(Math.PI * t)) / 2 : t * t * (3 - 2 * t);
       render(begin + (n - begin) * curve);
       if (t < 1) motion = requestAnimationFrame(move);
     }
@@ -577,7 +672,7 @@ function mountJourney(root) {
       return;
     }
     render(0);
-    moveTo(100, 4600);
+    moveTo(100, 4200);
   });
   reduced.addEventListener("change", () => {
     if (reduced.matches) moveTo(100, 0);
@@ -589,7 +684,7 @@ function mountJourney(root) {
       ([entry]) => {
         if (entry.isIntersecting) {
           observer.disconnect();
-          if (!started) moveTo(100, 4600);
+          if (!started) moveTo(100, 4200);
         }
       },
       { threshold: 0.9 },

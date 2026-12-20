@@ -1,6 +1,12 @@
 import { contour, createSurface, points, width, height } from "./jelly.js";
 
 const limit = (v, m) => Math.max(-m, Math.min(m, v));
+// Compress just the last few pixels of travel instead of clipping a fast rebound.
+const soften = (x, center, room) => {
+  const excess = Math.abs(x - center) - room;
+  if (excess <= 0) return x;
+  return center + Math.sign(x - center) * (room + 35 * Math.tanh(excess / 35));
+};
 const axis = (x = 0) => ({ value: x, speed: 0 });
 function step(s, goal, dt, k = 178, damping = 18) {
   s.speed += ((goal - s.value) * k - s.speed * damping) * dt;
@@ -20,6 +26,40 @@ export class SoftBody {
   gazeY = axis();
   press = axis();
   awake = axis();
+  // Keep hover tied to the resting wave. A dent under the cursor must not
+  // cause a stream of alternating enter and leave events as the rim flexes.
+  pointer = [270, 222];
+  flowX = axis(270);
+  flowY = axis(222);
+  contact = 0;
+  wet = axis();
+  skim(x, y) {
+    this.look = [Math.tanh((x - 280) / 190), Math.tanh((y - 220) / 170)];
+    let inside = false,
+      nearest = Infinity;
+    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+      const [ax, ay] = points[j],
+        [bx, by] = points[i];
+      const dx = bx - ax,
+        dy = by - ay;
+      const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+      nearest = Math.min(nearest, Math.hypot(x - ax - dx * t, y - ay - dy * t));
+      if (by > y !== ay > y && x < ax + ((y - ay) * dx) / dy) inside = !inside;
+    }
+    const strength = inside ? 1 : Math.max(0, 1 - nearest / 42);
+    this.contact = strength * strength * (3 - 2 * strength);
+    if (this.contact && !this.over) {
+      this.flowX = axis(x);
+      this.flowY = axis(y);
+      this.wet.speed = 4;
+    }
+    if (this.contact) this.pointer = [x, y];
+    this.over = this.contact > 0;
+  }
+  leave() {
+    this.contact = 0;
+    this.over = false;
+  }
   breath = 0;
   look = [0, 0];
   over = false;
@@ -50,7 +90,10 @@ export class SoftBody {
   }
   tick(dt) {
     this.breath += dt * 1.55;
-    step(this.awake, Number(this.over || this.held), dt, 135, 16);
+    step(this.awake, this.held ? 1 : this.contact, dt, 205, 17);
+    step(this.wet, this.held ? 0 : this.contact, dt, 390, 16);
+    step(this.flowX, this.pointer[0], dt, 470, 31);
+    step(this.flowY, this.pointer[1], dt, 470, 31);
     step(this.press, Number(this.held), dt, 245, 17);
     step(this.gazeX, this.look[0], dt, 130, 19);
     step(this.gazeY, this.look[1], dt, 130, 19);
@@ -73,31 +116,45 @@ export class SoftBody {
       }
     }
     this.scroll *= Math.exp(-dt * 7);
-    const sx = 1 + 0.094 * press + 0.018 * wake - 0.008 * breath;
-    const sy = 1 - 0.188 * press + 0.029 * wake + 0.014 * breath;
-    const lift = 4 * breath - 10 * wake + 22 * press;
+    const wet = this.wet.value;
+    const streamX = Math.tanh(this.flowX.speed / 850);
+    const streamY = Math.tanh(this.flowY.speed / 850);
+    const speed = Math.hypot(streamX, streamY);
+    const squeeze = wet * (0.072 + speed * 0.042 + 0.019 * Math.sin(this.breath * 2.7));
+    const sx = 1 + 0.115 * press + squeeze - 0.008 * breath;
+    const sy = 1 - 0.236 * press - squeeze * 1.3 + 0.014 * breath;
+    const lift = 4 * breath - 7 * wake + 26 * press + 6 * wet * streamY;
     for (const node of this.all) {
       const dx = node.ox - 270,
         dy = node.oy - 222;
-      const tilt = (gx * 0.083 + this.scroll) * dy;
+      const tilt = (gx * (0.066 + 0.1 * wet) + this.scroll + 0.065 * wet * streamX) * dy;
+      // A local indentation, a raised shoulder and a trailing current. Each
+      // point rebounds on its own spring when the pointer changes direction.
+      const distance2 = (node.ox - this.flowX.value) ** 2 + (node.oy - this.flowY.value) ** 2;
+      const near = Math.exp(-distance2 / 9900);
+      const broad = Math.exp(-distance2 / 40000);
+      const dip = wet * (near * 0.27 - broad * 0.1);
+      const driftX = wet * (broad * 21 * streamX + 9 * gx);
+      const driftY = wet * (broad * 18 * streamY + 6 * gy + Math.sin(this.breath * 2.7 + dx * 0.02) * 4.2);
       const flex = node.weight * (this.held ? 1 : 0);
       // Separate targets for the crest, shoulders, base and eyes keep the wave continuous.
-      const tx = 270 + dx * sx - tilt + gx * 8 + px * flex + this.x.value;
+      const tx = 270 + dx * (sx - dip) + driftX - tilt + gx * 8 + px * flex + this.x.value;
       const ty =
         222 +
-        dy * sy +
+        dy * (sy - dip) +
+        driftY +
         gy * 4 +
         lift +
         py * flex +
         this.y.value +
         dx * (gx * 0.034 + this.scroll * 0.3) +
         Math.sin(this.breath + dx * 0.014) * 2.5;
-      step(node.x, 270 + limit(tx - 270, 263), dt, 320, 21);
-      step(node.y, 216 + limit(ty - 216, 207), dt, 345, 21);
+      step(node.x, 270 + limit(tx - 270, 263), dt, 350, 18);
+      step(node.y, 216 + limit(ty - 216, 207), dt, 380, 18);
     }
   }
   get shape() {
-    return contour(this.nodes.map((n) => [n.x.value, n.y.value]));
+    return contour(this.nodes.map((n) => [soften(n.x.value, 270, 226), soften(n.y.value, 215, 171)]));
   }
 }
 function drawEyes(ctx, body, blink) {
@@ -211,7 +268,7 @@ export function mountClute(host) {
     drag = null;
     if (target.hasPointerCapture(e.pointerId)) target.releasePointerCapture(e.pointerId);
     if (e.pointerType === "touch") {
-      body.over = false;
+      body.leave();
       body.look = [0, 0];
     }
     host.classList.remove("pressed");
@@ -220,7 +277,7 @@ export function mountClute(host) {
     if (!active || !e.isPrimary || reduce.matches) return;
     if (e.pointerType === "touch" && !drag) return;
     const [x, y] = coords(e);
-    body.look = [Math.tanh((x - 280) / 190), Math.tanh((y - 220) / 170)];
+    body.skim(x, y);
     if (!drag || e.pointerId !== drag.id) return;
     const dt = Math.max(8, e.timeStamp - drag.time) / 1000;
     drag.vx = 0.35 * drag.vx + (0.65 * (x - drag.x)) / dt;
@@ -230,17 +287,16 @@ export function mountClute(host) {
   }
   target.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || !e.isPrimary || drag || body.key) return;
+    e.preventDefault();
     const [x, y] = coords(e);
+    body.skim(x, y);
     drag = { id: e.pointerId, x, y, startX: x, startY: y, vx: 0, vy: 0, time: e.timeStamp };
     target.setPointerCapture(e.pointerId);
     host.classList.add("pressed");
     body.grab(x, y);
     body.over = true;
   });
-  target.addEventListener("pointerenter", () => (body.over = true));
-  target.addEventListener("pointerleave", () => {
-    body.over = false;
-  });
+  target.addEventListener("pointerenter", move);
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
     target.addEventListener(name, finish);
   window.addEventListener("pointermove", move, { passive: true });
@@ -270,21 +326,28 @@ export function mountClute(host) {
     }
   });
   const clear = () => {
-    body.over = false;
+    body.leave();
     body.look = [0, 0];
     if (drag) finish({ pointerId: drag.id, timeStamp: performance.now() });
     keyUp();
   };
   window.addEventListener("blur", clear);
   document.documentElement.addEventListener("pointerleave", () => {
-    if (!drag) body.look = [0, 0];
+    if (!drag) {
+      body.leave();
+      body.look = [0, 0];
+    }
   });
   document.addEventListener("visibilitychange", () => (document.hidden ? clear() : run()));
   let last = scrollY;
   window.addEventListener(
     "scroll",
     () => {
-      if (active && !reduce.matches) body.scroll = limit((scrollY - last) * 0.004, 0.09);
+      if (active && !reduce.matches) {
+        body.scroll = limit((scrollY - last) * 0.004, 0.09);
+        if (body.over && !drag)
+          body.skim(body.pointer[0], body.pointer[1] + ((scrollY - last) * height) / host.clientHeight);
+      }
       last = scrollY;
     },
     { passive: true },

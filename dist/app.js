@@ -8,7 +8,6 @@ const guide = $("#guide");
 const dialog = $("dialog");
 const form = $("#inquiry");
 const review = $("#review");
-const beta = $("#beta");
 let lenis = null;
 // The form and navigation work immediately, before optional smooth scrolling is ready.
 function enableMotion() {
@@ -25,15 +24,8 @@ function setMenu(open) {
 menu.onclick = () => setMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) setMenu(false);
-  if (event.target.closest('a[href="faq.html#beta"]') && beta && /\/faq(?:\.html)?$/.test(location.pathname))
-    beta.open = true;
   if (!event.target.closest(".bubble,#guide") || event.target.closest("#guide a")) setGuide(false);
 });
-function revealBeta() {
-  if (location.hash === "#beta" && beta) beta.open = true;
-}
-revealBeta();
-addEventListener("hashchange", revealBeta);
 const header = $("header");
 const hero = $(".hero");
 function onScroll() {
@@ -52,6 +44,13 @@ function setGuide(open) {
     guide.querySelector("button").focus({ preventScroll: true });
   }
 }
+bubble.addEventListener(
+  "focus",
+  () => {
+    bubble.style.animation = "none";
+  },
+  { once: true },
+);
 bubble.onclick = () => setGuide(guide.hidden);
 function closeGuide() {
   setGuide(false);
@@ -118,7 +117,9 @@ document.querySelectorAll("[data-intent]").forEach(
         ? "What would you like to know?"
         : call
           ? "Anything we should know? (optional)"
-          : "What should customers be able to do on your site? (optional)";
+          : intent === "the Clute beta"
+            ? "What would you like Clute to help with? (optional)"
+            : "What should customers be able to do on your site? (optional)";
       fields.notes.required = question;
       dialog.showModal();
       edit();
@@ -245,21 +246,27 @@ function mountJourney(root) {
   const slider = root.querySelector("input");
   const meter = root.querySelector(".meter");
   const fill = root.querySelector(".fill");
-  const label = root.querySelector(".percentage");
   const steps = Array.from(root.querySelectorAll(".phase"));
   let motion = 0,
     value = 0,
     started = false;
+  let lastProgress = -1,
+    lastStep = -1;
   function render(n) {
     value = Math.min(100, Math.max(n, 0));
     const progress = Math.round(value);
     const current = Math.max(0, Math.ceil(progress / 25) - 1);
-    label.textContent = progress + "%";
-    slider.value = progress;
-    slider.setAttribute("aria-valuetext", progress + "%, " + steps[current].textContent);
-    fill.style.width = value + "%";
-    fill.classList.toggle("full", progress === 100);
-    for (const [i, step] of steps.entries()) step.setAttribute("aria-pressed", String(i === current));
+    // Keep the eyes visible at the start and use the whole remaining track.
+    fill.style.width = "calc(" + value + "% + " + 52 * (1 - value / 100) + "px)";
+    if (progress !== lastProgress) {
+      lastProgress = progress;
+      slider.value = progress;
+    }
+    if (current !== lastStep) {
+      lastStep = current;
+      slider.setAttribute("aria-valuetext", steps[current].textContent.trim());
+      for (const [i, step] of steps.entries()) step.setAttribute("aria-pressed", String(i === current));
+    }
   }
   function moveTo(n, duration) {
     cancelAnimationFrame(motion);
@@ -272,7 +279,7 @@ function mountJourney(root) {
       begin = value;
     function move(now) {
       const t = Math.min(1, Math.max(0, (now - start) / duration));
-      const curve = duration > 1000 ? t * (1.25 - 0.25 * t) : 1 - Math.pow(1 - t, 3);
+      const curve = duration > 1000 ? (1 - Math.cos(Math.PI * t)) / 2 : t * t * (3 - 2 * t);
       render(begin + (n - begin) * curve);
       if (t < 1) motion = requestAnimationFrame(move);
     }
@@ -294,7 +301,7 @@ function mountJourney(root) {
       return;
     }
     render(0);
-    moveTo(100, 4600);
+    moveTo(100, 4200);
   });
   reduced.addEventListener("change", () => {
     if (reduced.matches) moveTo(100, 0);
@@ -306,7 +313,7 @@ function mountJourney(root) {
       ([entry]) => {
         if (entry.isIntersecting) {
           observer.disconnect();
-          if (!started) moveTo(100, 4600);
+          if (!started) moveTo(100, 4200);
         }
       },
       { threshold: 0.9 },
