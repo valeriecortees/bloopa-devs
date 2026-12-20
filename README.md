@@ -1,6 +1,6 @@
-# Bloopa Devs
+# Sova
 
-A web development agency website with a seven-industry demo library. The public site is at [bloopa-devs.valcortees.chatgpt.site](https://bloopa-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
+A web development agency website with a seven-industry demo library. Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
 
 ## Updating the website
 
@@ -12,13 +12,13 @@ A web development agency website with a seven-industry demo library. The public 
 ## Operations
 
 - Visitors review their inquiry and choose to send it via their email app or Gmail. The team confirms calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
-- In the hero and the beta section, Bloopa responds to hover, press, drag and keyboard input.  The client assistant described in the blue beta section is in development. The dashboard is an interactive illustration with three prewritten examples. It has no access to inboxes or client sites.
+- In the beta section, Bloopa responds to hover, press, drag and keyboard input.  The client assistant described in the blue beta section is in development. The dashboard is an interactive illustration with three prewritten examples. It has no access to inboxes or client sites.
 - Demo businesses, review quotes, availability, locations, estimates, and sample guest details are illustrative. No real reservations, payments, contacts, or medical information are collected by the demos. Links to Google Maps show neighborhoods or service areas. Demo schedules use Pacific time and the next 14 open dates. Replace sample material with approved business content and connect a live scheduler before using a demo for a client.
 - The prices, time windows and project allocations in `src/pricing.html` are illustrative estimates. The ongoing site care plan is quoted separately. Its button opens an email inquiry. This site does not process subscriptions or charge cards. Update the comparison rows and totals alongside the plans when amounts change. Keep the beta terms and policies up to date as operations change.
 
 ## Bloopa and the project timeline
 
-- The interactive wave uses the spring model in `dist/wave.js` and the curved surface renderer in `dist/jelly.js`. A matching SVG hit area follows the spline. The offscreen mascot suspends animation. Reduced motion keeps the static pose. The header uses `dist/assets/wave.svg` and the favicon uses `dist/assets/bloopa-tab.svg`.
+- The interactive wave uses the spring model in `dist/wave.js` and the curved surface renderer in `dist/jelly.js`. A matching SVG hit area follows the spline. The offscreen mascot suspends animation. Reduced motion keeps the static pose. The assistant uses `dist/assets/wave.svg` and the favicon uses `dist/assets/sova.svg`.
 - With Node 22.7 or newer run `node src/check-wave.mjs` to test the spring response, bounds, and eye positions. The public site itself runs without a build service or rendering library.
 - The project timeline runs once on entering the viewport. Select any step, scrub the slider, or press Replay. It illustrates the process and is independent of actual project status.
 
@@ -47,7 +47,7 @@ These public pages informed interaction patterns. Demo content and implementatio
 
 ## Assets
 
-The wave logo, interactive Oat Milk character, gradients and vector landscape were created for Bloopa Devs. The founder avatars are approved AI-edited versions of the supplied portraits. DM Sans, DM Serif Display, Barlow Condensed, Bodoni Moda and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
+The wave logo, interactive Oat Milk character, gradients and vector landscape were created for Sova. The founder avatars are approved AI-edited versions of the supplied portraits. DM Sans, DM Serif Display, Barlow Condensed, Bodoni Moda and Caveat use the SIL Open Font License. Lenis 1.3.17 uses the MIT license. See `dist/assets/` for license texts.
 
 The two Solenne portraits, Railhouse sign and three barber portraits, the Blush manicure and The Good Pup cover photo were generated for these fictional examples. The sample spa mailing list is a local simulation with a preset address.
 

@@ -131,8 +131,8 @@ form.onsubmit = (event) => {
     fields.notes.setCustomValidity("Please enter a question.");
     return form.reportValidity();
   }
-  const subject = "Bloopa Devs · " + $("#dialog-title").textContent + " — " + data.company;
-  const message = ["Hi Bloopa team,", "", subject, "From: " + data.person, "Reply to: " + data.email];
+  const subject = "Sova · " + $("#dialog-title").textContent + " — " + data.company;
+  const message = ["Hi Sova team,", "", subject, "From: " + data.person, "Reply to: " + data.email];
   if (call)
     message.push(
       "Preferred time: " +

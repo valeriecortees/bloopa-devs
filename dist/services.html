@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Services · Bloopa Devs</title>
- <meta name="description" content="Services · Bloopa Devs. Discuss your site with our team. See a free homepage preview, a written quote and a plan for ongoing care.">
- <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any">
+ <title>Services · Sova</title>
+ <meta name="description" content="Services · Sova. Discuss your site with our team. See a free homepage preview, a written quote and a plan for ongoing care.">
+ <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/sova.svg" type="image/svg+xml" sizes="any">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css"><link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="identities.css">
  <script defer src="assets/lenis.min.js"></script>
@@ -29,7 +29,7 @@
   </symbol>
 </svg>
 <header><div class="wrap bar">
-<a class="brand" href="./"><img width="39" height="29" src="assets/wave.svg" alt="">Bloopa Devs</a>
+<a class="brand" href="./">Sova</a>
 <nav id="navigation" aria-label="Main"><a href="services.html" aria-current="page">Services</a><a href="process.html" >How it works</a><a href="pricing.html" >Pricing</a><a href="demos.html" >Demos</a><a href="about.html" >About</a><a href="faq.html" >FAQ</a></nav>
 <button class="btn book" data-intent="Call"><svg aria-hidden="true" class="icon"><use href="#cal"/></svg>Book a call</button>
 <button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span></span><span></span></button>
@@ -39,8 +39,7 @@
     <div class="kicker">Services</div>
     <h1>What should your website do for you?</h1>
     <p class="lead">
-      More bookings, better inquiries or fewer calls about prices? Let’s talk through the details. We’ll write
-      the pages, connect your tools and keep the site up to date.
+      We write your service pages, connect your booking system and test the journey from a phone search to a confirmed appointment. Try the examples here to see how each step works.
     </p>
     <div class="actions">
       <button data-intent="Preview" class="btn">Get my free preview</button>
@@ -199,7 +198,7 @@
   <div class="wrap">
     <div class="footnav">
       <div class="footbrand">
-        <a class="brand" href="./"><img width="35" height="26" src="assets/wave.svg" alt="" />Bloopa Devs</a>
+        <a class="brand" href="./">Sova</a>
         <p>Web development in Southern California.</p>
         <div class="socials">
           <button class="square" aria-label="Write to our team" data-intent="Question">
@@ -211,7 +210,7 @@
         </div>
       </div>
       <div>
-        <h3>Bloopa Devs</h3>
+        <h3>Sova</h3>
         <a href="about.html">About us</a><a href="services.html">Services</a
         ><a href="process.html">How it works</a><a href="pricing.html">Pricing</a
         ><a href="pricing.html#care">Monthly care</a>
@@ -233,7 +232,7 @@
       </div>
     </div>
     <div class="fine">
-      <span>© 2026 Bloopa Devs. All rights reserved.</span
+      <span>© 2026 Sova. All rights reserved.</span
       >
     </div>
   </div>
@@ -297,7 +296,7 @@
     </label>
     <label class="consent"
       ><input type="checkbox" required /><span
-        >The Bloopa team can contact me about this request.
+        >The Sova team can contact me about this request.
         <a href="policies.html" target="_blank" rel="noopener">Privacy</a></span
       ></label
     >
@@ -451,8 +450,8 @@ form.onsubmit = (event) => {
     fields.notes.setCustomValidity("Please enter a question.");
     return form.reportValidity();
   }
-  const subject = "Bloopa Devs · " + $("#dialog-title").textContent + " — " + data.company;
-  const message = ["Hi Bloopa team,", "", subject, "From: " + data.person, "Reply to: " + data.email];
+  const subject = "Sova · " + $("#dialog-title").textContent + " — " + data.company;
+  const message = ["Hi Sova team,", "", subject, "From: " + data.person, "Reply to: " + data.email];
   if (call)
     message.push(
       "Preferred time: " +

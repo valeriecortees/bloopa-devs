@@ -38,7 +38,7 @@ export function tiers(site, save) {
       <header>☀ Sunnyday Cleaning<nav>${list.map(([label],j)=>link(level,j,label)).join('')}</nav></header>
       <main><section><small>TEMECULA &amp; MURRIETA</small><h1>${title}</h1><p>${n===0&&!i?'One-time and recurring home cleaning across Temecula and Murrieta. Call for a quote.':copy}</p>${extra||''}
       <div class="cta">${n===2?'':i&&n!==3?link(level,3,'Get an estimate'):link(level,2,'Contact us')}</div></section>${photo(img)}</main>
-      <footer>Sunnyday Cleaning · Fictional ${level} demo · No requests are sent.</footer></body></html>`);
+      <footer>Sova · Sunnyday Cleaning · Fictional ${level} demo · No requests are sent.</footer></body></html>`);
     });
   });
 }

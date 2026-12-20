@@ -1600,3 +1600,10 @@ html:has(.dog.demo) {
 .demo.nails .custom-cover .salon,.demo.dog .custom-cover .pup{padding:0;align-items:center}
 .demo:is(.spa,.barber,.nails,.dog) .demo-tools .demo-toggle{min-height:44px}
 @media(max-width:740px){.demo.nails .custom-cover .salon,.demo.dog .custom-cover .pup{height:auto}}
+/* Put mobile demo navigation in its own row, outside the business content. */
+@media(max-width:819px){
+ body.demo .demo-tools,body.demo:is(.spa,.barber,.nails,.dog) .demo-tools{position:relative;inset:auto;padding:5px 12px;background:#fffdf8;justify-content:space-between;border-bottom:1px solid #17203122;z-index:12}
+ .demo .demo-tools .back-library,body.demo .demo-tools .demo-toggle{background:transparent;border:none;box-shadow:none;color:#142139}
+ .demo #demo-choices{right:10px;top:100%;bottom:auto}
+ .demo .demo-tools:before{content:"Sova";position:absolute;left:50%;transform:translateX(-50%);font:800 22px DM,sans-serif;letter-spacing:-.08em}
+}

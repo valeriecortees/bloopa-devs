@@ -774,7 +774,7 @@ nav [aria-current]:after {
   .plans article {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 6;
+    grid-row: span 7;
   }
   .plans {
     row-gap: 0;
@@ -2477,3 +2477,47 @@ footer{background:radial-gradient(circle at 72% 92%,#fff6c7 0 6%,transparent 6.3
 .reel-select button{min-height:44px;touch-action:manipulation}
 .reel-window{touch-action:pan-y pinch-zoom}
 @media(max-width:690px){.reel-tools{flex-wrap:wrap;justify-content:center}.reel-select{flex-basis:100%;width:100%;max-width:none}.reel-tools .transport{min-width:44px;min-height:44px}}
+
+/* Sova */
+@font-face{font-family:SovaItalic;src:url(assets/bodoni-italic.ttf);font-display:swap}
+:root{--paper:#fffdf8;--ink:#142139;--body:#414b5b}
+body.home,body.inside{background:var(--paper)}
+header{background:#fffdf8f7}
+header .brand,footer .brand{font:800 38px/.98 DM,sans-serif;letter-spacing:-.09em}
+.opening{text-align:center;padding:clamp(48px,5vw,82px) 4vw clamp(42px,4vw,72px)}
+.opening h1{font:550 clamp(48px,7.15vw,115px)/.99 DM,sans-serif;letter-spacing:-.076em;margin:0}
+.opening em{font:normal 1.04em/1 SovaItalic,Georgia,serif;letter-spacing:-.069em;color:#96401f}
+.opening p{margin:24px auto;max-width:52ch;line-height:1.5;font-size:clamp(16px,1.28vw,20px);text-wrap:balance}
+.opening .actions{justify-content:center}
+.portfolio{display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:clamp(10px,1.3vw,24px);width:min(94%,1560px);margin:auto}
+.portfolio a{display:grid;position:relative;isolation:isolate;overflow:hidden;border-radius:21px;place-items:center;aspect-ratio:1.26;color:white;background:#273835;align-self:stretch}
+.portfolio .vine-card{aspect-ratio:auto;background:#432a19}
+.portfolio img,.portfolio a:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s ease}
+.portfolio a:before{content:"";z-index:-1;background:linear-gradient(#0001,#0004 50%,#0007)}
+.portfolio strong{font:normal 3.6vw Georgia,serif;letter-spacing:-.055em}
+.rail-card img{filter:grayscale(1);opacity:.73}
+.rail-card strong{font:bold 3.05vw DM,sans-serif;letter-spacing:-.07em;text-transform:uppercase}
+.blush-card strong{font:normal 5.5vw SovaItalic,serif}
+.portfolio span{position:absolute;bottom:7%;font-size:14px;font-weight:550}
+.portfolio a:hover img{transform:scale(1.045)}
+.comparison{display:flex;align-items:center;justify-content:space-between;gap:36px;padding-block:clamp(68px,8vw,130px)}
+.comparison p{max-width:55ch;margin:15px 0 0}
+.comparison a{flex-shrink:0}
+@media(max-width:780px){
+.opening h1{font-size:9.25vw}
+.opening p{max-width:36ch}
+.opening .actions{gap:8px}
+.opening .btn{padding-inline:15px;font-size:14px}
+.portfolio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
+.portfolio a{flex:0 0 82%;aspect-ratio:1.24!important;scroll-snap-align:center}
+.portfolio strong{font-size:8vw}
+.portfolio .blush-card strong{font-size:14vw}
+.comparison{align-items:start;flex-direction:column;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){.portfolio img{transition:none}}
+.inside main:before{background:radial-gradient(ellipse at 80% 0%,#ffead9,transparent 65%)}
+.plans .tier-link{margin-top:6px;font-size:14px;text-align:center}
+.plans .recommended .btn{background:#ffe5d2}
+.recommended .btn:hover{background:#fff}
+.mini.barber .custom-cover{background:#153a32}
+@media(max-width:480px){header .brand{font-size:32px}.opening .btn{padding-inline:13px}}

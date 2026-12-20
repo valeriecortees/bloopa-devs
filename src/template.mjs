@@ -196,12 +196,12 @@ export function sitePage(s, sites, page = "home") {
     spa: "Begin with a quiet moment.",
   }[s.id];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${title} · ${s.name} · ${s.category} demo by Bloopa Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional business website built by Bloopa Devs.">
+ <title>${title} · ${s.name} · ${s.category} demo by Sova</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional business website built by Sova.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  ${s.id === "barber" || s.id === "nails" || s.id === "spa" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
  ${s.id === "spa" ? `<link rel="preload" as="font" href="assets/bodoni.ttf" type="font/ttf" crossorigin><link rel="preload" as="font" href="assets/bodoni-italic.ttf" type="font/ttf" crossorigin>` : ""}
- <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
+ <link rel="icon" href="assets/sova.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
  <body class="demo ${s.id} ${page === "home" ? "front" : "subpage"}" data-site="${s.id}">
  <div class="demo-tools">
  <a class="back-library" href="demos.html">← Demos</a><button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices" aria-label="Switch demo">More <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
@@ -219,7 +219,7 @@ export function sitePage(s, sites, page = "home") {
  ${bookButton(s)}<a href="${demoUrl(s, "visit")}#visit" class="under">${s.id === "homecare" ? "Hours & service area" : "Hours & directions"}</a></div></section>
  </main>
  <footer><div class="in">
- <div><strong>${s.name}</strong><p>Fictional business by Bloopa Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>${s.name}</strong><p>Fictional business by Sova. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="${demoUrl(s)}">Home</a><a href="${demoUrl(s, "about")}">About us</a><a href="${demoUrl(s, "journal")}">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="${demoUrl(s, "services")}">${menuName(s)}</a><a href="${demoUrl(s)}#gallery">Gallery</a><a href="${demoUrl(s)}#reviews">Reviews</a></div>
  <div><strong>Get in touch</strong>${branded(s.id) && !["home", "visit"].includes(page) ? phone(s) : ""}<a href="${demoUrl(s, "visit")}">Contact</a><a href="${demoUrl(s, "visit")}#questions">FAQ</a><button data-book>${s.cta}</button></div>
