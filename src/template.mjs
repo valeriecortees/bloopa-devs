@@ -1,8 +1,10 @@
+import { editorial } from "./editorial.mjs";
 const hrs = (hour) => (hour % 12 || 12) + (hour >= 12 ? " pm" : " am");
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const image = ([name, alt], mini = false, eager = false) =>
   `<img src="assets/${name}.webp" alt="${mini ? "" : alt}" ${mini || !eager ? 'loading="lazy"' : ""}>`;
 const glyph = {
+  spa: "",
   barber: "",
   nails: "",
   restaurant: "",
@@ -12,21 +14,39 @@ const glyph = {
   homecare:
     '<svg viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="3" d="M2 15 16 3l14 12M6 12v16h20V12"/><path fill="currentColor" d="M16 11Q17 18 23 18 17 19 16 25 15 19 9 18 15 18 16 11"/></svg>',
 };
+export const sections = ["home", "about", "services", "journal", "visit"];
+export const demoUrl = (s, page = "home") => s.id + (page === "home" ? "" : "-" + page) + ".html";
+const menuName = (s) => ({ spa: "Treatments", restaurant: "Menu", clinic: "Visits" })[s.id] || "Services";
+function navigation(s, page, mini = false) {
+  const pages = [
+    ["About", "about"],
+    [menuName(s), "services"],
+    ["Gallery", "home", "#gallery"],
+    ["Journal", "journal"],
+    ["Contact", "visit"],
+  ];
+  const links = pages
+    .map(([title, key, hash = ""]) =>
+      mini
+        ? `<span>${title}</span>`
+        : `<a href="${demoUrl(s, key) + hash}" ${page === key && !hash ? 'aria-current="page"' : ""}>${title}</a>`,
+    )
+    .join("");
+  const logo = glyph[s.id] + s.logo;
+  return `<div class="d-head">${mini ? `<span class="d-logo">${logo}</span>` : `<a href="${demoUrl(s)}" class="d-logo">${logo}</a>`}
+ <div class="d-links">${links}</div>${bookButton(s, mini)}</div>
+ ${mini ? "" : `<nav aria-label="${s.name}" class="d-mobile">${links}</nav>`}`;
+}
+function bookButton(s, mini) {
+  return mini ? `<span class="d-btn">${s.cta}</span>` : `<button data-book class="d-btn">${s.cta}</button>`;
+}
 export function hero(s, mini = false) {
   const label = (title, hash, cls = "") =>
     mini ? `<span class="${cls}">${title}</span>` : `<a class="${cls}" href="#${hash}">${title}</a>`;
-  const book = mini
-    ? `<span class="d-btn">${s.cta}</span>`
-    : `<button data-book class="d-btn">${s.cta}</button>`;
-  const title = mini ? "div" : "h1";
-  const menu = s.id === "restaurant" ? "Menu" : s.id === "clinic" ? "Visits" : "Services";
-  const serviceLinks =
-    label(menu, "menu") + label("Gallery", "gallery") + label("Reviews", "reviews") + label("Visit", "visit");
+  const title = mini ? "div" : "h1",
+    book = bookButton(s, mini);
   return `<div class="d-hero">
- <div class="d-head">
- ${label(glyph[s.id] + s.logo, "start", "d-logo")}
- <div class="d-links">${serviceLinks}</div>${book}</div>
- ${mini ? "" : `<nav aria-label="${s.name}" class="d-mobile">${serviceLinks}</nav>`}
+ ${mini ? navigation(s, "home", true) : ""}
  <div class="d-stage">
  <div class="d-copy">
  <div class="d-eyebrow">${s.tag}</div>
@@ -58,23 +78,11 @@ function choices(s) {
  <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=${s.id}#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
  </dialog>`;
 }
-export function sitePage(s, sites) {
+export function sitePage(s, sites, page = "home") {
   const restaurant = s.id === "restaurant";
   const courseTypes = restaurant ? ["All", ...new Set(s.items.map((row) => row[2]))] : [];
   const inquire = restaurant ? "Private dining inquiry" : "Contact";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${s.name} · ${s.category} demo by Clute Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional ${s.category.toLowerCase()} demo by Clute Devs.">
- <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
- ${s.id === "barber" || s.id === "nails" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
- <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
- <body class="demo ${s.id}" data-site="${s.id}">
- <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
- <select id="switcher" aria-label="Choose a website demo">${sites.map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select>
- <a href="demos.html?example=${s.id}#preview">Free preview</a></header>
- <main>
- <div class="example" id="start">${hero(s)}</div>
- <section id="menu" class="section in">
+  const menu = `<section id="menu" class="section in">
  <div class="eyeline">${s.name}</div>
  <h2>${s.menu}</h2><p class="subtext">${s.intro}</p>
  ${restaurant ? `<div class="courses">${courseTypes.map((c, i) => `<button data-course="${c}" aria-pressed="${i === 0}">${c}</button>`).join("")}</div>` : ""}
@@ -83,26 +91,128 @@ export function sitePage(s, sites) {
      (
        [title, price, time, desc],
        i,
-     ) => `<article data-type="${time}"><div><h3>${title}</h3><strong>$${price}</strong></div><p>${desc}</p>
+     ) => `<article data-type="${time}"><div><h3>${title}</h3><strong>${price}</strong></div><p>${desc}</p>
  ${restaurant ? `<small>${time}</small>` : `<div class="option-bottom"><small>${time} minutes</small><button class="under" data-book="${i}" aria-label="Choose ${title}">${s.id === "homecare" ? "Estimate" : "Choose"}</button></div>`}</article>`,
    )
    .join("")}</div>
- <button class="d-btn" data-book>${s.cta}</button></section>
- <section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>${s.galleryTitle}</h2>
- <div class="photos">${[...s.gallery.slice(1), s.gallery[0]].map((g, i) => `<button data-pic="${i}" aria-label="Enlarge photo of ${g[1].toLowerCase()}">${image(g)}</button>`).join("")}</div></div></section>
- <section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
- <div class="quotes">${s.reviews.map(([person, words, service]) => `<figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“${words}”</blockquote><figcaption>${person}<small>${service}</small></figcaption></figure>`).join("")}</div></section>
- <section class="in section questions"><h2>Good to know</h2><div>${s.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>
- <section class="section visit" id="visit"><div class="in location"><div>
+ <button class="d-btn" data-book>${s.cta}</button></section>`;
+  const gallery = `<section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>${s.galleryTitle}</h2>
+ <div class="photos">${[...s.gallery.slice(1), s.gallery[0]].map((g, i) => `<button data-pic="${i}" aria-label="Enlarge photo of ${g[1].toLowerCase()}">${image(g)}</button>`).join("")}</div></div></section>`;
+  const reviews = `<section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
+ <div class="quotes">${s.reviews.map(([person, words, service]) => `<figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“${words}”</blockquote><figcaption>${person}<small>${service}</small></figcaption></figure>`).join("")}</div></section>`;
+  const faq = `<section id="questions" class="in section questions"><h2>Good to know</h2><div>${s.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
+  const locationBlock = `<section class="section visit" id="visit"><div class="in location"><div>
  <div class="eyeline">${s.id === "homecare" ? "Service area" : "Visit us"}</div><h2>${s.area}</h2>
  <p>${s.directions}</p>
  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.id === "homecare" ? "Temecula and Murrieta, California" : s.area + ", " + s.region)}" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
  <div><h3>Hours · Pacific time</h3><dl>${s.hours.map((h, i) => `<div><dt>${weekdays[i]}</dt><dd>${h ? hrs(h[0]) + " – " + hrs(h[1]) : "Closed"}</dd></div>`).join("")}</dl></div>
  <div><h3>${inquire}</h3><p>${restaurant ? "For parties of seven or more, ask about our private dining room." : "Have a question before you book?"}</p>
  <button class="d-btn" data-book>${s.cta}</button><button class="under" id="ask">Try an inquiry</button></div>
- </div></section>
+ </div></section>`;
+  const e = editorial[s.id];
+  const title = {
+    home: "Home",
+    about: "About us",
+    services: menuName(s),
+    journal: "Journal",
+    visit: "Contact",
+  }[page];
+  const bannerText = {
+    about: e.story,
+    services: e.finder,
+    journal: e.journal,
+    visit:
+      s.id === "homecare"
+        ? "Let’s plan your clean."
+        : restaurant
+          ? "Join us for dinner."
+          : "Plan your visit.",
+  }[page];
+  const featureImage = { about: 3, services: 1, journal: 2, visit: 1 }[page];
+  const banner =
+    page === "home"
+      ? ""
+      : `<div class="story-hero">
+ ${image(s.gallery[featureImage], false, true)}
+ <div class="in"><div class="crumbs"><a href="${demoUrl(s)}">Home</a> / ${title}</div><h1>${bannerText}</h1></div>
+ </div>`;
+  const story = `<section class="in section story">
+ <div><div class="eyeline">Our story</div><h2>${s.name}</h2><p>${e.origin}</p>
+ <h3>${e.team}</h3><p>${e.people}</p>
+ <a class="under" href="${demoUrl(s, "services")}">${e.finder}</a></div>${image(s.gallery[1])}</section>`;
+  const finder = `<section class="finder"><div class="in section">
+ <div class="eyeline">${restaurant ? "Seating" : "Find a match"}</div>
+ <div class="courses" role="group" aria-label="${e.finder}">${e.paths.map(([name], i) => `<button data-option="${i}" aria-pressed="${i === 0}">${name}</button>`).join("")}</div>
+ <div aria-live="polite">${e.paths
+   .map(([, idx, copy], i) => {
+     const [label, cost, time] = restaurant ? [idx ? "Terrace" : "Dining room", 0, 90] : s.items[idx];
+     return `<div class="match" ${i ? "hidden" : ""}><div>
+ <h2>${label}</h2><small>${restaurant ? "Up to 6 guests" : (s.id === "clinic" ? "Self-pay " : "") + (["homecare", "dog"].includes(s.id) ? "From " : "") + "$" + cost} · ${time} minutes${s.id === "spa" && idx >= 4 ? " per visit" : ""}</small>
+ <p>${copy}</p></div><button data-book="${idx}" class="d-btn">${s.cta}</button></div>`;
+   })
+   .join("")}</div></div></section>`;
+  const journal = `<article class="section in reading"><div class="eyeline">${s.name} · Journal</div>
+ ${e.notes.map(([head, para]) => `<h2>${head}</h2><p>${para}</p>`).join("")}
+ <a class="under" href="${demoUrl(s, "services")}">${e.finder}</a></article>`;
+  const prepare = `<section class="in section prepare">
+ <div><div class="eyeline">What to expect</div><h2>${s.id === "homecare" ? "Your first clean" : restaurant ? "An evening with us" : "Your first visit"}</h2></div>
+ <ol>${e.arrival.map((item) => `<li>${item}</li>`).join("")}</ol></section>`;
+  const feature = `<section class="in section spotlight"><div>${image(s.gallery[3])}</div><div>
+ <div class="eyeline">About ${s.name}</div><h2>${e.story}</h2>
+ <p>${e.origin}</p><a class="under" href="${demoUrl(s, "about")}">More about us</a>
+ </div></section>`;
+  const teaser = `<aside class="journal-teaser"><div class="in"><span class="eyeline">From the journal</span><a href="${demoUrl(s, "journal")}">${e.journal}</a></div></aside>`;
+  const body = {
+    home:
+      menu
+        .replace(
+          '<button class="d-btn" data-book>',
+          `<div class="menu-links"><a class="under" href="${demoUrl(s, "services")}">${e.finder}</a><button class="d-btn" data-book>`,
+        )
+        .replace("</button></section>", "</button></div></section>") +
+      feature +
+      gallery +
+      reviews +
+      faq +
+      teaser +
+      locationBlock,
+    about: story + gallery + reviews + teaser,
+    services: finder + menu + faq,
+    journal: journal + gallery,
+    visit: prepare + faq + locationBlock,
+  }[page];
+  const ctaTitle = {
+    barber: "Find your chair.",
+    nails: "Choose a little time for you.",
+    restaurant: "A table for two?",
+    homecare: "Get a price for your home.",
+    clinic: "Find a time that works.",
+    dog: "Ready for a fresh trim?",
+    spa: "Begin with a quiet moment.",
+  }[s.id];
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>${title} · ${s.name} · ${s.category} demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore ${s.name}, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ ${s.id === "barber" || s.id === "nails" || s.id === "spa" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo ${s.id}" data-site="${s.id}">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo">${sites.map((o) => `<option value="${o.id}.html" ${s === o ? "selected" : ""}>${o.category}</option>`).join("")}</select>
+ <a href="demos.html?example=${s.id}#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example">${navigation(s, page)}</div>
+ ${page === "home" ? `<div class="example" id="start">${hero(s)}</div>` : banner}
+ ${body}
+ <section class="closing section"><div class="in"><div class="eyeline">${s.name}</div><h2>${ctaTitle}</h2>
+ ${bookButton(s)}<a href="${demoUrl(s, "visit")}#visit" class="under">${s.id === "homecare" ? "Hours & service area" : "Hours & directions"}</a></div></section>
  </main>
- <footer><div class="in"><div><strong>${s.name}</strong><p>A fictional website by Clute Devs. All reviews and bookings are examples.</p></div><a href="demos.html" class="under">See all demos</a></div></footer>
+ <footer><div class="in">
+ <div><strong>${s.name}</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="${demoUrl(s)}">Home</a><a href="${demoUrl(s, "about")}">About us</a><a href="${demoUrl(s, "journal")}">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="${demoUrl(s, "services")}">${menuName(s)}</a><a href="${demoUrl(s)}#gallery">Gallery</a><a href="${demoUrl(s)}#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="${demoUrl(s, "visit")}">Contact</a><a href="${demoUrl(s, "visit")}#questions">FAQ</a><button data-book>${s.cta}</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
  ${choices(s)}
  <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
  <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>

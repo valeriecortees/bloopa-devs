@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Journal · Solenne Skin House · Day spas demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Solenne Skin House, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo spa" data-site="spa">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" selected>Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=spa#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example"><div class="d-head"><a href="spa.html" class="d-logo">Solenne <i>Skin House</i></a>
+ <div class="d-links"><a href="spa-about.html" >About</a><a href="spa-services.html" >Treatments</a><a href="spa.html#gallery" >Gallery</a><a href="spa-journal.html" aria-current="page">Journal</a><a href="spa-visit.html" >Contact</a></div><button data-book class="d-btn">Book a visit</button></div>
+ <nav aria-label="Solenne Skin House" class="d-mobile"><a href="spa-about.html" >About</a><a href="spa-services.html" >Treatments</a><a href="spa.html#gallery" >Gallery</a><a href="spa-journal.html" aria-current="page">Journal</a><a href="spa-visit.html" >Contact</a></nav></div>
+ <div class="story-hero">
+ <img src="assets/spa3738349.webp" alt="A gentle facial massage in progress" >
+ <div class="in"><div class="crumbs"><a href="spa.html">Home</a> / Journal</div><h1>Making a facial feel like your time</h1></div>
+ </div>
+ <article class="section in reading"><div class="eyeline">Solenne Skin House · Journal</div>
+ <h2>Tell us about your day</h2><p>If you’re coming from work, say whether you need to be out the door at a certain time. We can point you toward a short reset or leave a little room to slow down.</p><h2>Pick the soundtrack</h2><p>Instrumental music, nature sounds or silence all work. Choose a room preference when you book, then change your mind when you get here if you like.</p><h2>Choose when to talk</h2><p>Ask questions during your opening check-in or save them until the end. We’ll always pause to explain the next step and make sure you’re comfortable.</p>
+ <a class="under" href="spa-services.html">Which treatment suits your day?</a></article><section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>In the treatment room</h2>
+ <div class="photos"><button data-pic="0" aria-label="Enlarge photo of a guest resting on a sunlit treatment bed"><img src="assets/spa3757942.webp" alt="A guest resting on a sunlit treatment bed" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of a gentle facial massage in progress"><img src="assets/spa3738349.webp" alt="A gentle facial massage in progress" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of a face mask being removed with soft cotton pads"><img src="assets/spa3985329.webp" alt="A face mask being removed with soft cotton pads" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of an esthetician applying a facial mask with a brush"><img src="assets/spa3985333.webp" alt="An esthetician applying a facial mask with a brush" loading="lazy"></button></div></div></section>
+ <section class="closing section"><div class="in"><div class="eyeline">Solenne Skin House</div><h2>Begin with a quiet moment.</h2>
+ <button data-book class="d-btn">Book a visit</button><a href="spa-visit.html#visit" class="under">Hours & directions</a></div></section>
+ </main>
+ <footer><div class="in">
+ <div><strong>Solenne Skin House</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="spa.html">Home</a><a href="spa-about.html">About us</a><a href="spa-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="spa-services.html">Treatments</a><a href="spa.html#gallery">Gallery</a><a href="spa.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="spa-visit.html">Contact</a><a href="spa-visit.html#questions">FAQ</a><button data-book>Book a visit</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Solenne Skin House</div>
+ <h2 id="book-title" tabindex="-1">Book a visit</h2>
+ <form id="plan" method="dialog">
+ <label>Service<select name="service"><option value="0" data-cost="35" data-duration="25">First consultation · $35</option><option value="1" data-cost="125" data-duration="60">The signature · $125</option><option value="2" data-cost="78" data-duration="35">The little reset · $78</option><option value="3" data-cost="165" data-duration="90">The slow ritual · $165</option><option value="4" data-cost="230" data-duration="60">Two quiet mornings · $230</option><option value="5" data-cost="210" data-duration="35">Three little resets · $210</option></select></label>
+ <label id="variation">Room preference<select name="variant"><option >Soft instrumental music</option><option >Quiet room</option><option >Nature sounds</option></select></label>
+
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=spa#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>What should I bring?</option><option>How do packages work?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[[10,16],null,[10,18],[10,18],[10,19],[10,19],[9,17]]</script>
+ </body></html>

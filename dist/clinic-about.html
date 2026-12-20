@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>About us · Cove Family Health · Medical clinics demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Cove Family Health, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo clinic" data-site="clinic">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" selected>Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=clinic#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example"><div class="d-head"><a href="clinic.html" class="d-logo"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M11 1h10v10h10v10H21v10H11V21H1V11h10Z"/></svg>Cove <i>Family Health</i></a>
+ <div class="d-links"><a href="clinic-about.html" aria-current="page">About</a><a href="clinic-services.html" >Visits</a><a href="clinic.html#gallery" >Gallery</a><a href="clinic-journal.html" >Journal</a><a href="clinic-visit.html" >Contact</a></div><button data-book class="d-btn">Find a visit</button></div>
+ <nav aria-label="Cove Family Health" class="d-mobile"><a href="clinic-about.html" aria-current="page">About</a><a href="clinic-services.html" >Visits</a><a href="clinic.html#gallery" >Gallery</a><a href="clinic-journal.html" >Journal</a><a href="clinic-visit.html" >Contact</a></nav></div>
+ <div class="story-hero">
+ <img src="assets/team.webp" alt="A clinician in blue scrubs with a stethoscope" >
+ <div class="in"><div class="crumbs"><a href="clinic.html">Home</a> / About us</div><h1>One place for a family’s everyday care.</h1></div>
+ </div>
+ <section class="in section story">
+ <div><div class="eyeline">Our story</div><h2>Cove Family Health</h2><p>Cove was designed around a familiar problem. A parent needs a school form, a grandparent has a follow-up and everyone wants to know what the visit will cost. Our front desk helps each person find the right appointment.</p>
+ <h3>How the team works</h3><p>The front desk helps with scheduling and coverage questions. A medical assistant prepares the visit. Your clinician reviews your questions and discusses next steps with you.</p>
+ <a class="under" href="clinic-services.html">Which visit are you planning?</a></div><img src="assets/clinic.webp" alt="Bright reception desk at a medical office" loading="lazy"></section><section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>At the clinic</h2>
+ <div class="photos"><button data-pic="0" aria-label="Enlarge photo of bright reception desk at a medical office"><img src="assets/clinic.webp" alt="Bright reception desk at a medical office" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of a smiling clinician outside a medical office"><img src="assets/staff.webp" alt="A smiling clinician outside a medical office" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of a clinician in blue scrubs with a stethoscope"><img src="assets/team.webp" alt="A clinician in blue scrubs with a stethoscope" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of a physician talking through an image with a patient"><img src="assets/health.webp" alt="A physician talking through an image with a patient" loading="lazy"></button></div></div></section><section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
+ <div class="quotes"><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“The office sent clear directions ahead of time, and the person at the desk helped us find the right forms.”</blockquote><figcaption>Riley S.<small>New patient visit</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I could compare office and video times without having to make a phone call during work.”</blockquote><figcaption>Alex B.<small>Video appointment</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“There was a little space to park the stroller, and we had time to ask our questions before heading home.”</blockquote><figcaption>Jordan H.<small>Well-child visit</small></figcaption></figure></div></section><aside class="journal-teaser"><div class="in"><span class="eyeline">From the journal</span><a href="clinic-journal.html">A simpler check-in for your first visit</a></div></aside>
+ <section class="closing section"><div class="in"><div class="eyeline">Cove Family Health</div><h2>Find a time that works.</h2>
+ <button data-book class="d-btn">Find a visit</button><a href="clinic-visit.html#visit" class="under">Hours & directions</a></div></section>
+ </main>
+ <footer><div class="in">
+ <div><strong>Cove Family Health</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="clinic.html">Home</a><a href="clinic-about.html">About us</a><a href="clinic-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="clinic-services.html">Visits</a><a href="clinic.html#gallery">Gallery</a><a href="clinic.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="clinic-visit.html">Contact</a><a href="clinic-visit.html#questions">FAQ</a><button data-book>Find a visit</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Cove Family Health</div>
+ <h2 id="book-title" tabindex="-1">Find a visit</h2>
+ <form id="plan" method="dialog">
+ <label>Visit type<select name="service"><option value="0" data-cost="165" data-duration="45">New patient visit · $165</option><option value="1" data-cost="95" data-duration="20">Routine follow-up · $95</option><option value="2" data-cost="80" data-duration="20">Video appointment · $80</option><option value="3" data-cost="175" data-duration="40">Annual physical · $175</option><option value="4" data-cost="140" data-duration="35">Well-child visit · $140</option><option value="5" data-cost="65" data-duration="20">Sports physical · $65</option></select></label>
+ <label id="variation">Payment preference<select name="variant"><option >Self-pay estimate</option><option >Check insurance first</option></select></label>
+
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=clinic#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>How would I check coverage?</option><option>What should I bring to a visit?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[null,[8,17],[8,17],[8,17],[8,17],[8,17],[9,13]]</script>
+ </body></html>

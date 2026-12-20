@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Contact · Hearth & Vine · Restaurants demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Hearth & Vine, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo restaurant" data-site="restaurant">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" selected>Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=restaurant#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example"><div class="d-head"><a href="restaurant.html" class="d-logo">Hearth &amp; Vine</a>
+ <div class="d-links"><a href="restaurant-about.html" >About</a><a href="restaurant-services.html" >Menu</a><a href="restaurant.html#gallery" >Gallery</a><a href="restaurant-journal.html" >Journal</a><a href="restaurant-visit.html" aria-current="page">Contact</a></div><button data-book class="d-btn">Reserve a table</button></div>
+ <nav aria-label="Hearth & Vine" class="d-mobile"><a href="restaurant-about.html" >About</a><a href="restaurant-services.html" >Menu</a><a href="restaurant.html#gallery" >Gallery</a><a href="restaurant-journal.html" >Journal</a><a href="restaurant-visit.html" aria-current="page">Contact</a></nav></div>
+ <div class="story-hero">
+ <img src="assets/pasta.webp" alt="Pasta with pesto and fresh cherry tomatoes" >
+ <div class="in"><div class="crumbs"><a href="restaurant.html">Home</a> / Contact</div><h1>Join us for dinner.</h1></div>
+ </div>
+ <section class="in section prepare">
+ <div><div class="eyeline">What to expect</div><h2>An evening with us</h2></div>
+ <ol><li>Choose the terrace or the dining room for up to six guests.</li><li>Check in at the host stand. Let your server know about any allergies before ordering.</li><li>Allow around 90 minutes for dinner. Contact us for a larger gathering.</li></ol></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Can we sit outside?</summary><p>Choose the terrace when you reserve. Outdoor seating is subject to weather and availability.</p></details><details><summary>Do you take larger groups?</summary><p>The online calendar seats up to six. Use the private dining inquiry for larger groups.</p></details><details><summary>Can you accommodate allergies?</summary><p>Let the team know about allergies before ordering. The kitchen handles common allergens in a shared space.</p></details></div></section><section class="section visit" id="visit"><div class="in location"><div>
+ <div class="eyeline">Visit us</div><h2>Temecula Valley</h2>
+ <p>In the wine country district, with a gravel parking lot beside the terrace. The dining room entrance is step-free.</p>
+ <a href="https://www.google.com/maps/search/?api=1&query=Temecula%20Valley%2C%20Temecula%2C%20CA" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
+ <div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>4 pm – 9 pm</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>5 pm – 9 pm</dd></div><div><dt>Wednesday</dt><dd>5 pm – 9 pm</dd></div><div><dt>Thursday</dt><dd>5 pm – 9 pm</dd></div><div><dt>Friday</dt><dd>5 pm – 10 pm</dd></div><div><dt>Saturday</dt><dd>4 pm – 10 pm</dd></div></dl></div>
+ <div><h3>Private dining inquiry</h3><p>For parties of seven or more, ask about our private dining room.</p>
+ <button class="d-btn" data-book>Reserve a table</button><button class="under" id="ask">Try an inquiry</button></div>
+ </div></section>
+ <section class="closing section"><div class="in"><div class="eyeline">Hearth & Vine</div><h2>A table for two?</h2>
+ <button data-book class="d-btn">Reserve a table</button><a href="restaurant-visit.html#visit" class="under">Hours & directions</a></div></section>
+ </main>
+ <footer><div class="in">
+ <div><strong>Hearth & Vine</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="restaurant.html">Home</a><a href="restaurant-about.html">About us</a><a href="restaurant-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="restaurant-services.html">Menu</a><a href="restaurant.html#gallery">Gallery</a><a href="restaurant.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="restaurant-visit.html">Contact</a><a href="restaurant-visit.html#questions">FAQ</a><button data-book>Reserve a table</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Hearth & Vine</div>
+ <h2 id="book-title" tabindex="-1">Reserve a table</h2>
+ <form id="plan" method="dialog">
+ <label>Seating area<select name="service"><option>Dining room</option><option>Terrace</option></select></label>
+ <label id="variation">Party size<select name="variant"><option >1 guest</option><option selected>2 guests</option><option >3 guests</option><option >4 guests</option><option >5 guests</option><option >6 guests</option></select></label>
+
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=restaurant#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Private dining inquiry</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Can I reserve a room for 12?</option><option>Do you take larger groups?</option><option>Can you accommodate allergies?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[[16,21],null,[17,21],[17,21],[17,21],[17,22],[16,22]]</script>
+ </body></html>

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Pricing · Clute Devs</title>
- <meta name="description" content="Pricing · Clute Devs. Work directly with Val and Roice on an affordable website for your business. Try interactive demos, compare estimates, and request a free preview.">
+ <meta name="description" content="Pricing · Clute Devs. Work directly with Val and Roice on an affordable website for your business. See a free homepage preview and compare one-time builds and monthly care.">
  <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/wave.svg">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">
@@ -30,7 +30,7 @@
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="./"><img width="39" height="29" src="assets/wave.svg" alt="">Clute Devs</a>
-<nav id="navigation" aria-label="Main"><a href="demos.html" >Demos</a><a href="services.html" >Services</a><a href="process.html" >How it works</a><a href="pricing.html" aria-current="page">Pricing</a><a href="about.html" >About</a><a href="faq.html" >FAQ</a></nav>
+<nav id="navigation" aria-label="Main"><a href="services.html" >Services</a><a href="process.html" >How it works</a><a href="pricing.html" aria-current="page">Pricing</a><a href="demos.html" >Demos</a><a href="about.html" >About</a><a href="faq.html" >FAQ</a></nav>
 <button class="btn book" data-intent="Call"><svg aria-hidden="true" class="icon"><use href="#cal"/></svg>Book a call</button>
 <button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span></span><span></span></button>
 </div></header>
@@ -38,8 +38,8 @@
   <div class="kicker">Pricing</div>
   <h1>What will your website cost?</h1>
   <p>
-    We handle everything from the first draft to launch. These are one-time estimates in USD. You’ll see the
-    full quote before you commit.
+    Choose a one-time build, with an optional <a href="#care">monthly subscription</a> for ongoing care.
+    Prices are estimates in USD. We’ll confirm the scope and cost with you before work begins.
   </p>
   <div class="columns plans">
     <article>
@@ -88,6 +88,22 @@
       <button class="btn outline" data-intent="Pro">Ask about Pro</button>
     </article>
   </div>
+  <section class="care" id="care">
+    <div>
+      <div class="kicker">Optional subscription</div>
+      <h3>Monthly site care</h3>
+      <p>
+        We’ll host your site, back it up, fix technical issues and make small edits like new hours, photos or
+        prices. Prefer to manage it yourself? We’ll show you how at handoff.
+      </p>
+    </div>
+    <div class="care-quote">
+      <div><b>$99</b> / month</div>
+      <small>Estimated per website</small>
+      <button class="btn" data-intent="monthly site care">Ask about monthly care</button>
+    </div>
+    <img src="assets/clute.svg" class="care-friend" alt="" />
+  </section>
   <div class="costs">
     <details>
       <summary>Where does the project budget go?</summary>
@@ -173,9 +189,6 @@
       </p>
     </details>
   </div>
-  <p class="care">
-    <b>Optional site care · Estimated $99/month</b> for hosting, backups, technical support and small edits.
-  </p>
 </section>
 <section class="block wrap divide faq" id="faq">
   <div>
@@ -215,8 +228,9 @@
     <details>
       <summary>Who owns the site? Is monthly care required?</summary>
       <p>
-        Care is optional. Before work begins, we’ll agree in writing on ownership, hosting access, third-party
-        licenses, handoff, and how you can make changes after launch.
+        The <a href="pricing.html#care">monthly care subscription</a> is optional. Before work begins, we’ll
+        agree in writing on ownership, hosting access, third-party licenses, handoff, and how you can make
+        changes after launch.
       </p>
     </details>
   </div>
@@ -256,7 +270,8 @@
       <div>
         <h3>Clute Devs</h3>
         <a href="about.html">About us</a><a href="services.html">Services</a
-        ><a href="process.html">How it works</a><a href="pricing.html">Pricing</a>
+        ><a href="process.html">How it works</a><a href="pricing.html">Pricing</a
+        ><a href="pricing.html#care">Monthly care</a>
       </div>
       <div>
         <h3>Explore</h3>
@@ -279,6 +294,7 @@
       ><span>Made with <span aria-hidden="true">♥</span> in Southern California</span>
     </div>
   </div>
+  <img class="hill-friend" src="assets/clute.svg" alt="" />
   <svg class="hills" viewBox="0 0 1400 180" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <linearGradient id="far" x2="1" y2=".1">
@@ -307,8 +323,8 @@
   <h3>Hi, I’m Clute!</h3>
   <p>I’m your site guide. What can I help you find?</p>
   <button data-intent="Preview">Get a free preview</button><a href="pricing.html">Compare prices</a
-  ><a href="demos.html">Try the demos</a><button data-intent="Call">Book a call</button
-  ><a href="faq.html#beta">What’s coming in the beta?</a>
+  ><a href="services.html">Explore services</a><button data-intent="Call">Book a call</button
+  ><a href="faq.html#beta">Preview Clute’s dashboard</a>
 </aside>
 <dialog aria-labelledby="dialog-title" data-lenis-prevent>
   <button class="close" aria-label="Close dialog">×</button>
@@ -490,7 +506,9 @@ document.querySelectorAll("[data-intent]").forEach(
           ? "Anything we should know? (optional)"
           : intent === "the Clute beta"
             ? "What would you like Clute to help with? (optional)"
-            : "What should customers be able to do on your site? (optional)";
+            : intent === "monthly site care"
+              ? "What updates do you need most often? (optional)"
+              : "What should customers be able to do on your site? (optional)";
       fields.notes.required = question;
       dialog.showModal();
       edit();
@@ -693,4 +711,154 @@ function mountJourney(root) {
   }
 }
 if ($(".pathway")) mountJourney($(".pathway"));
+
+// Rotate just one site at a time. Manual navigation hands timing to the reader.
+function setupShowcase(root) {
+  const track = root.querySelector(".reel-track");
+  const slides = Array.from(track.children);
+  const caption = root.querySelector(".reel-caption");
+  const picks = Array.from(root.querySelectorAll("[data-slide]"));
+  const play = root.querySelector(".playback");
+  const frame = root.querySelector(".browser-frame");
+  let current = 0,
+    paused = reduced.matches,
+    inside = false,
+    visible = true,
+    timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 5300);
+  }
+  function pause(next) {
+    paused = next;
+    play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    play.querySelector("path").setAttribute("d", paused ? "M7 5l11 7-11 7Z" : "M8 5v14M16 5v14");
+    caption.setAttribute("aria-live", paused ? "polite" : "off");
+    schedule();
+  }
+  function show(index, manual = false) {
+    if (manual) pause(true);
+    const last = current;
+    current = (index + slides.length) % slides.length;
+    // Wrap with a single slide transition instead of rewinding the entire strip.
+    for (const [i, slide] of slides.entries()) {
+      slide.inert = i !== current;
+      picks[i].setAttribute("aria-pressed", String(i === current));
+      caption.children[i].hidden = i !== current;
+    }
+    if (current !== last) {
+      const direction = index < last ? -1 : 1;
+      for (const [i, slide] of slides.entries()) {
+        for (const anim of slide.getAnimations?.() || []) anim.cancel();
+        slide.style.visibility = i === current ? "visible" : "hidden";
+        if (!reduced.matches && (i === current || i === last) && slide.animate) {
+          slide.animate(
+            [
+              {
+                transform: "translateX(" + (i === current ? direction * 100 : 0) + "%)",
+                visibility: "visible",
+              },
+              {
+                transform: "translateX(" + (i === current ? 0 : -direction * 100) + "%)",
+                visibility: "visible",
+              },
+            ],
+            { duration: 660, easing: "cubic-bezier(.2,.74,.19,1)" },
+          );
+        }
+      }
+    }
+    schedule();
+  }
+  play.onclick = () => pause(!paused);
+  for (const button of root.querySelectorAll("[data-dir]"))
+    button.onclick = () => show(current + Number(button.dataset.dir), true);
+  picks.forEach((button, i) => (button.onclick = () => show(i, true)));
+  frame.addEventListener("mouseenter", () => {
+    inside = true;
+    schedule();
+  });
+  frame.addEventListener("mouseleave", () => {
+    inside = false;
+    schedule();
+  });
+  root.addEventListener("focusin", (e) => {
+    if (e.target !== play && e.target.matches(":focus-visible")) pause(true);
+  });
+  root.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    show(current + (e.key === "ArrowRight" ? 1 : -1), true);
+    picks[current].focus({ preventScroll: true });
+  });
+  let origin;
+  frame.addEventListener(
+    "touchstart",
+    (e) => {
+      origin = e.touches.length === 1 ? e.touches[0] : null;
+      inside = true;
+      schedule();
+    },
+    { passive: true },
+  );
+  function endSwipe(e) {
+    if (origin && e.type === "touchend") {
+      const x = origin.clientX - e.changedTouches[0].clientX,
+        y = origin.clientY - e.changedTouches[0].clientY;
+      if (Math.abs(x) > 38 && Math.abs(x) > Math.abs(y) * 1.3) show(current + Math.sign(x), true);
+    }
+    inside = false;
+    origin = null;
+    schedule();
+  }
+  frame.addEventListener("touchend", endSwipe, { passive: true });
+  frame.addEventListener("touchcancel", endSwipe, { passive: true });
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) pause(true);
+  });
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(frame);
+  pause(paused);
+}
+if ($(".showcase")) setupShowcase($(".showcase"));
+
+const drafts = {
+  hours: [
+    "We’re staying open until 8 on Fridays.",
+    "I’ve drafted new hours for your contact page.",
+    "Friday · 9 am – 8 pm",
+  ],
+  menu: [
+    "Add a $5 iced matcha to our drinks.",
+    "I’ve added it to a draft of the drinks menu.",
+    "Iced matcha · $5",
+  ],
+  notice: [
+    "Let people know we’re closed on July 4.",
+    "I’ve drafted a notice for the top of your site.",
+    "We’ll be closed on July 4.",
+  ],
+};
+for (const pick of document.querySelectorAll("[data-draft]")) {
+  pick.onclick = () => {
+    const [request, reply, draft] = drafts[pick.dataset.draft];
+    for (const other of document.querySelectorAll("[data-draft]"))
+      other.setAttribute("aria-pressed", String(other === pick));
+    $(".sample-chat").textContent = request;
+    $(".sample-reply span").textContent = reply;
+    $(".sample-draft span").textContent = draft;
+    if (!reduced.matches)
+      $(".dash-example").animate?.(
+        [
+          { opacity: 0.3, transform: "translateY(7px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 340 },
+      );
+  };
+}
 </script></body></html>

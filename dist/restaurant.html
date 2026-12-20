@@ -1,19 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Hearth & Vine · Restaurants demo by Clute Devs</title>
- <meta name="robots" content="noindex"><meta name="description" content="Explore Hearth & Vine, a fictional restaurants demo by Clute Devs.">
+ <title>Home · Hearth & Vine · Restaurants demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Hearth & Vine, a fictional business website built by Clute Devs.">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
  <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
  <body class="demo restaurant" data-site="restaurant">
  <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
- <select id="switcher" aria-label="Choose a website demo"><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" selected>Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" selected>Restaurants</option><option value="homecare.html" >Home services</option></select>
  <a href="demos.html?example=restaurant#preview">Free preview</a></header>
  <main>
+ <div class="site-nav example"><div class="d-head"><a href="restaurant.html" class="d-logo">Hearth &amp; Vine</a>
+ <div class="d-links"><a href="restaurant-about.html" >About</a><a href="restaurant-services.html" >Menu</a><a href="restaurant.html#gallery" >Gallery</a><a href="restaurant-journal.html" >Journal</a><a href="restaurant-visit.html" >Contact</a></div><button data-book class="d-btn">Reserve a table</button></div>
+ <nav aria-label="Hearth & Vine" class="d-mobile"><a href="restaurant-about.html" >About</a><a href="restaurant-services.html" >Menu</a><a href="restaurant.html#gallery" >Gallery</a><a href="restaurant-journal.html" >Journal</a><a href="restaurant-visit.html" >Contact</a></nav></div>
  <div class="example" id="start"><div class="d-hero">
- <div class="d-head">
- <a class="d-logo" href="#start">Hearth &amp; Vine</a>
- <div class="d-links"><a class="" href="#menu">Menu</a><a class="" href="#gallery">Gallery</a><a class="" href="#reviews">Reviews</a><a class="" href="#visit">Visit</a></div><button data-book class="d-btn">Reserve a table</button></div>
- <nav aria-label="Hearth & Vine" class="d-mobile"><a class="" href="#menu">Menu</a><a class="" href="#gallery">Gallery</a><a class="" href="#reviews">Reviews</a><a class="" href="#visit">Visit</a></nav>
+
  <div class="d-stage">
  <div class="d-copy">
  <div class="d-eyebrow">Wine country kitchen</div>
@@ -28,24 +28,23 @@
  <div class="eyeline">Hearth & Vine</div>
  <h2>Dinner menu</h2><p class="subtext">Our kitchen follows the season. Ask your server about ingredients and allergies before ordering.</p>
  <div class="courses"><button data-course="All" aria-pressed="true">All</button><button data-course="Starters" aria-pressed="false">Starters</button><button data-course="Mains" aria-pressed="false">Mains</button><button data-course="Dessert" aria-pressed="false">Dessert</button><button data-course="Drinks" aria-pressed="false">Drinks</button></div>
- <div class="options"><article data-type="Starters"><div><h3>Whipped ricotta</h3><strong>$14</strong></div><p>Rosemary focaccia, lemon zest, and a drizzle of local honey.</p>
- <small>Starters</small></article><article data-type="Starters"><div><h3>Little gems</h3><strong>$16</strong></div><p>Chilled lettuce, sourdough crumbs, shaved pecorino, and anchovy dressing.</p>
- <small>Starters</small></article><article data-type="Starters"><div><h3>Hearth flatbread</h3><strong>$18</strong></div><p>Roasted mushrooms, smoked mozzarella, thyme, and garlic oil.</p>
- <small>Starters</small></article><article data-type="Mains"><div><h3>Basil pesto fusilli</h3><strong>$26</strong></div><p>Fresh basil, cherry tomatoes, pine nuts, and aged parmesan.</p>
- <small>Mains</small></article><article data-type="Mains"><div><h3>Oak-grilled strip</h3><strong>$42</strong></div><p>A 10 oz cut with fingerling potatoes, charred onions, and red wine jus.</p>
- <small>Mains</small></article><article data-type="Mains"><div><h3>Surf & turf</h3><strong>$64</strong></div><p>Grilled steak, buttered lobster tail, garden vegetables, and lemon.</p>
- <small>Mains</small></article><article data-type="Dessert"><div><h3>Olive oil cake</h3><strong>$12</strong></div><p>Blood orange, crème fraîche, and sea salt.</p>
- <small>Dessert</small></article><article data-type="Dessert"><div><h3>Dark chocolate tart</h3><strong>$13</strong></div><p>Roasted hazelnuts, coffee caramel, and vanilla cream.</p>
- <small>Dessert</small></article><article data-type="Drinks"><div><h3>Orchard spritz</h3><strong>$10</strong></div><p>Pear, rosemary, and sparkling water. Alcohol-free.</p>
- <small>Drinks</small></article><article data-type="Drinks"><div><h3>Valley red</h3><strong>$15</strong></div><p>A rotating Temecula Valley red, served by the glass.</p>
+ <div class="options"><article data-type="Starters"><div><h3>Whipped ricotta</h3><strong>14</strong></div><p>Rosemary focaccia, lemon zest, and a drizzle of local honey.</p>
+ <small>Starters</small></article><article data-type="Starters"><div><h3>Little gems</h3><strong>16</strong></div><p>Chilled lettuce, sourdough crumbs, shaved pecorino, and anchovy dressing.</p>
+ <small>Starters</small></article><article data-type="Starters"><div><h3>Hearth flatbread</h3><strong>18</strong></div><p>Roasted mushrooms, smoked mozzarella, thyme, and garlic oil.</p>
+ <small>Starters</small></article><article data-type="Mains"><div><h3>Basil pesto fusilli</h3><strong>26</strong></div><p>Fresh basil, cherry tomatoes, pine nuts, and aged parmesan.</p>
+ <small>Mains</small></article><article data-type="Mains"><div><h3>Oak-grilled strip</h3><strong>42</strong></div><p>A 10 oz cut with fingerling potatoes, charred onions, and red wine jus.</p>
+ <small>Mains</small></article><article data-type="Mains"><div><h3>Surf & turf</h3><strong>64</strong></div><p>Grilled steak, buttered lobster tail, garden vegetables, and lemon.</p>
+ <small>Mains</small></article><article data-type="Dessert"><div><h3>Olive oil cake</h3><strong>12</strong></div><p>Blood orange, crème fraîche, and sea salt.</p>
+ <small>Dessert</small></article><article data-type="Dessert"><div><h3>Dark chocolate tart</h3><strong>13</strong></div><p>Roasted hazelnuts, coffee caramel, and vanilla cream.</p>
+ <small>Dessert</small></article><article data-type="Drinks"><div><h3>Orchard spritz</h3><strong>10</strong></div><p>Pear, rosemary, and sparkling water. Alcohol-free.</p>
+ <small>Drinks</small></article><article data-type="Drinks"><div><h3>Valley red</h3><strong>15</strong></div><p>A rotating Temecula Valley red, served by the glass.</p>
  <small>Drinks</small></article></div>
- <button class="d-btn" data-book>Reserve a table</button></section>
- <section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>Around the table</h2>
- <div class="photos"><button data-pic="0" aria-label="Enlarge photo of pasta with pesto and fresh cherry tomatoes"><img src="assets/pasta.webp" alt="Pasta with pesto and fresh cherry tomatoes" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of three colorful drinks ready to serve at the bar"><img src="assets/drink.webp" alt="Three colorful drinks ready to serve at the bar" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of warm lights over tables in the dining room"><img src="assets/restaurant.webp" alt="Warm lights over tables in the dining room" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of wood-fired steak served with lobster and grilled vegetables"><img src="assets/plate.webp" alt="Wood-fired steak served with lobster and grilled vegetables" loading="lazy"></button></div></div></section>
- <section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
- <div class="quotes"><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“We split the flatbread and the pesto pasta on the terrace. Our server timed the next course for just after sunset.”</blockquote><figcaption>Cam P.<small>Dinner for two</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“Our table of six shared almost every starter. The whipped ricotta was the one we went back for.”</blockquote><figcaption>Jules F.<small>Birthday dinner</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I came for the steak and stayed for the olive oil cake. The corner tables are lovely for catching up.”</blockquote><figcaption>Drew K.<small>Dining room</small></figcaption></figure></div></section>
- <section class="in section questions"><h2>Good to know</h2><div><details><summary>Can we sit outside?</summary><p>Choose the terrace when you reserve. Outdoor seating is subject to weather and availability.</p></details><details><summary>Do you take larger groups?</summary><p>The online calendar seats up to six. Use the private dining inquiry for larger groups.</p></details><details><summary>Can you accommodate allergies?</summary><p>Let the team know about allergies before ordering. The kitchen handles common allergens in a shared space.</p></details></div></section>
- <section class="section visit" id="visit"><div class="in location"><div>
+ <div class="menu-links"><a class="under" href="restaurant-services.html">Where would you like to sit?</a><button class="d-btn" data-book>Reserve a table</button></div></section><section class="in section spotlight"><div><img src="assets/restaurant.webp" alt="Warm lights over tables in the dining room" loading="lazy"></div><div>
+ <div class="eyeline">About Hearth & Vine</div><h2>Dinner begins at the wood fire.</h2>
+ <p>We built the dining room around an open hearth so you can watch the first flatbread go in and the last embers settle. The menu changes with the produce our neighbors bring up the valley.</p><a class="under" href="restaurant-about.html">More about us</a>
+ </div></section><section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>Around the table</h2>
+ <div class="photos"><button data-pic="0" aria-label="Enlarge photo of pasta with pesto and fresh cherry tomatoes"><img src="assets/pasta.webp" alt="Pasta with pesto and fresh cherry tomatoes" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of three colorful drinks ready to serve at the bar"><img src="assets/drink.webp" alt="Three colorful drinks ready to serve at the bar" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of warm lights over tables in the dining room"><img src="assets/restaurant.webp" alt="Warm lights over tables in the dining room" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of wood-fired steak served with lobster and grilled vegetables"><img src="assets/plate.webp" alt="Wood-fired steak served with lobster and grilled vegetables" loading="lazy"></button></div></div></section><section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
+ <div class="quotes"><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“We split the flatbread and the pesto pasta on the terrace. Our server timed the next course for just after sunset.”</blockquote><figcaption>Cam P.<small>Dinner for two</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“Our table of six shared almost every starter. The whipped ricotta was the one we went back for.”</blockquote><figcaption>Jules F.<small>Birthday dinner</small></figcaption></figure><figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“I came for the steak and stayed for the olive oil cake. The corner tables are lovely for catching up.”</blockquote><figcaption>Drew K.<small>Dining room</small></figcaption></figure></div></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Can we sit outside?</summary><p>Choose the terrace when you reserve. Outdoor seating is subject to weather and availability.</p></details><details><summary>Do you take larger groups?</summary><p>The online calendar seats up to six. Use the private dining inquiry for larger groups.</p></details><details><summary>Can you accommodate allergies?</summary><p>Let the team know about allergies before ordering. The kitchen handles common allergens in a shared space.</p></details></div></section><aside class="journal-teaser"><div class="in"><span class="eyeline">From the journal</span><a href="restaurant-journal.html">A dinner for two, from the first bite to the last</a></div></aside><section class="section visit" id="visit"><div class="in location"><div>
  <div class="eyeline">Visit us</div><h2>Temecula Valley</h2>
  <p>In the wine country district, with a gravel parking lot beside the terrace. The dining room entrance is step-free.</p>
  <a href="https://www.google.com/maps/search/?api=1&query=Temecula%20Valley%2C%20Temecula%2C%20CA" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
@@ -53,8 +52,15 @@
  <div><h3>Private dining inquiry</h3><p>For parties of seven or more, ask about our private dining room.</p>
  <button class="d-btn" data-book>Reserve a table</button><button class="under" id="ask">Try an inquiry</button></div>
  </div></section>
+ <section class="closing section"><div class="in"><div class="eyeline">Hearth & Vine</div><h2>A table for two?</h2>
+ <button data-book class="d-btn">Reserve a table</button><a href="restaurant-visit.html#visit" class="under">Hours & directions</a></div></section>
  </main>
- <footer><div class="in"><div><strong>Hearth & Vine</strong><p>A fictional website by Clute Devs. All reviews and bookings are examples.</p></div><a href="demos.html" class="under">See all demos</a></div></footer>
+ <footer><div class="in">
+ <div><strong>Hearth & Vine</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="restaurant.html">Home</a><a href="restaurant-about.html">About us</a><a href="restaurant-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="restaurant-services.html">Menu</a><a href="restaurant.html#gallery">Gallery</a><a href="restaurant.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="restaurant-visit.html">Contact</a><a href="restaurant-visit.html#questions">FAQ</a><button data-book>Reserve a table</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
  <dialog id="booking" aria-labelledby="book-title">
  <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Hearth & Vine</div>
  <h2 id="book-title" tabindex="-1">Reserve a table</h2>

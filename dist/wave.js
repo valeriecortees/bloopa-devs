@@ -121,9 +121,12 @@ export class SoftBody {
     const streamY = Math.tanh(this.flowY.speed / 850);
     const speed = Math.hypot(streamX, streamY);
     const squeeze = wet * (0.072 + speed * 0.042 + 0.019 * Math.sin(this.breath * 2.7));
-    const sx = 1 + 0.115 * press + squeeze - 0.008 * breath;
-    const sy = 1 - 0.236 * press - squeeze * 1.3 + 0.014 * breath;
-    const lift = 4 * breath - 7 * wake + 26 * press + 6 * wet * streamY;
+    // A small swell travels along the resting surface, ceding control to the pointer.
+    const idle = Math.max(0, 1 - wake);
+    const swell = idle * Math.sin(this.breath * 1.65);
+    const sx = 1 + 0.115 * press + squeeze - 0.016 * breath - 0.009 * swell;
+    const sy = 1 - 0.236 * press - squeeze * 1.3 + 0.026 * breath + 0.012 * swell;
+    const lift = 9 * breath + 3 * swell - 7 * wake + 26 * press + 6 * wet * streamY;
     for (const node of this.all) {
       const dx = node.ox - 270,
         dy = node.oy - 222;
@@ -138,7 +141,15 @@ export class SoftBody {
       const driftY = wet * (broad * 18 * streamY + 6 * gy + Math.sin(this.breath * 2.7 + dx * 0.02) * 4.2);
       const flex = node.weight * (this.held ? 1 : 0);
       // Separate targets for the crest, shoulders, base and eyes keep the wave continuous.
-      const tx = 270 + dx * (sx - dip) + driftX - tilt + gx * 8 + px * flex + this.x.value;
+      const tx =
+        270 +
+        dx * (sx - dip) +
+        driftX -
+        tilt +
+        gx * 8 +
+        px * flex +
+        this.x.value +
+        idle * Math.sin(this.breath * 1.35 + dy * 0.01) * 8;
       const ty =
         222 +
         dy * (sy - dip) +
@@ -148,7 +159,7 @@ export class SoftBody {
         py * flex +
         this.y.value +
         dx * (gx * 0.034 + this.scroll * 0.3) +
-        Math.sin(this.breath + dx * 0.014) * 2.5;
+        Math.sin(1.9 * this.breath + dx * 0.016) * (3.5 + 5 * idle);
       step(node.x, 270 + limit(tx - 270, 263), dt, 350, 18);
       step(node.y, 216 + limit(ty - 216, 207), dt, 380, 18);
     }

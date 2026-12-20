@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Services · Blush Nail Salon · Nail salons demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Blush Nail Salon, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo nails" data-site="nails">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" selected>Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=nails#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example"><div class="d-head"><a href="nails.html" class="d-logo">Blush <i>nail salon</i></a>
+ <div class="d-links"><a href="nails-about.html" >About</a><a href="nails-services.html" aria-current="page">Services</a><a href="nails.html#gallery" >Gallery</a><a href="nails-journal.html" >Journal</a><a href="nails-visit.html" >Contact</a></div><button data-book class="d-btn">Book a manicure</button></div>
+ <nav aria-label="Blush Nail Salon" class="d-mobile"><a href="nails-about.html" >About</a><a href="nails-services.html" aria-current="page">Services</a><a href="nails.html#gallery" >Gallery</a><a href="nails-journal.html" >Journal</a><a href="nails-visit.html" >Contact</a></nav></div>
+ <div class="story-hero">
+ <img src="assets/nails2.webp" alt="Pearlescent white nails against a knitted sleeve" >
+ <div class="in"><div class="crumbs"><a href="nails.html">Home</a> / Services</div><h1>Choose your finish.</h1></div>
+ </div>
+ <section class="finder"><div class="in section">
+ <div class="eyeline">Find a match</div>
+ <div class="courses" role="group" aria-label="Choose your finish."><button data-option="0" aria-pressed="true">Barely there</button><button data-option="1" aria-pressed="false">One color</button><button data-option="2" aria-pressed="false">Tiny accents</button><button data-option="3" aria-pressed="false">Art on every nail</button></div>
+ <div aria-live="polite"><div class="match" ><div>
+ <h2>The natural</h2><small>$32 · 35 minutes</small>
+ <p>Choose a clean buff or classic polish. Allow a little extra drying time for lacquer.</p></div><button data-book="0" class="d-btn">Book a manicure</button></div><div class="match" hidden><div>
+ <h2>Soft gel</h2><small>$48 · 50 minutes</small>
+ <p>Choose a single soft gel shade. Add 15 minutes for removal if you’re wearing soft gel already.</p></div><button data-book="1" class="d-btn">Book a manicure</button></div><div class="match" hidden><div>
+ <h2>Fine-line art</h2><small>$72 · 85 minutes</small>
+ <p>An accent on up to four nails leaves room for fine outlines, dots or a pattern from a favorite photo.</p></div><button data-book="3" class="d-btn">Book a manicure</button></div><div class="match" hidden><div>
+ <h2>The full set</h2><small>$92 · 110 minutes</small>
+ <p>Reserve the longest art session for ten tiny compositions. Bring a reference and we’ll plan the colors together.</p></div><button data-book="4" class="d-btn">Book a manicure</button></div></div></div></section><section id="menu" class="section in">
+ <div class="eyeline">Blush Nail Salon</div>
+ <h2>The service menu</h2><p class="subtext">Each manicure starts with shaping, gentle cuticle work, and a color consultation. Bring a photo or pick a look from our lookbook.</p>
+
+ <div class="options"><article data-type="35"><div><h3>The natural</h3><strong>32</strong></div><p>A hand massage and buffed shine or a single shade of classic lacquer.</p>
+ <div class="option-bottom"><small>35 minutes</small><button class="under" data-book="0" aria-label="Choose The natural">Choose</button></div></article><article data-type="50"><div><h3>Soft gel</h3><strong>48</strong></div><p>A thin soak-off gel in a single shade, finished with nourishing cuticle oil.</p>
+ <div class="option-bottom"><small>50 minutes</small><button class="under" data-book="1" aria-label="Choose Soft gel">Choose</button></div></article><article data-type="75"><div><h3>Sculpted overlay</h3><strong>64</strong></div><p>A layer of builder gel over your natural length, shaped and polished.</p>
+ <div class="option-bottom"><small>75 minutes</small><button class="under" data-book="2" aria-label="Choose Sculpted overlay">Choose</button></div></article><article data-type="85"><div><h3>Fine-line art</h3><strong>72</strong></div><p>A soft gel base with delicate accents on up to four nails.</p>
+ <div class="option-bottom"><small>85 minutes</small><button class="under" data-book="3" aria-label="Choose Fine-line art">Choose</button></div></article><article data-type="110"><div><h3>The full set</h3><strong>92</strong></div><p>An individual design across ten natural nails. We plan the palette together.</p>
+ <div class="option-bottom"><small>110 minutes</small><button class="under" data-book="4" aria-label="Choose The full set">Choose</button></div></article><article data-type="55"><div><h3>Classic pedicure</h3><strong>54</strong></div><p>A warm soak, exfoliation, massage, and your choice of regular polish.</p>
+ <div class="option-bottom"><small>55 minutes</small><button class="under" data-book="5" aria-label="Choose Classic pedicure">Choose</button></div></article></div>
+ <button class="d-btn" data-book>Book a manicure</button></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Should I book removal?</summary><p>Select removal if you arrive with soft gel. We don’t remove acrylics, hard gel, or dip powder.</p></details><details><summary>Do you offer extensions?</summary><p>We work on your natural length. An overlay adds structure while your nails grow.</p></details><details><summary>Can I bring an idea for nail art?</summary><p>Yes. Choose fine-line art for a few accents or a full set for detailed work across all ten nails.</p></details></div></section>
+ <section class="closing section"><div class="in"><div class="eyeline">Blush Nail Salon</div><h2>Choose a little time for you.</h2>
+ <button data-book class="d-btn">Book a manicure</button><a href="nails-visit.html#visit" class="under">Hours & directions</a></div></section>
+ </main>
+ <footer><div class="in">
+ <div><strong>Blush Nail Salon</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="nails.html">Home</a><a href="nails-about.html">About us</a><a href="nails-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="nails-services.html">Services</a><a href="nails.html#gallery">Gallery</a><a href="nails.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="nails-visit.html">Contact</a><a href="nails-visit.html#questions">FAQ</a><button data-book>Book a manicure</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Blush Nail Salon</div>
+ <h2 id="book-title" tabindex="-1">Book a manicure</h2>
+ <form id="plan" method="dialog">
+ <label>Service<select name="service"><option value="0" data-cost="32" data-duration="35">The natural · $32</option><option value="1" data-cost="48" data-duration="50">Soft gel · $48</option><option value="2" data-cost="64" data-duration="75">Sculpted overlay · $64</option><option value="3" data-cost="72" data-duration="85">Fine-line art · $72</option><option value="4" data-cost="92" data-duration="110">The full set · $92</option><option value="5" data-cost="54" data-duration="55">Classic pedicure · $54</option></select></label>
+ <label id="variation">Appointment style<select name="variant"><option >Classic appointment</option><option >Quiet appointment</option><option >Color consultation</option></select></label>
+ <label id="extra"><input type="checkbox" name="addon" data-cost="12" data-duration="15"> Remove existing soft gel · +$12</label>
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=nails#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>Do you offer extensions?</option><option>Can I bring an idea for nail art?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[[10,16],null,[10,18],[10,18],[10,19],[10,19],[9,17]]</script>
+ </body></html>

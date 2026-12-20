@@ -26,6 +26,11 @@ for (const filter of all("[data-course]"))
     for (const item of all("[data-type]"))
       item.hidden = selection !== "All" && item.dataset.type !== selection;
   };
+for (const button of all("[data-option]"))
+  button.onclick = () => {
+    for (const option of all("[data-option]")) option.setAttribute("aria-pressed", String(option === button));
+    for (const [i, card] of all(".match").entries()) card.hidden = i !== Number(button.dataset.option);
+  };
 const photos = all("[data-pic]");
 let index = 0;
 function showPhoto(at) {
@@ -48,11 +53,12 @@ $("#photo").onkeydown = (e) => {
   if (e.key === "ArrowLeft") showPhoto(index - 1);
   if (e.key === "ArrowRight") showPhoto(index + 1);
 };
-$("#ask").onclick = () => {
-  $("#sent").hidden = true;
-  $("#message").hidden = false;
-  $("#inquire").showModal();
-};
+if ($("#ask"))
+  $("#ask").onclick = () => {
+    $("#sent").hidden = true;
+    $("#message").hidden = false;
+    $("#inquire").showModal();
+  };
 $("#message").onsubmit = (e) => {
   e.preventDefault();
   $("#message").hidden = true;

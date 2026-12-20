@@ -394,3 +394,78 @@
 .mini .d-copy {
   padding: 0;
 }
+/* Solenne */
+.spa {
+  --bg: #fcf6ee;
+  --inkD: #39281c;
+  --soft: #f2e6d6;
+  --accent: #82491e;
+  --buttonText: #fff9ef;
+  --radius: 50px;
+  --headline: Serif, Georgia, serif;
+}
+.spa .d-hero {
+  --bg: #372619;
+  --inkD: #fff9ee;
+  --accent: #f0c793;
+  --buttonText: #342313;
+}
+.spa .d-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.spa .d-image img {
+  object-position: 60% 54%;
+}
+.spa .d-image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, #1f0e04de, #3c210e96 41%, #3d190c28 77%),
+    linear-gradient(#28150598, transparent 41%, #2916045e);
+}
+.spa .d-title {
+  letter-spacing: -0.032em;
+  font-weight: 400;
+}
+.spa .d-title em {
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: -0.06em;
+}
+.spa .d-logo {
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45cqw;
+  align-items: start;
+}
+.spa .d-logo i {
+  font:
+    520 0.78cqw/1 DM,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+.spa .d-outline {
+  border-color: #ffffff88;
+}
+.spa .d-blurb {
+  opacity: 1;
+}
+.mini .d-links {
+  gap: 1.9cqw;
+}
+.mini .d-head {
+  gap: 2.5cqw;
+}
+.mini .d-head .d-btn {
+  padding-inline: 1.5cqw;
+}
+.mini .d-outline {
+  border-width: 0.1cqw;
+}

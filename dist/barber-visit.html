@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Contact · The Modern Barber · Barbershops demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore The Modern Barber, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo barber" data-site="barber">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" selected>Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=barber#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example"><div class="d-head"><a href="barber.html" class="d-logo">THE MODERN BARBER</a>
+ <div class="d-links"><a href="barber-about.html" >About</a><a href="barber-services.html" >Services</a><a href="barber.html#gallery" >Gallery</a><a href="barber-journal.html" >Journal</a><a href="barber-visit.html" aria-current="page">Contact</a></div><button data-book class="d-btn">Book a cut</button></div>
+ <nav aria-label="The Modern Barber" class="d-mobile"><a href="barber-about.html" >About</a><a href="barber-services.html" >Services</a><a href="barber.html#gallery" >Gallery</a><a href="barber-journal.html" >Journal</a><a href="barber-visit.html" aria-current="page">Contact</a></nav></div>
+ <div class="story-hero">
+ <img src="assets/barber4.webp" alt="A barber shaping a client’s hair" >
+ <div class="in"><div class="crumbs"><a href="barber.html">Home</a> / Contact</div><h1>Plan your visit.</h1></div>
+ </div>
+ <section class="in section prepare">
+ <div><div class="eyeline">What to expect</div><h2>Your first visit</h2></div>
+ <ol><li>Arrive with dry hair, worn your usual way.</li><li>Talk through length and shape with your barber before the first cut.</li><li>Check the back in a hand mirror and try the styling technique yourself.</li></ol></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Can I walk in?</summary><p>We keep a few openings for walk-ins. Reserve ahead for a specific barber or a Saturday appointment.</p></details><details><summary>What should I bring?</summary><p>A photo helps. Come with your hair dry and styled the way you normally wear it.</p></details><details><summary>What if I’m running late?</summary><p>Please let the shop know. After ten minutes we may need to shorten the service or move it to another time.</p></details></div></section><section class="section visit" id="visit"><div class="in location"><div>
+ <div class="eyeline">Visit us</div><h2>Old Town Temecula</h2>
+ <p>A block from the Old Town shops. Allow a few extra minutes for parking on Saturdays.</p>
+ <a href="https://www.google.com/maps/search/?api=1&query=Old%20Town%20Temecula%2C%20Temecula%2C%20CA" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
+ <div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>Closed</dd></div><div><dt>Tuesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Wednesday</dt><dd>9 am – 6 pm</dd></div><div><dt>Thursday</dt><dd>9 am – 7 pm</dd></div><div><dt>Friday</dt><dd>9 am – 7 pm</dd></div><div><dt>Saturday</dt><dd>8 am – 5 pm</dd></div></dl></div>
+ <div><h3>Contact</h3><p>Have a question before you book?</p>
+ <button class="d-btn" data-book>Book a cut</button><button class="under" id="ask">Try an inquiry</button></div>
+ </div></section>
+ <section class="closing section"><div class="in"><div class="eyeline">The Modern Barber</div><h2>Find your chair.</h2>
+ <button data-book class="d-btn">Book a cut</button><a href="barber-visit.html#visit" class="under">Hours & directions</a></div></section>
+ </main>
+ <footer><div class="in">
+ <div><strong>The Modern Barber</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="barber.html">Home</a><a href="barber-about.html">About us</a><a href="barber-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="barber-services.html">Services</a><a href="barber.html#gallery">Gallery</a><a href="barber.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="barber-visit.html">Contact</a><a href="barber-visit.html#questions">FAQ</a><button data-book>Book a cut</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · The Modern Barber</div>
+ <h2 id="book-title" tabindex="-1">Book a cut</h2>
+ <form id="plan" method="dialog">
+ <label>Service<select name="service"><option value="0" data-cost="38" data-duration="35">Classic cut · $38</option><option value="1" data-cost="46" data-duration="50">Skin fade · $46</option><option value="2" data-cost="25" data-duration="20">Buzz cut · $25</option><option value="3" data-cost="34" data-duration="35">Hot towel shave · $34</option><option value="4" data-cost="24" data-duration="20">Beard sculpt · $24</option><option value="5" data-cost="54" data-duration="55">Long scissor cut · $54</option></select></label>
+ <label id="variation">Choose a barber<select name="variant"><option >First available</option><option >Alex</option><option >Jordan</option><option >Sam</option></select></label>
+ <label id="extra"><input type="checkbox" name="addon" data-cost="18" data-duration="15"> Add a beard trim · +$18</label>
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=barber#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>What should I bring?</option><option>What if I’m running late?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[null,null,[9,18],[9,18],[9,19],[9,19],[8,17]]</script>
+ </body></html>

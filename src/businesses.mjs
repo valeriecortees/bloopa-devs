@@ -1,6 +1,8 @@
 // Times are local, in 24-hour format. Hours run from Sunday to Saturday.
 // Service rows contain the name, USD price, minutes and a short description.
+import { spa } from "./spa.mjs";
 export const sites = [
+  spa,
   {
     id: "barber",
     category: "Barbershops",

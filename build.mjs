@@ -1,7 +1,8 @@
 // Build the static agency and demo pages from their shared parts.
 import fs from "node:fs";
+import { showcase } from "./src/showcase.mjs";
 import { sites } from "./src/businesses.mjs";
-import { hero, sitePage } from "./src/template.mjs";
+import { hero, sitePage, demoUrl, sections } from "./src/template.mjs";
 const part = (name) => fs.readFileSync(new URL("./src/" + name + ".html", import.meta.url), "utf8");
 const save = (name, data) =>
   fs.writeFileSync(
@@ -9,10 +10,10 @@ const save = (name, data) =>
     data.replace(/[ \t]+$/gm, "").trim() + "\n",
   );
 const nav = {
-  demos: "Demos",
   services: "Services",
   process: "How it works",
   pricing: "Pricing",
+  demos: "Demos",
   about: "About",
   faq: "FAQ",
 };
@@ -24,40 +25,33 @@ const header = (page) => `<header><div class="wrap bar">
 <button class="btn book" data-intent="Call"><svg aria-hidden="true" class="icon"><use href="#cal"/></svg>Book a call</button>
 <button class="hamburger" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span></span><span></span></button>
 </div></header>`;
-const library = (full = false) => `<section class="wrap block work" id="work">
+const filters = ["All", "Beauty & grooming", "Health", "Dining", "Home"];
+const categories = { barber: 1, nails: 1, spa: 1, dog: 1, clinic: 2, restaurant: 3, homecare: 4 };
+const library = `<section class="wrap block work" id="work">
 <div class="kicker">Interactive demos</div>
-<${full ? "h1" : "h2"}>${full ? "Explore the demos." : "See what fits your business."}</${full ? "h1" : "h2"}>
-<p class="lead">Pick a business and try booking, browsing a menu, or getting a quote. All six sites are fictional.</p>
-${full ? `<div class="filters" aria-label="Show demos by category">${["All", "Beauty & grooming", "Health", "Dining", "Home"].map((title, i) => `<button aria-pressed="${i === 0}" data-filter="${i}">${title}</button>`).join("")}</div>` : ""}
-<div class="grid">${sites.map((s, i) => `<a href="${s.id}.html" class="tile" data-category="${[1, 1, 1, 2, 3, 4][i]}"><div class="mini ${s.id} example" aria-hidden="true" inert>${hero(s, true)}</div><div class="caption"><h3>${s.category}</h3><span>View demo</span></div>${full ? `<p>${s.feature}</p>` : ""}</a>`).join("")}</div>
+<h1>Try a business website.</h1>
+<p class="lead">Browse a menu, compare services or try a booking. These are fictional businesses with sample prices, reviews and appointments.</p>
+<div class="filters" aria-label="Show demos by category">${filters.map((title, i) => `<button aria-pressed="${i === 0}" data-filter="${i}">${title}</button>`).join("")}</div>
+<div class="grid">${sites.map((s) => `<a href="${s.id}.html" class="tile" data-category="${categories[s.id]}"><div class="mini ${s.id} example" aria-hidden="true" inert>${hero(s, true)}</div><div class="caption"><h3>${s.category}</h3><span>View demo</span></div><p>${s.feature}</p></a>`).join("")}</div>
 </section>`;
-const explain = `<section class="wrap block divide why"><div><div class="kicker">Our approach</div><h2>Custom where it counts.</h2></div>
-<div><p>Our developers reuse the parts that work across businesses, like booking forms and menus. That keeps costs down and leaves us more time for your photos, your voice, and the details that help a visitor choose you.</p><a class="btn outline" href="pricing.html">Compare prices</a></div></section>`;
+const explain = `<section class="wrap block divide why"><div><div class="kicker">Our approach</div><h2>Built around your business.</h2></div>
+<div><p>We start with proven parts like booking forms and menus. That keeps the build affordable and gives us time to get your wording, photos and pricing right. After launch, you can take over or leave the upkeep to us.</p><a class="btn outline" href="pricing.html">Compare builds and monthly care</a></div></section>`;
 const callout = `<section class="wrap final-call"><div><h2>See your site before you commit.</h2>
 <p>Tell us a little about your business. We’ll make a free homepage preview.</p></div>
 <button class="btn" data-intent="Preview">Get a free preview</button></section>`;
-const beta = `<section class="wrap beta" id="beta">
-<div class="beta-wave">${part("mascot")}</div>
-<div class="beta-copy"><div class="kicker">Clute beta · In development</div>
-<h2>Meet Clute, your own website assistant.</h2>
-<p>We’re building Clute to work with your site and the tools you use. Ask in chat to change your hours or menu. Clute will draft the update for our team to approve.</p>
-<p><b>Start a project now and be first to try the beta for free.</b></p>
-<button data-intent="the Clute beta">Ask about early access <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button></div>
-</section>`;
+const beta = part("beta").replace("<!-- clute -->", part("mascot"));
 const pages = {
   index:
     part("hero").replace("<!-- clute -->", part("mascot")) +
     part("marks") +
-    library() +
-    part("impact") +
     part("process") +
-    explain +
+    part("impact") +
     part("pricing") +
     part("about") +
     beta +
     part("faq"),
-  demos: library(true),
-  services: part("services") + part("impact") + explain + library(),
+  demos: library,
+  services: part("services").replace("<!-- reel -->", showcase(sites)) + part("impact") + explain,
   process: part("process") + explain + part("faq"),
   pricing: part("pricing") + part("faq"),
   about: part("about") + beta + part("marks"),
@@ -74,10 +68,10 @@ for (const [id, content] of Object.entries(pages)) {
     `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title}</title>
- <meta name="description" content="${title}. Work directly with Val and Roice on an affordable website for your business. Try interactive demos, compare estimates, and request a free preview.">
+ <meta name="description" content="${title}. Work directly with Val and Roice on an affordable website for your business. See a free homepage preview and compare one-time builds and monthly care.">
  <meta name="theme-color" content="#edf6ff"><link rel="icon" href="assets/wave.svg">
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('id="work"') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css">' : ""}
+ <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="forms.css">${content.includes('class="mini ') ? '<link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="examples.css">' : ""}
  <script defer src="assets/lenis.min.js"></script>
  ${content.includes('class="mascot"') ? '<script type="module" src="wave.js"></script>' : ""}
  </head><body class="${home ? "home" : "inside"}" id="top" data-page="${id}">
@@ -87,4 +81,5 @@ for (const [id, content] of Object.entries(pages)) {
  <script>${fs.readFileSync(new URL("./dist/app.js", import.meta.url), "utf8")}</script></body></html>`,
   );
 }
-for (const s of sites) save(s.id, sitePage(s, sites));
+for (const s of sites)
+  for (const page of sections) save(demoUrl(s, page).slice(0, -5), sitePage(s, sites, page));

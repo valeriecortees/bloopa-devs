@@ -119,7 +119,9 @@ document.querySelectorAll("[data-intent]").forEach(
           ? "Anything we should know? (optional)"
           : intent === "the Clute beta"
             ? "What would you like Clute to help with? (optional)"
-            : "What should customers be able to do on your site? (optional)";
+            : intent === "monthly site care"
+              ? "What updates do you need most often? (optional)"
+              : "What should customers be able to do on your site? (optional)";
       fields.notes.required = question;
       dialog.showModal();
       edit();
@@ -322,3 +324,153 @@ function mountJourney(root) {
   }
 }
 if ($(".pathway")) mountJourney($(".pathway"));
+
+// Rotate just one site at a time. Manual navigation hands timing to the reader.
+function setupShowcase(root) {
+  const track = root.querySelector(".reel-track");
+  const slides = Array.from(track.children);
+  const caption = root.querySelector(".reel-caption");
+  const picks = Array.from(root.querySelectorAll("[data-slide]"));
+  const play = root.querySelector(".playback");
+  const frame = root.querySelector(".browser-frame");
+  let current = 0,
+    paused = reduced.matches,
+    inside = false,
+    visible = true,
+    timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 5300);
+  }
+  function pause(next) {
+    paused = next;
+    play.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    play.querySelector("path").setAttribute("d", paused ? "M7 5l11 7-11 7Z" : "M8 5v14M16 5v14");
+    caption.setAttribute("aria-live", paused ? "polite" : "off");
+    schedule();
+  }
+  function show(index, manual = false) {
+    if (manual) pause(true);
+    const last = current;
+    current = (index + slides.length) % slides.length;
+    // Wrap with a single slide transition instead of rewinding the entire strip.
+    for (const [i, slide] of slides.entries()) {
+      slide.inert = i !== current;
+      picks[i].setAttribute("aria-pressed", String(i === current));
+      caption.children[i].hidden = i !== current;
+    }
+    if (current !== last) {
+      const direction = index < last ? -1 : 1;
+      for (const [i, slide] of slides.entries()) {
+        for (const anim of slide.getAnimations?.() || []) anim.cancel();
+        slide.style.visibility = i === current ? "visible" : "hidden";
+        if (!reduced.matches && (i === current || i === last) && slide.animate) {
+          slide.animate(
+            [
+              {
+                transform: "translateX(" + (i === current ? direction * 100 : 0) + "%)",
+                visibility: "visible",
+              },
+              {
+                transform: "translateX(" + (i === current ? 0 : -direction * 100) + "%)",
+                visibility: "visible",
+              },
+            ],
+            { duration: 660, easing: "cubic-bezier(.2,.74,.19,1)" },
+          );
+        }
+      }
+    }
+    schedule();
+  }
+  play.onclick = () => pause(!paused);
+  for (const button of root.querySelectorAll("[data-dir]"))
+    button.onclick = () => show(current + Number(button.dataset.dir), true);
+  picks.forEach((button, i) => (button.onclick = () => show(i, true)));
+  frame.addEventListener("mouseenter", () => {
+    inside = true;
+    schedule();
+  });
+  frame.addEventListener("mouseleave", () => {
+    inside = false;
+    schedule();
+  });
+  root.addEventListener("focusin", (e) => {
+    if (e.target !== play && e.target.matches(":focus-visible")) pause(true);
+  });
+  root.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    show(current + (e.key === "ArrowRight" ? 1 : -1), true);
+    picks[current].focus({ preventScroll: true });
+  });
+  let origin;
+  frame.addEventListener(
+    "touchstart",
+    (e) => {
+      origin = e.touches.length === 1 ? e.touches[0] : null;
+      inside = true;
+      schedule();
+    },
+    { passive: true },
+  );
+  function endSwipe(e) {
+    if (origin && e.type === "touchend") {
+      const x = origin.clientX - e.changedTouches[0].clientX,
+        y = origin.clientY - e.changedTouches[0].clientY;
+      if (Math.abs(x) > 38 && Math.abs(x) > Math.abs(y) * 1.3) show(current + Math.sign(x), true);
+    }
+    inside = false;
+    origin = null;
+    schedule();
+  }
+  frame.addEventListener("touchend", endSwipe, { passive: true });
+  frame.addEventListener("touchcancel", endSwipe, { passive: true });
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) pause(true);
+  });
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(frame);
+  pause(paused);
+}
+if ($(".showcase")) setupShowcase($(".showcase"));
+
+const drafts = {
+  hours: [
+    "We’re staying open until 8 on Fridays.",
+    "I’ve drafted new hours for your contact page.",
+    "Friday · 9 am – 8 pm",
+  ],
+  menu: [
+    "Add a $5 iced matcha to our drinks.",
+    "I’ve added it to a draft of the drinks menu.",
+    "Iced matcha · $5",
+  ],
+  notice: [
+    "Let people know we’re closed on July 4.",
+    "I’ve drafted a notice for the top of your site.",
+    "We’ll be closed on July 4.",
+  ],
+};
+for (const pick of document.querySelectorAll("[data-draft]")) {
+  pick.onclick = () => {
+    const [request, reply, draft] = drafts[pick.dataset.draft];
+    for (const other of document.querySelectorAll("[data-draft]"))
+      other.setAttribute("aria-pressed", String(other === pick));
+    $(".sample-chat").textContent = request;
+    $(".sample-reply span").textContent = reply;
+    $(".sample-draft span").textContent = draft;
+    if (!reduced.matches)
+      $(".dash-example").animate?.(
+        [
+          { opacity: 0.3, transform: "translateY(7px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 340 },
+      );
+  };
+}

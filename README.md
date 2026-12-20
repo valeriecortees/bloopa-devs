@@ -1,26 +1,30 @@
 # Clute Devs
 
-A small business web design agency website with a six-industry demo library. The public site is at [clute-devs.valcortees.chatgpt.site](https://clute-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
+A small business web design agency website with a seven-industry demo library. The public site is at [clute-devs.valcortees.chatgpt.site](https://clute-devs.valcortees.chatgpt.site). Serve the contents of `dist/` at your domain root. All HTML pages are prebuilt. No framework, package installation, or app account is required.
 
 ## Updating the website
 
 1. Edit the shared content in `src/*.html`, especially `src/pricing.html` for the three estimates and care plan. Agency navigation, section ordering, and titles are in `build.mjs`.
-2. Edit demo data in `src/businesses.mjs`. Change shared demo markup in `src/template.mjs`. The thumbnail and the large hero use the same template.
+2. Edit demo data in `src/businesses.mjs` and `src/spa.mjs`. Each business has home, about, services, journal and contact pages. The service recommendations, visitor information and journal entries are in `src/editorial.mjs`. The service finder uses zero-based service indices (seating areas for the restaurant). Keep them aligned with booking options. Change shared demo markup in `src/template.mjs`. The thumbnail and the large hero use the same template.
 3. Run `node build.mjs` with Node 20 or newer. This updates the generated pages in `dist/`. CSS, JavaScript, and local assets are maintained directly in `dist/`. The generator embeds `dist/app.js` in agency pages so the navigation and forms work before smooth scrolling loads. Run the build after changing this script. The shared demo hero styles are in `dist/examples.css`. Scheduling and pricing rules are in `dist/demo.js`.
 4. Preview locally with `python3 -m http.server 3000 --directory dist` at http://localhost:3000. Check the mobile menu and request flow after updates. Publish the entire `dist/` directory including its generated HTML.
 
 ## Operations
 
 - Visitors review their inquiry and choose to send it via their email app or Gmail. Val and Roice confirm calls by email. There is no automated calendar, email backend, CRM, or tracking script. Update the contact addresses in the source HTML and `dist/app.js` together.
-- In the hero and the beta section, Clute responds to hover, press, drag and keyboard input. The separate floating button opens the guide. The client assistant described in the blue beta section is in development. It has no access to inboxes or client sites.
+- In the hero and the beta section, Clute responds to hover, press, drag and keyboard input. The separate floating button opens the guide. The client assistant described in the blue beta section is in development. The dashboard is an interactive illustration with three prewritten examples. It has no access to inboxes or client sites.
 - Demo businesses, review quotes, availability, locations, estimates, and sample guest details are illustrative. No real reservations, payments, contacts, or medical information are collected by the demos. Links to Google Maps show neighborhoods or service areas. Demo schedules use Pacific time and the next 14 open dates. Replace sample material with approved business content and connect a live scheduler before using a demo for a client.
-- The prices, time windows and project allocations in `src/pricing.html` are illustrative estimates. Update the comparison rows and totals alongside the plans when amounts change. Keep the beta terms and policies up to date as operations change.
+- The prices, time windows and project allocations in `src/pricing.html` are illustrative estimates. The optional care subscription is an email inquiry. This site does not process subscriptions or charge cards. Update the comparison rows and totals alongside the plans when amounts change. Keep the beta terms and policies up to date as operations change.
 
 ## Clute and the project timeline
 
 - The interactive wave uses the spring model in `dist/wave.js` and the curved surface renderer in `dist/jelly.js`. A matching SVG hit area follows the spline. The offscreen mascot suspends animation. Reduced motion keeps the static pose. The header and favicon reference `dist/assets/wave.svg`.
 - With Node 22.7 or newer run `node src/check-wave.mjs` to test the spring response, bounds, and eye positions. The public site itself runs without a build service or rendering library.
 - The project timeline runs once on entering the viewport. Select any step, scrub the slider, or press Replay. It illustrates the process and is independent of actual project status.
+
+## Services showcase
+
+`src/showcase.mjs` controls which examples appear on Services. Visitors can swipe or use the keyboard to change examples. Manual selection pauses autoplay, and reduced motion starts paused. Only the Demos page displays the full library.
 
 ## Conversion research
 
@@ -71,3 +75,10 @@ Demo photos from Unsplash under the [Unsplash License](https://unsplash.com/lice
 - [room.webp](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0)
 - [staff.webp](https://images.unsplash.com/photo-1559839734-2b71ea197ec2)
 - [team.webp](https://images.unsplash.com/photo-1622253692010-333f2da6031d)
+
+Day spa photography from Pexels under the [Pexels License](https://www.pexels.com/license/).
+
+- [spa3985333.webp](https://images.pexels.com/photos/3985333/pexels-photo-3985333.jpeg)
+- [spa3757942.webp](https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg)
+- [spa3738349.webp](https://images.pexels.com/photos/3738349/pexels-photo-3738349.jpeg)
+- [spa3985329.webp](https://images.pexels.com/photos/3985329/pexels-photo-3985329.jpeg)

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Journal · Blush Nail Salon · Nail salons demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Blush Nail Salon, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/serif.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo nails" data-site="nails">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" selected>Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" >Home services</option></select>
+ <a href="demos.html?example=nails#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example"><div class="d-head"><a href="nails.html" class="d-logo">Blush <i>nail salon</i></a>
+ <div class="d-links"><a href="nails-about.html" >About</a><a href="nails-services.html" >Services</a><a href="nails.html#gallery" >Gallery</a><a href="nails-journal.html" aria-current="page">Journal</a><a href="nails-visit.html" >Contact</a></div><button data-book class="d-btn">Book a manicure</button></div>
+ <nav aria-label="Blush Nail Salon" class="d-mobile"><a href="nails-about.html" >About</a><a href="nails-services.html" >Services</a><a href="nails.html#gallery" >Gallery</a><a href="nails-journal.html" aria-current="page">Journal</a><a href="nails-visit.html" >Contact</a></nav></div>
+ <div class="story-hero">
+ <img src="assets/nails.webp" alt="Black polish with fine gold detailing" >
+ <div class="in"><div class="crumbs"><a href="nails.html">Home</a> / Journal</div><h1>From a saved photo to a wearable design</h1></div>
+ </div>
+ <article class="section in reading"><div class="eyeline">Blush Nail Salon · Journal</div>
+ <h2>Choose a single detail</h2><p>Look for one thing you love in the photo. It might be a cobalt line along a sleeve or the curve of a petal. We’ll start with that shape.</p><h2>Try it at natural length</h2><p>Hold a sample tip over your nail. If the design feels busy, we can simplify the line work or move it onto a single accent nail.</p><h2>Take it to the window</h2><p>Warm interior light changes how colors read. Look at the swatch beside the window before we settle on a base and top coat.</p>
+ <a class="under" href="nails-services.html">Choose your finish.</a></article><section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>The lookbook</h2>
+ <div class="photos"><button data-pic="0" aria-label="Enlarge photo of pearlescent white nails against a knitted sleeve"><img src="assets/nails2.webp" alt="Pearlescent white nails against a knitted sleeve" loading="lazy"></button><button data-pic="1" aria-label="Enlarge photo of black polish with fine gold detailing"><img src="assets/nails.webp" alt="Black polish with fine gold detailing" loading="lazy"></button><button data-pic="2" aria-label="Enlarge photo of pink and gold manicure design on a pink background"><img src="assets/nails3.webp" alt="Pink and gold manicure design on a pink background" loading="lazy"></button><button data-pic="3" aria-label="Enlarge photo of a glossy nude manicure on a soft fabric backdrop"><img src="assets/nails4.webp" alt="A glossy nude manicure on a soft fabric backdrop" loading="lazy"></button></div></div></section>
+ <section class="closing section"><div class="in"><div class="eyeline">Blush Nail Salon</div><h2>Choose a little time for you.</h2>
+ <button data-book class="d-btn">Book a manicure</button><a href="nails-visit.html#visit" class="under">Hours & directions</a></div></section>
+ </main>
+ <footer><div class="in">
+ <div><strong>Blush Nail Salon</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="nails.html">Home</a><a href="nails-about.html">About us</a><a href="nails-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="nails-services.html">Services</a><a href="nails.html#gallery">Gallery</a><a href="nails.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="nails-visit.html">Contact</a><a href="nails-visit.html#questions">FAQ</a><button data-book>Book a manicure</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Blush Nail Salon</div>
+ <h2 id="book-title" tabindex="-1">Book a manicure</h2>
+ <form id="plan" method="dialog">
+ <label>Service<select name="service"><option value="0" data-cost="32" data-duration="35">The natural · $32</option><option value="1" data-cost="48" data-duration="50">Soft gel · $48</option><option value="2" data-cost="64" data-duration="75">Sculpted overlay · $64</option><option value="3" data-cost="72" data-duration="85">Fine-line art · $72</option><option value="4" data-cost="92" data-duration="110">The full set · $92</option><option value="5" data-cost="54" data-duration="55">Classic pedicure · $54</option></select></label>
+ <label id="variation">Appointment style<select name="variant"><option >Classic appointment</option><option >Quiet appointment</option><option >Color consultation</option></select></label>
+ <label id="extra"><input type="checkbox" name="addon" data-cost="12" data-duration="15"> Remove existing soft gel · +$12</label>
+
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=nails#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>Do you offer extensions?</option><option>Can I bring an idea for nail art?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[[10,16],null,[10,18],[10,18],[10,19],[10,19],[9,17]]</script>
+ </body></html>

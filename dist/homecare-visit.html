@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Contact · Sunnyday Cleaning · Home services demo by Clute Devs</title>
+ <meta name="robots" content="noindex"><meta name="description" content="Explore Sunnyday Cleaning, a fictional business website built by Clute Devs.">
+ <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+
+ <link rel="icon" href="assets/wave.svg"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><script src="demo.js" defer></script></head>
+ <body class="demo homecare" data-site="homecare">
+ <header class="demoTop"><a href="demos.html"><img src="assets/wave.svg" width="27" height="21" alt="">All demos</a>
+ <select id="switcher" aria-label="Choose a website demo"><option value="spa.html" >Day spas</option><option value="barber.html" >Barbershops</option><option value="nails.html" >Nail salons</option><option value="dog.html" >Pet groomers</option><option value="clinic.html" >Medical clinics</option><option value="restaurant.html" >Restaurants</option><option value="homecare.html" selected>Home services</option></select>
+ <a href="demos.html?example=homecare#preview">Free preview</a></header>
+ <main>
+ <div class="site-nav example"><div class="d-head"><a href="homecare.html" class="d-logo"><svg viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="3" d="M2 15 16 3l14 12M6 12v16h20V12"/><path fill="currentColor" d="M16 11Q17 18 23 18 17 19 16 25 15 19 9 18 15 18 16 11"/></svg>Sunnyday</a>
+ <div class="d-links"><a href="homecare-about.html" >About</a><a href="homecare-services.html" >Services</a><a href="homecare.html#gallery" >Gallery</a><a href="homecare-journal.html" >Journal</a><a href="homecare-visit.html" aria-current="page">Contact</a></div><button data-book class="d-btn">Get an estimate</button></div>
+ <nav aria-label="Sunnyday Cleaning" class="d-mobile"><a href="homecare-about.html" >About</a><a href="homecare-services.html" >Services</a><a href="homecare.html#gallery" >Gallery</a><a href="homecare-journal.html" >Journal</a><a href="homecare-visit.html" aria-current="page">Contact</a></nav></div>
+ <div class="story-hero">
+ <img src="assets/kitchen.webp" alt="A clean kitchen with white cabinets and wood counters" >
+ <div class="in"><div class="crumbs"><a href="homecare.html">Home</a> / Contact</div><h1>Let’s plan your clean.</h1></div>
+ </div>
+ <section class="in section prepare">
+ <div><div class="eyeline">What to expect</div><h2>Your first clean</h2></div>
+ <ol><li>Choose your service, home size and any extras for an estimate.</li><li>We’ll confirm access, priorities and the final quote before cleaning begins.</li><li>Walk through the rooms with your lead cleaner and discuss any recurring visits.</li></ol></section><section id="questions" class="in section questions"><h2>Good to know</h2><div><details><summary>Do I need to supply anything?</summary><p>The crew brings standard cleaning products, cloths, and equipment. Tell us ahead of time if you prefer a specific product.</p></details><details><summary>What affects the estimate?</summary><p>Home size, visit frequency, selected extras, and the condition of the space all matter. We confirm the final quote before work begins.</p></details><details><summary>Where do you work?</summary><p>The regular service area includes Temecula and Murrieta. Ask about nearby addresses before requesting a visit.</p></details></div></section><section class="section visit" id="visit"><div class="in location"><div>
+ <div class="eyeline">Service area</div><h2>Temecula & Murrieta</h2>
+ <p>Home visits throughout Temecula and Murrieta. The map shows the service area. There is no walk-in office.</p>
+ <a href="https://www.google.com/maps/search/?api=1&query=Temecula%20and%20Murrieta%2C%20California" target="_blank" rel="noopener noreferrer" class="under">View area on Google Maps</a></div>
+ <div><h3>Hours · Pacific time</h3><dl><div><dt>Sunday</dt><dd>Closed</dd></div><div><dt>Monday</dt><dd>8 am – 6 pm</dd></div><div><dt>Tuesday</dt><dd>8 am – 6 pm</dd></div><div><dt>Wednesday</dt><dd>8 am – 6 pm</dd></div><div><dt>Thursday</dt><dd>8 am – 6 pm</dd></div><div><dt>Friday</dt><dd>8 am – 6 pm</dd></div><div><dt>Saturday</dt><dd>9 am – 5 pm</dd></div></dl></div>
+ <div><h3>Contact</h3><p>Have a question before you book?</p>
+ <button class="d-btn" data-book>Get an estimate</button><button class="under" id="ask">Try an inquiry</button></div>
+ </div></section>
+ <section class="closing section"><div class="in"><div class="eyeline">Sunnyday Cleaning</div><h2>Get a price for your home.</h2>
+ <button data-book class="d-btn">Get an estimate</button><a href="homecare-visit.html#visit" class="under">Hours & service area</a></div></section>
+ </main>
+ <footer><div class="in">
+ <div><strong>Sunnyday Cleaning</strong><p>Fictional business by Clute Devs. <br>Reviews and bookings are examples.</p></div>
+ <div><strong>Explore</strong><a href="homecare.html">Home</a><a href="homecare-about.html">About us</a><a href="homecare-journal.html">Journal</a></div>
+ <div><strong>Plan ahead</strong><a href="homecare-services.html">Services</a><a href="homecare.html#gallery">Gallery</a><a href="homecare.html#reviews">Reviews</a></div>
+ <div><strong>Get in touch</strong><a href="homecare-visit.html">Contact</a><a href="homecare-visit.html#questions">FAQ</a><button data-book>Get an estimate</button></div>
+ <a href="demos.html" class="under">See all demos</a></div></footer>
+ <dialog id="booking" aria-labelledby="book-title">
+ <button class="dismiss" data-close aria-label="Close booking">×</button><div class="eyeline">Interactive demo · Sunnyday Cleaning</div>
+ <h2 id="book-title" tabindex="-1">Get an estimate</h2>
+ <form id="plan" method="dialog">
+ <label>Service<select name="service"><option value="0" data-cost="110" data-duration="120">Standard cleaning · $110</option><option value="1" data-cost="185" data-duration="210">Deep cleaning · $185</option><option value="2" data-cost="230" data-duration="270">Move-in or move-out · $230</option><option value="3" data-cost="70" data-duration="75">Kitchen refresh · $70</option><option value="4" data-cost="55" data-duration="60">Bathroom reset · $55</option><option value="5" data-cost="145" data-duration="150">After-party cleanup · $145</option></select></label>
+ <label id="variation">Home size<select name="variant"><option >1 bed · 1 bath</option><option >2 beds · 1 bath</option><option >3 beds · 2 baths</option><option >4 beds · 3 baths</option></select></label>
+ <label id="extra"><input type="checkbox" name="addon" data-cost="30" data-duration="30"> Inside the oven · +$30</label>
+ <label id="frequency">Frequency<select name="repeat"><option>One visit</option><option>Every week · 15% off</option><option>Every two weeks · 10% off</option><option>Every month · 5% off</option></select></label>
+ <div class="timing"><label>Date<select name="date"></select></label><label>Time (Pacific)<select name="time"></select></label></div>
+ <div role="status" id="estimate"></div>
+ <button type="submit" class="d-btn">Review details</button>
+ <p>This is a fictional business. All prices and times are examples. Nothing will be booked.</p>
+ </form>
+ <div id="recap" hidden><p id="summary"></p><p>Sample guest · Alex Morgan<br>alex@example.com</p>
+ <button id="complete" class="d-btn">Finish demo</button><button id="revise" class="under">Edit details</button></div>
+ <div id="result" hidden><p id="receipt"></p><p>No request was sent and no time was reserved.</p><a class="d-btn" href="demos.html?example=homecare#preview">Get my own free site preview</a><button class="under" data-close>Keep exploring</button></div>
+ </dialog>
+ <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>
+ <dialog id="inquire" aria-labelledby="question"><button class="dismiss" data-close aria-label="Close inquiry">×</button>
+ <div class="eyeline">Sample inquiry</div><h2 id="question">Contact</h2>
+ <form id="message" method="dialog">
+ <p>This form is a simulation. Use only the example details provided.</p>
+ <label>Name<input readonly value="Alex Morgan"></label><label>Email<input readonly value="alex@example.com"></label>
+ <label>Message<select aria-label="Choose a sample message"><option>Do you have openings next week?</option><option>What affects the estimate?</option><option>Where do you work?</option></select></label>
+ <button class="d-btn">Try sending</button></form><p id="sent" hidden role="status">Demo complete. Your sample inquiry stayed on this device. Nothing was sent.</p></dialog>
+ <script type="application/json" id="hours">[null,[8,18],[8,18],[8,18],[8,18],[8,18],[9,17]]</script>
+ </body></html>
