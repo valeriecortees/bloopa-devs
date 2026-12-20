@@ -178,6 +178,9 @@ if (location.hash === "#preview") {
     (tile) => tile.getAttribute("href") === example + ".html",
   );
   $("[data-intent=Preview]").click();
+  const chosen = new URLSearchParams(location.search).get("tier");
+  if (["Starter", "Growth", "Pro"].includes(chosen))
+    fields.notes.value = "I tried the Sunnyday " + chosen + " demo. I’d like to see how it would work for my business.";
   if (project) fields.notes.value = "I liked your " + project.dataset.example.toLowerCase() + " demo. ";
   history.replaceState(null, "", location.pathname);
 }
@@ -312,7 +315,7 @@ function setupShowcase(root) {
     timer;
   function schedule() {
     clearTimeout(timer);
-    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 2350);
+    if (visible && !paused && !inside && !document.hidden) timer = setTimeout(() => show(current + 1), 2000);
   }
   function pause(next) {
     paused = next;
@@ -359,8 +362,14 @@ function setupShowcase(root) {
   for (const button of root.querySelectorAll("[data-dir]"))
     button.onclick = () => show(current + Number(button.dataset.dir), true);
   picks.forEach((button, i) => (button.onclick = () => show(i, true)));
-  frame.addEventListener("mouseenter", () => {
+  // A resting mouse shouldn't prevent autoplay. Freeze the target during a press.
+  frame.addEventListener("pointerdown", () => {
     inside = true;
+    schedule();
+  });
+  for (const event of ["pointerup", "pointercancel"]) window.addEventListener(event, () => {
+    if (!inside) return;
+    inside = false;
     schedule();
   });
   frame.addEventListener("mouseleave", () => {
@@ -478,3 +487,28 @@ planButtons.forEach((button, i) =>
     });
   }),
 );
+
+// Let the little greeting follow the pointer, including on the mirrored left edge.
+// It never intercepts a click. Stop doing work once the greeting has gone away.
+const peek = $(".peek");
+if (peek && !reduced.matches) {
+  const eyes = peek.querySelector(".peek-eyes");
+  const follow = event => {
+    const screen = peek.getScreenCTM();
+    if (!screen) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(screen.inverse());
+    const x = point.x - 314, y = point.y - 233, reach = Math.hypot(x, y, 165);
+    eyes.style.transform = `translate(${x / reach * 31}px, ${y / reach * 21}px)`;
+  };
+  const stop = () => window.removeEventListener("pointermove", follow);
+  const start = () => window.addEventListener("pointermove", follow, {passive: true});
+  peek.addEventListener("animationstart", start);
+  peek.addEventListener("animationend", stop);
+  peek.addEventListener("animationcancel", stop);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) for (const animation of peek.getAnimations()) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  });
+}

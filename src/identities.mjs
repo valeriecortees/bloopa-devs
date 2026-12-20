@@ -144,14 +144,6 @@ const slides = [
     "spa-services.html#menu",
   ],
   [
-    "refresh",
-    "A smiling blonde woman with her hands on her cheeks",
-    "A standing date",
-    "Two mornings in Old Town, two signature facials. Book them together and save $20.",
-    "Explore Packages",
-    "spa-services.html#packages",
-  ],
-  [
     "spa3985333",
     "A mask being brushed onto a guest’s forehead",
     "The Little Reset",
@@ -203,7 +195,7 @@ export function signature(s, mini, number) {
     );
   if (id === "nails")
     return wrap(
-      `<div class="salon"><div class="salon-name"><${title} class="brandtype">${names.nails}</${title}><div>Nail Salon in Murrieta, CA</div>${book(mini, "Book Now")}</div>${photo("nails3", "Pink and gold manicure")}${photo("nails2","Pearlescent nails and a knit sleeve")}</div>`,
+      `<div class="salon"><div class="salon-name"><${title} class="brandtype">${names.nails}</${title}><div>Nail Salon in Murrieta, CA</div>${book(mini, "Book Now")}</div>${photo("nails4","Natural manicure on a cream knit blanket")}</div>`,
     );
   return wrap(
     `<div class="pup">${photo("dog2","French bulldog in a yellow hoodie")}<div class="pup-copy"><${title}>The Good Pup Grooming</${title}><strong>Temecula, CA</strong><div class="pup-facts">Open Monday to Saturday <b>•</b> One dog at a time <b>•</b> Puppy visits from $35</div><div class="pup-buttons">${book(mini, "Book a groom")}${phone(mini, number)}</div></div></div>`,
@@ -238,8 +230,8 @@ export function spaFinder(s) {
  <div class="spa-rec in" aria-live="polite">${choices
    .map(([, index, copy], i) => {
      const [label, price, time] = s.items[index];
-     const [file, alt] = s.gallery[[1, 0, 3, 2][i]];
-     return `<div class="spa-rec-item" ${i ? "hidden" : ""}><img loading="lazy" alt="${alt}" src="assets/${file}.webp"><div><div class="eyeline">Our recommendation</div><h3>${label}</h3><p>${copy}</p><b>${time} min · $${price}</b><button class="d-btn" data-book="${index}">Book this visit</button></div></div>`;
+
+     return `<div class="spa-rec-item" ${i ? "hidden" : ""}><div><div class="eyeline">Our recommendation</div><h3>${label}</h3><b>${time} min · $${price}</b></div><div><p>${copy}</p><button class="d-btn" data-book="${index}">Book this visit</button></div></div>`;
    })
    .join(
      "",

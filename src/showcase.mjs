@@ -26,7 +26,7 @@ export function showcase(sites) {
   return `<div class="showcase" role="region" aria-roledescription="carousel" aria-label="Sample websites">
  <div class="browser-frame"><div class="browser-top"><i></i>Sample websites</div>
  <div class="reel-window">
- <div class="reel-track">${slides.map(({ site }, i) => `<a class="reel-slide" aria-label="Explore the ${site.name} sample website" href="${site.id}.html" ${i ? "inert" : ""}><div class="mini ${site.id} example" inert aria-hidden="true">${hero(site, true)}</div></a>`).join("")}</div>
+ <div class="reel-track">${slides.map(({ site }, i) => `<a class="reel-slide" aria-label="Explore ${site.name} · sample website" href="${site.id}.html" ${i ? "inert" : ""}><div class="mini ${site.id} example" inert aria-hidden="true">${hero(site, true)}</div></a>`).join("")}</div>
  </div></div>
  <div class="reel-tools"><div class="reel-select">${slides.map(({ site }, i) => `<button aria-label="Show ${site.name}" aria-pressed="${i === 0}" data-slide="${i}"></button>`).join("")}</div>
  <button class="transport" aria-label="Previous website" data-dir="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>

@@ -1607,3 +1607,8 @@ html:has(.dog.demo) {
  .demo #demo-choices{right:10px;top:100%;bottom:auto}
  .demo .demo-tools:before{content:"Sova";position:absolute;left:50%;transform:translateX(-50%);font:800 22px DM,sans-serif;letter-spacing:-.08em}
 }
+.custom-cover .salon{grid-template-columns:43% 57%;background:#faf4eb}
+.salon img.scene-photo:last-child{padding:0;display:block;object-position:42% center}
+.nails .salon-name .brandtype{color:#503b34;letter-spacing:-.045em}
+.mini.barber .custom-cover{background:#153a32}
+@media(max-width:740px){.demo.nails .custom-cover .salon{grid-template-columns:100%;grid-template-rows:auto 42svh}}

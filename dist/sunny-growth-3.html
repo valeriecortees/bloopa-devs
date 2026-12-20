@@ -1,18 +1,3 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estimate | Sunnyday Cleaning · Growth</title><link rel="stylesheet" href="sunny.css"></head><body>
-      <aside><a href="pricing.html#pricing">← Pricing</a><a href="demos.html">All demos</a><strong>Growth · 6 pages</strong><a href="sunny-starter.html" >Starter</a><a href="sunny-growth-3.html" aria-current="page">Growth</a><a href="sunny-pro-3.html" >Pro</a></aside>
-      <header>☀ Sunnyday Cleaning<nav><a href="sunny-growth.html" >Home</a><a href="sunny-growth-1.html" >Services</a><a href="sunny-growth-2.html" >Contact</a><a href="sunny-growth-3.html" aria-current="page">Estimate</a><a href="sunny-growth-4.html" >Deep clean</a><a href="sunny-growth-5.html" >Gallery</a></nav></header>
-      <main><section><small>TEMECULA &amp; MURRIETA</small><h1>Estimate your visit</h1><p>Recurring discounts apply to standard cleans only.</p><form id="quote"><label>Service<select id="service"><option value="110">Standard cleaning</option><option value="185">Deep cleaning</option><option value="230">Move-in or move-out</option></select></label>
-  <label>Home size<select id="size"><option value="0">1 bed · 1 bath</option><option value="25">2 beds · 1 bath</option><option value="60">3 beds · 2 baths</option><option value="100">4 beds · 3 baths</option></select></label>
-  <label>Frequency<select id="frequency"><option value="1">Once</option><option value=".85">Weekly</option><option value=".9">Every two weeks</option><option value=".95">Monthly</option></select></label>
-  <output aria-live="polite"></output></form>
-  <script>
-  const form=document.querySelector('#quote'), [service,size,freq]=form.querySelectorAll('select');
-  function estimate(){
-    freq.disabled=service.selectedIndex!==0;
-    if(freq.disabled)freq.selectedIndex=0;
-    form.querySelector('output').textContent='$'+((+service.value + +size.value)*+freq.value).toFixed(2)+' per visit';
-  }
-  form.onchange=estimate; estimate();
-  </script>
-      <div class="cta"><a href="sunny-growth-2.html" >Contact us</a></div></section><img src="assets/kitchen.webp" alt="A clean kitchen with white cabinets and wood counters"></main>
-      <footer>Sova · Sunnyday Cleaning · Fictional Growth demo · No requests are sent.</footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=sunny-growth.html#plan">
+<title>Sunnyday · Sova</title></head><body><a href="sunny-growth.html#plan">Continue to Sunnyday</a></body></html>

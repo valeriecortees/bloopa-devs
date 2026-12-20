@@ -14,7 +14,7 @@ const hrs = (hour) => (hour % 12 || 12) + (hour >= 12 ? " pm" : " am");
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const image = ([name, alt], mini = false, eager = false) =>
   `<img src="assets/${name}.webp" alt="${mini ? "" : alt}" ${mini || !eager ? 'loading="lazy"' : ""}>`;
-const glyph = {
+export const glyph = {
   spa: "",
   barber: "",
   nails: "",
@@ -96,8 +96,10 @@ export function sitePage(s, sites, page = "home") {
    )
    .join("")}</div>
  <button class="d-btn" data-book>${s.cta}</button></section>`;
+  // Avoid reusing the cover, story and feature photos in the same gallery.
+  const used = { spa: [0,1], barber: [1,3], nails: [0,3], dog: [1,3], homecare: [2,3] }[s.id] ?? [0,3];
   const gallery = `<section class="section gallery" id="gallery"><div class="in"><div class="eyeline">Gallery</div><h2>${s.galleryTitle}</h2>
- <div class="photos">${[...s.gallery.slice(1), s.gallery[0]].map((g, i) => `<button data-pic="${i}" aria-label="Enlarge photo of ${g[1].toLowerCase()}">${image(g)}</button>`).join("")}</div></div></section>`;
+ <div class="photos">${s.gallery.filter((_,i)=>!used.includes(i)).map((g, i) => `<button data-pic="${i}" aria-label="Enlarge photo of ${g[1].toLowerCase()}">${image(g)}</button>`).join("")}</div></div></section>`;
   const reviews = `<section class="section in" id="reviews"><div class="eyeline">Sample reviews · Fictional examples</div><h2>Kind words</h2>
  <div class="quotes">${s.reviews.map(([person, words, service]) => `<figure><span aria-label="5 out of 5 stars" role="img">★★★★★</span><blockquote>“${words}”</blockquote><figcaption>${person}<small>${service}</small></figcaption></figure>`).join("")}</div></section>`;
   const faq = `<section id="questions" class="in section questions"><h2>Good to know</h2><div>${s.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
@@ -133,7 +135,7 @@ export function sitePage(s, sites, page = "home") {
           ? "Join us for dinner."
           : "Plan your visit.",
   }[page];
-  const featureImage = { about: 3, services: 1, journal: 2, visit: 1 }[page];
+  const featureImage = { about: 3, services: 1, journal: 2, visit: 0 }[page];
   const banner =
     page === "home"
       ? ""
@@ -174,17 +176,17 @@ export function sitePage(s, sites, page = "home") {
     )
     .replace("</button></section>", "</button></div></section>");
   const homes = {
-    spa: () => spaFinder(s) + feature + firstMenu + reviews + faq + teaser + locationBlock + gallery,
+    spa: () => spaFinder(s) + firstMenu + reviews + faq + teaser + locationBlock + gallery,
     barber: () => shopIntro() + chairs() + gallery + firstMenu + reviews + faq + teaser + locationBlock,
-    nails: () => feature + gallery + firstMenu + reviews + faq + teaser + locationBlock,
-    dog: () => pupIntro() + gallery + feature + firstMenu + reviews + faq + teaser + locationBlock,
+    nails: () => firstMenu + gallery + feature + reviews + faq + teaser + locationBlock,
+    dog: () => pupIntro() + gallery + firstMenu + feature + reviews + faq + teaser + locationBlock,
   };
   const body = {
     home: homes[s.id]?.() ?? firstMenu + feature + gallery + reviews + faq + teaser + locationBlock,
-    about: story + gallery + reviews + teaser,
+    about: story + teaser,
     services: finder + menu + faq,
-    journal: journal + gallery,
-    visit: prepare + faq + locationBlock,
+    journal,
+    visit: prepare + locationBlock,
   }[page];
   const ctaTitle = {
     barber: "Find your chair.",
@@ -201,7 +203,7 @@ export function sitePage(s, sites, page = "home") {
  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
  ${s.id === "barber" || s.id === "nails" || s.id === "spa" || restaurant ? `<link rel="preload" href="assets/${s.id === "barber" ? "condensed" : "serif"}.ttf" as="font" type="font/ttf" crossorigin>` : ""}
  ${s.id === "spa" ? `<link rel="preload" as="font" href="assets/bodoni.ttf" type="font/ttf" crossorigin><link rel="preload" as="font" href="assets/bodoni-italic.ttf" type="font/ttf" crossorigin>` : ""}
- <link rel="icon" href="assets/sova.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
+ <link rel="icon" href="assets/bloopa-tab.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="examples.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="identities.css"><script src="demo.js" defer></script></head>
  <body class="demo ${s.id} ${page === "home" ? "front" : "subpage"}" data-site="${s.id}">
  <div class="demo-tools">
  <a class="back-library" href="demos.html">← Demos</a><button class="demo-toggle" aria-expanded="false" aria-controls="demo-choices" aria-label="Switch demo">More <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 8L7 2l6 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
@@ -222,7 +224,7 @@ export function sitePage(s, sites, page = "home") {
  <div><strong>${s.name}</strong><p>Fictional business by Sova. <br>Reviews and bookings are examples.</p></div>
  <div><strong>Explore</strong><a href="${demoUrl(s)}">Home</a><a href="${demoUrl(s, "about")}">About us</a><a href="${demoUrl(s, "journal")}">Journal</a></div>
  <div><strong>Plan ahead</strong><a href="${demoUrl(s, "services")}">${menuName(s)}</a><a href="${demoUrl(s)}#gallery">Gallery</a><a href="${demoUrl(s)}#reviews">Reviews</a></div>
- <div><strong>Get in touch</strong>${branded(s.id) && !["home", "visit"].includes(page) ? phone(s) : ""}<a href="${demoUrl(s, "visit")}">Contact</a><a href="${demoUrl(s, "visit")}#questions">FAQ</a><button data-book>${s.cta}</button></div>
+ <div><strong>Get in touch</strong>${branded(s.id) && !["home", "visit"].includes(page) ? phone(s) : ""}<a href="${demoUrl(s, "visit")}">Contact</a><a href="${demoUrl(s)}#questions">FAQ</a><button data-book>${s.cta}</button></div>
  <a href="demos.html" class="under">See all demos</a></div></footer>
  ${phoneDialog(s, hours)}${choices(s)}
  <dialog id="photo" aria-label="Photo viewer"><button class="dismiss" aria-label="Close gallery" data-close>×</button><img alt=""><div class="pic-controls"><button id="prev">Previous</button><span role="status"></span><button id="next">Next</button></div></dialog>

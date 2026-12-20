@@ -1,6 +1,6 @@
 // Run with Node 22.7+ (ES modules) from the project root.
 import assert from "node:assert/strict";
-import { SoftBody } from "../dist/wave.js";
+import { SoftBody, eyeCenters } from "../dist/wave.js";
 import { width, height, createSurface, points } from "../dist/jelly.js";
 
 const tick = (body, n) => {
@@ -15,9 +15,9 @@ const check = (body) => {
     assert(x >= 0 && x < width && y >= 0 && y < height, "Wave left the interaction area");
   }
   draw(edges);
-  for (const eye of body.eyes) {
-    const x = Math.round(eye.x.value + body.gazeX.value * 11);
-    const y = Math.round(eye.y.value + body.gazeY.value * 7);
+  for (const [ex,ey] of eyeCenters(body,edges)) {
+    const x = Math.round(ex);
+    const y = Math.round(ey);
     for (const dx of [-15, 0, 15])
       for (const dy of [-23, 0, 23]) {
         assert.equal(pixels[((y + dy) * width + x + dx) * 4 + 3], 255, "Eye outside wave");
@@ -84,3 +84,15 @@ tick(hover, 280);
 tick(idle, 280);
 assert(Math.abs(hover.nodes[9].y.value - idle.nodes[9].y.value) < 0.01);
 console.log("Hover ripples pass 120 pointer positions and settle back to idle.");
+
+// The gaze must track the full viewport, even when the pointer never touches the body.
+const far = new SoftBody();
+for (const [x,y] of [[-950, 239], [1700,239], [313,-1000], [313,1550]]) {
+  far.skim(x,y);
+  tick(far, 90);
+  assert(!far.over);
+  const direction = x === 313 ? far.gazeY.value * Math.sign(y-239) : far.gazeX.value * Math.sign(x-313);
+  assert(direction > 0.95);
+  check(far);
+}
+console.log("Eyes follow the pointer at all four viewport edges.");

@@ -1254,4 +1254,7 @@ html {
 .demo .demo-tools .demo-toggle,.back-library{background:#fff;color:#172031;display:flex;align-items:center;min-height:44px;font:600 13px DM,sans-serif;padding:0 12px;border-radius:24px;box-shadow:0 2px 10px #0002}
 .demo button,.demo a,.demo summary{touch-action:manipulation}
 @media(max-width:480px){.demo .demo-tools{left:6px;bottom:10px}.demo .demo-tools .demo-toggle,.back-library{padding:0 9px;font-size:12px}.demo .reserve{right:6px;bottom:10px;max-width:42vw;min-height:44px}}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.18s}}
+.demo .photos:has(>button:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.demo .photos:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.demo .photos:has(>button:nth-child(2):last-child) button{aspect-ratio:1.35}
+@media(max-width:640px){.demo .photos:has(>button:nth-child(2):last-child) button{aspect-ratio:.8}}

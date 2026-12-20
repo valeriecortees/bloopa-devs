@@ -34,7 +34,10 @@ export class SoftBody {
   contact = 0;
   wet = axis();
   skim(x, y) {
-    this.look = [Math.tanh((x - 280) / 190), Math.tanh((y - 220) / 170)];
+    // A single direction vector keeps the eyes following across the whole viewport.
+    const dxEye = x - 313, dyEye = y - 239;
+    const reach = Math.hypot(114, dxEye, dyEye);
+    this.look = [dxEye / reach, dyEye / reach];
     let inside = false,
       nearest = Infinity;
     for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
@@ -46,12 +49,12 @@ export class SoftBody {
       nearest = Math.min(nearest, Math.hypot(x - ax - dx * t, y - ay - dy * t));
       if (by > y !== ay > y && x < ax + ((y - ay) * dx) / dy) inside = !inside;
     }
-    const strength = inside ? 1 : Math.max(0, 1 - nearest / 42);
+    const strength = inside ? 1 : Math.max(0, 1 - nearest / 61);
     this.contact = strength * strength * (3 - 2 * strength);
     if (this.contact && !this.over) {
       this.flowX = axis(x);
       this.flowY = axis(y);
-      this.wet.speed = 4;
+      this.wet.speed = 6;
     }
     if (this.contact) this.pointer = [x, y];
     this.over = this.contact > 0;
@@ -73,12 +76,12 @@ export class SoftBody {
     for (const node of this.all) {
       const dx = node.x.value - x,
         dy = node.y.value - y;
-      node.weight = Math.exp(-(dx * dx + dy * dy) / 13800);
+      node.weight = Math.exp(-(dx * dx + dy * dy) / 11400);
     }
   }
   stretch(dx, dy) {
     // Smooth resistance limits local strain, even if dragged outside the frame.
-    this.pull = [53 * Math.tanh(dx / 80), 48 * Math.tanh(dy / 75)];
+    this.pull = [78 * Math.tanh(dx / 55), 67 * Math.tanh(dy / 52)];
   }
   release(vx = 0, vy = 0) {
     if (!this.held) return;
@@ -91,12 +94,12 @@ export class SoftBody {
   tick(dt) {
     this.breath += dt * 1.55;
     step(this.awake, this.held ? 1 : this.contact, dt, 205, 17);
-    step(this.wet, this.held ? 0 : this.contact, dt, 390, 16);
+    step(this.wet, this.held ? 0 : this.contact, dt, 475, 19);
     step(this.flowX, this.pointer[0], dt, 470, 31);
     step(this.flowY, this.pointer[1], dt, 470, 31);
-    step(this.press, Number(this.held), dt, 245, 17);
-    step(this.gazeX, this.look[0], dt, 130, 19);
-    step(this.gazeY, this.look[1], dt, 130, 19);
+    step(this.press, Number(this.held), dt, 310, 15.5);
+    step(this.gazeX, this.look[0], dt, 310, 26);
+    step(this.gazeY, this.look[1], dt, 310, 26);
     const press = this.press.value,
       wake = this.awake.value;
     const gx = this.gazeX.value,
@@ -120,12 +123,12 @@ export class SoftBody {
     const streamX = Math.tanh(this.flowX.speed / 850);
     const streamY = Math.tanh(this.flowY.speed / 850);
     const speed = Math.hypot(streamX, streamY);
-    const squeeze = wet * (0.072 + speed * 0.042 + 0.019 * Math.sin(this.breath * 2.7));
+    const squeeze = wet * (0.084 + speed * 0.055 + 0.019 * Math.sin(this.breath * 2.7));
     // A small swell travels along the resting surface, ceding control to the pointer.
     const idle = Math.max(0, 1 - wake);
     const swell = idle * Math.sin(this.breath * 1.65);
-    const sx = 1 + 0.115 * press + squeeze - 0.016 * breath - 0.009 * swell;
-    const sy = 1 - 0.236 * press - squeeze * 1.3 + 0.026 * breath + 0.012 * swell;
+    const sx = 1 + 0.155 * press + squeeze - 0.016 * breath - 0.009 * swell;
+    const sy = 1 - 0.30 * press - squeeze * 1.3 + 0.026 * breath + 0.012 * swell;
     const lift = 9 * breath + 3 * swell - 7 * wake + 26 * press + 6 * wet * streamY;
     for (const node of this.all) {
       const dx = node.ox - 270,
@@ -136,10 +139,12 @@ export class SoftBody {
       const distance2 = (node.ox - this.flowX.value) ** 2 + (node.oy - this.flowY.value) ** 2;
       const near = Math.exp(-distance2 / 9900);
       const broad = Math.exp(-distance2 / 40000);
-      const dip = wet * (near * 0.27 - broad * 0.1);
-      const driftX = wet * (broad * 21 * streamX + 9 * gx);
-      const driftY = wet * (broad * 18 * streamY + 6 * gy + Math.sin(this.breath * 2.7 + dx * 0.02) * 4.2);
-      const flex = node.weight * (this.held ? 1 : 0);
+      const dip = wet * (near * 0.36 - broad * 0.135);
+      const driftX = wet * (broad * 26 * streamX + 9 * gx);
+      const driftY = wet * (broad * 24 * streamY + 6 * gy + Math.sin(this.breath * 2.7 + dx * 0.02) * 4.2);
+      // Damp facial stretch independently of the outer contour.
+      const face = node === this.eyes[0] || node === this.eyes[1];
+      const flex = (face ? 0.47 * (this.nodes[10].weight + this.nodes[22].weight) : node.weight) * (this.held ? 1 : 0);
       // Separate targets for the crest, shoulders, base and eyes keep the wave continuous.
       const tx =
         270 +
@@ -168,12 +173,33 @@ export class SoftBody {
     return contour(this.nodes.map((n) => [soften(n.x.value, 270, 226), soften(n.y.value, 215, 171)]));
   }
 }
-function drawEyes(ctx, body, blink) {
+// Keep the pair together when a deep pinch brings the rim close to the face.
+// Read the actual spline at both sides of each eye, including its blink margin.
+export function eyeCenters(body, edges) {
+  const eyes = body.eyes.map(e => [e.x.value + body.gazeX.value * 19, e.y.value + body.gazeY.value * 12]);
+  let down = -Infinity, up = Infinity;
+  for(const [x,y] of eyes){
+    for(const side of [x-18,x,x+18]){
+      let top = Infinity, bottom = -Infinity;
+      for(let j=0,i=edges.length-1;j<edges.length;i=j++){
+        const [ax,ay]=edges[i],[bx,by]=edges[j];
+        if((ax>side)===(bx>side)) continue;
+        const hit=ay+(by-ay)*(side-ax)/(bx-ax);
+        top=Math.min(top,hit); bottom=Math.max(bottom,hit);
+      }
+      down=Math.max(down, top+27-y);
+      up=Math.min(up, bottom-27-y);
+    }
+  }
+  const shift = Math.max(down,Math.min(0,up));
+  return eyes.map(([x,y])=>[x,y+shift]);
+}
+function drawEyes(ctx, body, blink, edges) {
   const gx = body.gazeX.value,
     gy = body.gazeY.value;
-  for (const e of body.eyes) {
+  for (const [x,y] of eyeCenters(body,edges)) {
     ctx.save();
-    ctx.translate(e.x.value + gx * 11, e.y.value + gy * 7);
+    ctx.translate(x,y);
     ctx.rotate(gx * 0.048 + body.scroll * 0.45);
     const radius = 13.6 + body.awake.value * 0.6;
     const tall = 21.4 * (1 + body.awake.value * 0.075 - 0.26 * body.press.value) * (1 - blink * 0.91);
@@ -212,6 +238,7 @@ export function mountBloopa(host) {
     frame = 0,
     previous = 0,
     nextBlink = performance.now() + 3100,
+    cursor = null,
     drag = null;
   const relayout = () => {
     // Bound CPU and memory cost even on high-density phones.
@@ -231,7 +258,7 @@ export function mountBloopa(host) {
     target.setAttribute("d", path);
     raster(edges);
     ctx.putImageData(buffer, 0, 0);
-    drawEyes(ctx, body, blink);
+    drawEyes(ctx, body, blink, edges);
     shadow.style.transform =
       "translateX(" +
       (body.x.value / width) * 100 +
@@ -285,7 +312,9 @@ export function mountBloopa(host) {
     host.classList.remove("pressed");
   };
   function move(e) {
-    if (!active || !e.isPrimary || reduce.matches) return;
+    if (!e.isPrimary || reduce.matches) return;
+    if (e.pointerType !== "touch") cursor = {clientX:e.clientX, clientY:e.clientY};
+    if (!active) return;
     if (e.pointerType === "touch" && !drag) return;
     const [x, y] = coords(e);
     body.skim(x, y);
@@ -342,8 +371,9 @@ export function mountBloopa(host) {
     if (drag) finish({ pointerId: drag.id, timeStamp: performance.now() });
     keyUp();
   };
-  window.addEventListener("blur", clear);
+  window.addEventListener("blur", () => { cursor = null; clear(); });
   document.documentElement.addEventListener("pointerleave", () => {
+    cursor = null;
     if (!drag) {
       body.leave();
       body.look = [0, 0];
@@ -356,8 +386,7 @@ export function mountBloopa(host) {
     () => {
       if (active && !reduce.matches) {
         body.scroll = limit((scrollY - last) * 0.004, 0.09);
-        if (body.over && !drag)
-          body.skim(body.pointer[0], body.pointer[1] + ((scrollY - last) * height) / host.clientHeight);
+        if (cursor && !drag) body.skim(...coords(cursor));
       }
       last = scrollY;
     },
@@ -374,7 +403,10 @@ export function mountBloopa(host) {
   new ResizeObserver(relayout).observe(host);
   new IntersectionObserver(([entry]) => {
     active = entry.isIntersecting;
-    if (active) run();
+    if (active) {
+      if(cursor && !reduce.matches) body.skim(...coords(cursor));
+      run();
+    }
     else clear();
   }).observe(host);
   host.querySelector("img").hidden = true;
